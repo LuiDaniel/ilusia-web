@@ -14,7 +14,8 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ **Next.js 16.4 compila con TypeScript 7.0** (verificado con `next build`; no hace falta `typescript@5`).
 - ✅ Tamaño del Worker medido: ~992 KiB comprimido en la Fase 0 y **~1.3 MiB con la tienda completa** (la documentación de Cloudflare de dic. 2026 indica un límite de 64 MiB sin comprimir en el plan gratis). Se vuelve a medir en cada fase.
 - 🔒 **Modo sin tarjeta** (decisión del 1 dic): se trabaja solo con Workers gratis, D1 y KV. R2 y Access quedan preparados y apagados; ver "Pendiente de activar" abajo. La caché de OpenNext usa KV (incremental) + D1 (etiquetas).
-- ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1 y KV, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
+- ✅ **Publicado en Cloudflare (2 dic)**: D1 y KV creados, migraciones y semilla aplicadas en preview y producción, y la tienda en línea en https://ilusia-preview.lui-daniel-dev.workers.dev y https://ilusia.lui-daniel-dev.workers.dev (el panel queda cerrado allí hasta configurar «Entrar con GitHub»).
+- ⏳ **Falta para cerrar la Fase 0**: subir el código a GitHub, cargar el token y las variables en GitHub y activar los workflows (`CLOUDFLARE_LISTO`), Turnstile y Web Analytics. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
 - ✅ **Fase 1, parte de código, terminada** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): esquema completo de D1 (23 tablas + migraciones), semilla con los datos de la maqueta, la página de ventas leyendo todo desde D1, ficha `/p/[slug]`, demo `/demo/[slug]`, caché por etiquetas, SEO y eventos. Se desarrolló y probó en local contra el Worker real (D1 y KV simulados): 77 pruebas unitarias y 36 E2E pasan.
 - ✅ **Fase 2, parte de código, terminada** (con la limitación de «sin tarjeta»): acceso con doble verificación que **falla cerrado**, **Productos**, **Categorías**, **Preguntas**, **Contenido**, **Anuncios**, **Campañas**, **Ajustes** (WhatsApp, redes y reglas) y **Actividad**. Probada con 189 pruebas unitarias y 49 E2E (13 del panel, incluidos los flujos 4 y 5).
 - ⏳ **Falta para cerrar la Fase 2**: crear la OAuth App de GitHub, cargar los secretos y probar el login en preview (sin tarjeta), y **Medios** (R2, requiere tarjeta; pendiente de decidir alternativa). Hasta entonces el panel solo abre en local; en preview y producción queda cerrado a propósito.
@@ -44,12 +45,13 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 - [x] Agregar OpenNext (`@opennextjs/cloudflare`), `wrangler.jsonc`, `open-next.config.ts`
 - [x] Biome, Vitest y Playwright configurados; scripts de [infraestructura.md](infraestructura.md#104-scripts-del-proyecto)
 - [x] Drizzle + `drizzle.config.ts` + `db/cliente.ts`
-- [ ] Cloudflare: D1 (`ilusia`, `ilusia-preview`), KV (`ILUSIA_CACHE`, `ILUSIA_CACHE_PREVIEW`), Turnstile, Web Analytics
+- [x] Cloudflare: D1 (`ilusia`, `ilusia-preview`) con migraciones y semilla, KV (`ILUSIA_CACHE`, `ILUSIA_CACHE_PREVIEW`)
+- [ ] Cloudflare: Turnstile y Web Analytics
 - [ ] ⏸️ Cloudflare: R2 (`ilusia-publico`, `ilusia-privado`) y Access: **aplazados hasta tener tarjeta** (antes de la Fase 2)
 - [x] GitHub Actions: revisar + test + build en cada PR; deploy a preview y a producción (listos; se encienden con la variable `CLOUDFLARE_LISTO`)
 - [x] `app/layout.tsx` con fuentes, metadatos y `estilos/base.css` (tokens de la maqueta)
 - [x] Página "Muy pronto" hecha y verificada en local (ya reemplazada por la tienda de la Fase 1; si hace falta una portada mientras tanto, se recupera del historial de git)
-- [ ] Página publicada en `ilusia-preview` y en `*.workers.dev` (requiere Cloudflare)
+- [x] Página publicada a mano (`npm run deploy:preview` y `npm run deploy`) el 2 dic: [preview](https://ilusia-preview.lui-daniel-dev.workers.dev) y [producción](https://ilusia.lui-daniel-dev.workers.dev). Producción usa la dirección `workers.dev` en `URL_SITIO` hasta tener el dominio (fase 5)
 
 **Sale cuando:** un `git push` a `main` publica automáticamente y el CI está en verde.
 

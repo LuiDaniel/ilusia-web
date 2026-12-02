@@ -86,8 +86,9 @@
   // y el Worker lo verifica con los secretos ACCESS_TEAM_DOMAIN y ACCESS_AUD (fase 2).
   "vars": {
     "ENTORNO": "produccion",
-    "URL_SITIO": "https://ilusia.pe",
-    "URL_MEDIOS": "https://medios.ilusia.pe"
+    // Hasta tener el dominio ilusia.pe (fase 5) se usa la dirección gratis de workers.dev.
+    "URL_SITIO": "https://ilusia.lui-daniel-dev.workers.dev",
+    "URL_MEDIOS": "https://ilusia.lui-daniel-dev.workers.dev"
   },
   // Wrangler NO hereda bindings ni variables en los entornos: se repiten aquí.
   "env": {
