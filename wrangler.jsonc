@@ -33,27 +33,15 @@
     {
       "binding": "DB",
       "database_name": "ilusia",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "494e485a-61ff-4108-95ef-eaaccb6b6fda",
       "migrations_dir": "db/migraciones"
     },
     // Misma base: OpenNext guarda aquí qué etiquetas se revalidaron (tabla "revalidations").
     {
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "ilusia",
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "db/migraciones"
-    },
-    {
-      "binding": "ilusia_preview",
-      "database_name": "ilusia-preview",
-      "database_id": "e2bdeaad-7dcc-4190-918f-1dbbf034e649",
-      "remote": true
-    },
-    {
-      "binding": "ilusia",
-      "database_name": "ilusia",
       "database_id": "494e485a-61ff-4108-95ef-eaaccb6b6fda",
-      "remote": true
+      "migrations_dir": "db/migraciones"
     }
   ],
   // Caché incremental de OpenNext en KV (no requiere R2). Es eventualmente consistente:
@@ -61,17 +49,7 @@
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
-      "id": "00000000000000000000000000000000"
-    },
-    {
-      "binding": "ILUSIA_CACHE",
-      "id": "eeb77333b3bf44e88cfb47a624d6894d",
-      "remote": true
-    },
-    {
-      "binding": "ILUSIA_CACHE_PREVIEW",
-      "id": "e3f59805d2a74ec8b2aa5c3c0a2222a4",
-      "remote": true
+      "id": "eeb77333b3bf44e88cfb47a624d6894d"
     }
   ],
   // ─── R2: PREPARADO, DESACTIVADO (requiere activar R2 en Cloudflare) ───
@@ -126,13 +104,13 @@
         {
           "binding": "DB",
           "database_name": "ilusia-preview",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "e2bdeaad-7dcc-4190-918f-1dbbf034e649",
           "migrations_dir": "db/migraciones"
         },
         {
           "binding": "NEXT_TAG_CACHE_D1",
           "database_name": "ilusia-preview",
-          "database_id": "00000000-0000-0000-0000-000000000000",
+          "database_id": "e2bdeaad-7dcc-4190-918f-1dbbf034e649",
           "migrations_dir": "db/migraciones"
         }
       ],
@@ -140,7 +118,7 @@
       "kv_namespaces": [
         {
           "binding": "NEXT_INC_CACHE_KV",
-          "id": "00000000000000000000000000000000"
+          "id": "e3f59805d2a74ec8b2aa5c3c0a2222a4"
         }
       ],
       // "r2_buckets": [ ...mismos buckets de arriba (R2 PREPARADO, DESACTIVADO)... ],
@@ -163,7 +141,9 @@
         }
       ],
       "vars": {
-        "ENTORNO": "preview"
+        "ENTORNO": "preview",
+        "URL_SITIO": "https://ilusia-preview.lui-daniel-dev.workers.dev",
+        "URL_MEDIOS": "https://ilusia-preview.lui-daniel-dev.workers.dev"
       }
     }
   }
