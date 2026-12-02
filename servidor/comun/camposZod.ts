@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { comoLista, marcada } from "./formularios";
 
+// Respaldo: cualquier mensaje de validación que no tenga texto propio sale en español.
+z.config(z.locales.es());
+
 /**
  * Casillas y listas de formularios. Una casilla sin marcar NO llega en el formulario, así que
  * la clave puede faltar: por eso `.optional()` (en Zod 4, `z.undefined()` dentro de un `union`

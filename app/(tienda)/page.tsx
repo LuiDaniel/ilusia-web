@@ -39,8 +39,10 @@ export default async function Inicio({
           bajada={contenido["inicio.hero.bajada"]}
           garantias={contenido["inicio.garantias"]}
           escenas={escenas}
+          anuncio={datos.anuncioHero}
         />
-        {datos.banner && <BannerTemporada banner={datos.banner} />}
+        {/* El banner del inicio reemplaza al de temporada mientras esté vigente. */}
+        {!anuncio && datos.banner && <BannerTemporada banner={datos.banner} />}
         {anuncio && (
           <section className="temporada" aria-label="Anuncio">
             <div className="contenedor">

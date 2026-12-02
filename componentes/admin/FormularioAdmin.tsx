@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useActionState } from "react";
+import { type ReactNode, useActionState, useRef } from "react";
 import { ESTADO_INICIAL, type EstadoFormulario } from "../../servidor/comun/formularios";
 import { AvisoFormulario } from "./AvisoFormulario";
 import { BotonGuardar } from "./BotonGuardar";
@@ -27,9 +27,22 @@ export function FormularioAdmin({
 }) {
   const [estado, enviar] = useActionState(accion, ESTADO_INICIAL);
 
+  // React reinicia los campos sin control al terminar una acción y NO actualiza las listas
+  // desplegables con el nuevo `defaultValue`: volvían al valor de antes de enviar. Con una
+  // `key` nueva en cada respuesta el formulario se arma de nuevo con lo que se escribió.
+  const version = useRef({ estado, numero: 0 });
+  if (version.current.estado !== estado) {
+    version.current = { estado, numero: version.current.numero + 1 };
+  }
+
   return (
     <ContextoFormulario.Provider value={estado}>
-      <form action={enviar} className={`formulario${clase ? ` ${clase}` : ""}`} noValidate>
+      <form
+        key={version.current.numero}
+        action={enviar}
+        className={`formulario${clase ? ` ${clase}` : ""}`}
+        noValidate
+      >
         {children}
         <AvisoFormulario />
         {!sinBoton && (

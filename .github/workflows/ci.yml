@@ -33,6 +33,33 @@ jobs:
       - name: Build de Next.js
         run: npm run build
 
+  # Pruebas E2E contra el Worker local (D1 y KV simulados). No necesita Cloudflare:
+  # crea .dev.vars, reinicia la base local de pruebas y levanta `npm run preview`.
+  e2e-local:
+    name: e2e-local
+    needs: calidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Instalar navegador de Playwright
+        run: npx playwright install --with-deps chromium
+      - name: E2E (tienda y panel)
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: reporte-e2e-local
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
   preview:
     name: preview
     needs: calidad

@@ -1327,3 +1327,22 @@
 .anuncio a {
   font-weight: 600;
 }
+
+/* ---------- Anuncio del hero (panel → Anuncios, ubicación «hero») ---------- */
+.hero__anuncio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  max-width: 34rem;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acento) 45%, transparent);
+  color: var(--texto);
+  font-size: 0.95rem;
+}
+
+.hero__anuncio a {
+  font-weight: 600;
+}

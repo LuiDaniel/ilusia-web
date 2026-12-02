@@ -208,4 +208,8 @@ Detalle de configuración, secretos y despliegue en [infraestructura.md](infraes
 | 15 | **Enlaces editables solo `https` o rutas internas** (`lib/enlaces.ts`) | Aceptar cualquier URL | Los botones de campañas y anuncios los edita el panel; evita `javascript:` y redirecciones a otros sitios. |
 | 16 | **Eventos de analítica sin datos personales**: solo `vio_demo` y `escribio_nombre`, con tipo, producto e id de visita; nunca el nombre | Registrar el nombre | Privacidad (Ley 29733) y `docs/calidad-y-seguridad.md` §11.5. |
 
+| 17 | **El panel falla cerrado**: sin Access configurado solo abre en local (`ENTORNO=local` y `localhost`) | Abrirlo con clave simple o dejarlo abierto mientras no haya Access | 1 dic 2026. No hay tarjeta para Access todavía; un panel público sin protección es el peor riesgo. El modo local permite construir y probar todo sin exponer nada. Decisión en `servidor/auth/decision.ts`, con pruebas. |
+| 18 | **Cada cambio del panel es un lote de D1**: el cambio y su fila de `auditoria` se ejecutan juntos (`db.batch`, una transacción) y luego se revalidan las etiquetas | Escribir y auditar por separado | 1 dic 2026. Nunca queda un cambio sin registro ni un registro sin cambio. |
+| 19 | **Formularios con Server Actions + Zod + `useActionState`**, con errores junto al campo y mensajes en español (`z.locales.es()` como respaldo) | Una librería de formularios | 1 dic 2026. Menos dependencias; funciona sin JavaScript para los botones de fila. |
+
 > Nueva decisión importante = nueva fila aquí, con fecha si cambia una anterior.

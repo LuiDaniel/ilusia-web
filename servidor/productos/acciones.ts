@@ -234,7 +234,7 @@ async function cambiarEstado(
   nuevo: "archivado" | "borrador",
   accion: string,
   admin: { correo: string },
-): Promise<void> {
+): Promise<{ redirigirA: string }> {
   const id = String(datos.get("id") ?? "");
   const bd = baseDeDatos();
   const [actual] = await bd.select().from(productos).where(eq(productos.id, id)).limit(1);
@@ -254,6 +254,12 @@ async function cambiarEstado(
     }),
   ]);
   revalidarEtiquetas([ETIQUETAS.productos, etiquetaProducto(actual.slug)]);
+
+  // Archivar lleva a la lista; sacar del archivo lleva al producto, que vuelve como borrador.
+  const aviso =
+    nuevo === "archivado" ? "Producto archivado." : "Producto fuera del archivo (borrador).";
+  const destino = nuevo === "archivado" ? RUTA : `${RUTA}/${id}`;
+  return { redirigirA: `${destino}?ok=${encodeURIComponent(aviso)}` };
 }
 
 /** Archivar es un borrado lógico: el producto sale de la tienda pero no se pierde nada. */

@@ -17,6 +17,10 @@ El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: pro
 | `ventas` | Pedidos, pagos, regalos, clientes, VIP |
 
   Al inicio solo existe `dueno`. Los roles se definen en la variable `ADMIN_ROLES` (`correo:rol`).
+  - Con `ADMIN_ROLES` vacío, todos los correos de `ADMIN_EMAILS` son `dueno`.
+  - Con `ADMIN_ROLES` con contenido, **solo entra quien aparece allí con un rol válido** y además está en `ADMIN_EMAILS` (nunca se da `dueno` por defecto).
+  - El `editor` no ve **Ajustes** ni **Actividad**; el `ventas` solo ve Resumen, Pedidos, Regalos, Clientes y VIP.
+- **Falla cerrado (decisión de la fase 2):** el panel solo se abre si Cloudflare Access está configurado (`ACCESS_TEAM_DOMAIN` y `ACCESS_AUD`). Sin Access, solo funciona en desarrollo local (`ENTORNO=local` **y** desde `localhost`), con el primer correo de `ADMIN_EMAILS`. En preview y producción responde «el panel todavía no está habilitado». Ver `servidor/auth/decision.ts` (con pruebas).
 - **Todo queda registrado** en `auditoria`: quién, qué, cuándo, antes y después.
 - **Confirmación** antes de cualquier acción irreversible (cancelar pedido, despublicar regalo, archivar producto).
 
@@ -181,7 +185,19 @@ Registro de auditoría con filtros por persona, acción y fecha. Muestra qué ca
 | Estados vacíos | Cada lista vacía explica qué va ahí y tiene un botón para crear el primero. |
 | Accesibilidad | Navegable con teclado y con foco visible. |
 
-## 9.5 Por fases
+## 9.5 Estado de la fase 2
+
+Hecho y probado (pruebas unitarias y E2E, flujos 4 y 5 del documento de calidad): acceso con doble verificación, **Productos**, **Categorías**, **Preguntas**, **Contenido**, **Anuncios**, **Campañas** (con «duplicar para el año siguiente»), **Ajustes** (WhatsApp, redes y reglas; los datos de pago llegan en la fase 3) y **Actividad**. Cada acción verifica el rol, escribe en `auditoria` en el mismo lote que el cambio y revalida la tienda.
+
+Pendiente de la fase 2, **por falta de tarjeta** (ver "Pendiente de activar" en [roadmap.md](roadmap.md)):
+- **Medios** (subida a R2, WebP, texto alternativo): necesita R2. Por eso el producto aún no tiene imagen de portada ni de SEO.
+- **Verificar Access de verdad**: la verificación del token está probada con claves generadas en las pruebas, pero no contra un Access real.
+
+Pendiente de la fase 3: **Datos de demo** del producto (el formulario se genera desde el `config.ts` de la plantilla, que todavía no existe).
+
+Diferencias con lo descrito arriba: el orden de productos, categorías y preguntas se cambia con botones **Subir/Bajar** (accesibles con teclado) y no arrastrando; los precios se escriben en soles y el VIP no tiene precio por producto (su «desde» está en Ajustes); el panel aún no muestra contadores en el menú (pedidos y VIP llegan en la fase 3).
+
+## 9.6 Por fases
 
 | Fase | Módulos |
 |---|---|

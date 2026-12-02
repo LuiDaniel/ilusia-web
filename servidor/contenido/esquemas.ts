@@ -10,11 +10,19 @@ import {
  * Los límites de caracteres evitan que un texto largo rompa el diseño.
  */
 const icono = z.enum(ICONOS_CONTENIDO);
-const texto = (max: number) => z.string().trim().min(1).max(max);
+const texto = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, "Este texto no puede quedar vacío.")
+    .max(max, `Máximo ${max} caracteres.`);
 
 export const ESQUEMAS_CONTENIDO = {
   "inicio.hero.etiqueta": z.object({ texto: texto(60) }),
-  "inicio.hero.titulo": z.object({ texto: texto(60), acento: z.string().trim().max(30) }),
+  "inicio.hero.titulo": z.object({
+    texto: texto(60),
+    acento: z.string().trim().max(30, "Máximo 30 caracteres."),
+  }),
   "inicio.hero.bajada": z.object({ texto: texto(220) }),
   "inicio.garantias": z.object({
     items: z

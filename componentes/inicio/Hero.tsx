@@ -1,5 +1,8 @@
+import Link from "next/link";
 import type { ContenidoTienda } from "../../lib/contenidoInicial";
+import { enlaceSeguro } from "../../lib/enlaces";
 import { partirAcento } from "../../lib/textos";
+import type { AnuncioTienda } from "../../servidor/anuncios/consultas";
 import { type GloboCielo, GlobosFlotantes } from "../comunes/GlobosFlotantes";
 import { Icono } from "../comunes/Icono";
 import { EscenasRotativas } from "./EscenasRotativas";
@@ -20,10 +23,12 @@ type Propiedades = {
   garantias: ContenidoTienda["inicio.garantias"];
   /** Claves de las mini demos que rotan en el teléfono. */
   escenas: string[];
+  /** Anuncio de la ubicación `hero` (panel → Anuncios), si hay uno vigente. */
+  anuncio?: AnuncioTienda | null;
 };
 
 /** Primera pantalla: título, "¿Para quién es?", garantías y el teléfono con demos en vivo. */
-export function Hero({ etiqueta, titulo, bajada, garantias, escenas }: Propiedades) {
+export function Hero({ etiqueta, titulo, bajada, garantias, escenas, anuncio }: Propiedades) {
   const partes = partirAcento(titulo.texto, titulo.acento);
 
   return (
@@ -39,6 +44,15 @@ export function Hero({ etiqueta, titulo, bajada, garantias, escenas }: Propiedad
             {partes.despues}
           </h1>
           <p className="hero__bajada">{bajada.texto}</p>
+          {anuncio && (
+            <p className="hero__anuncio">
+              <strong>{anuncio.titulo}</strong>
+              {anuncio.texto && <span> {anuncio.texto}</span>}
+              {anuncio.ctaTexto && anuncio.ctaUrl && (
+                <Link href={enlaceSeguro(anuncio.ctaUrl, "/#detalles")}>{anuncio.ctaTexto}</Link>
+              )}
+            </p>
+          )}
 
           <Personalizador idCampo="nombre-hero" />
 

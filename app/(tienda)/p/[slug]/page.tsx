@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FichaProducto } from "../../../../componentes/ficha/FichaProducto";
 import { TarjetaRelacionada } from "../../../../componentes/ficha/TarjetaRelacionada";
+import { enlaceSeguro } from "../../../../lib/enlaces";
 import { obtenerProductoActivo } from "../../../../servidor/productos/consultas";
 import { obtenerDatosFicha } from "../../../../servidor/tienda/ficha";
 
@@ -29,7 +30,7 @@ export default async function FichaDeProducto({ params }: Parametros) {
   const datos = await obtenerDatosFicha(slug, Date.now());
   if (!datos) notFound();
 
-  const { producto, niveles, relacionados, ajustes } = datos;
+  const { producto, niveles, relacionados, ajustes, anuncio } = datos;
 
   return (
     <main id="contenido" className="ficha">
@@ -37,6 +38,16 @@ export default async function FichaDeProducto({ params }: Parametros) {
         <nav className="ficha__migas" aria-label="Ruta">
           <Link href="/#detalles">← Todos los detalles</Link>
         </nav>
+
+        {anuncio && (
+          <aside className="ficha__anuncio" aria-label="Anuncio">
+            <strong>{anuncio.titulo}</strong>
+            {anuncio.texto && <span> {anuncio.texto}</span>}
+            {anuncio.ctaTexto && anuncio.ctaUrl && (
+              <Link href={enlaceSeguro(anuncio.ctaUrl, "/#detalles")}>{anuncio.ctaTexto}</Link>
+            )}
+          </aside>
+        )}
 
         <FichaProducto producto={producto} niveles={niveles} numeroWhatsapp={ajustes.whatsapp} />
 

@@ -257,3 +257,19 @@
   justify-content: center;
   gap: 12px;
 }
+
+.ficha__anuncio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 20px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acento) 45%, transparent);
+}
+
+.ficha__anuncio a {
+  font-weight: 600;
+}

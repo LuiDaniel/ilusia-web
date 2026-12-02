@@ -32,6 +32,8 @@ export type DatosInicio = {
   preguntas: PreguntaTienda[];
   /** Anuncio de la ubicación `banner_inicio` (la barra superior la lee el layout). */
   anuncioBanner: AnuncioTienda | null;
+  /** Anuncio de la ubicación `hero`: un mensaje destacado bajo el título del inicio. */
+  anuncioHero: AnuncioTienda | null;
 };
 
 /** Todo lo que necesita la página de inicio, leído de D1 (con caché por etiquetas). */
@@ -78,5 +80,6 @@ export async function obtenerDatosInicio(ahoraMs: number): Promise<DatosInicio> 
     planes,
     preguntas,
     anuncioBanner: elegirAnuncio(anuncios, "banner_inicio", ahoraMs),
+    anuncioHero: elegirAnuncio(anuncios, "hero", ahoraMs),
   };
 }

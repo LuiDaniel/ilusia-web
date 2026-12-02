@@ -7,12 +7,11 @@ import { listarCategoriasParaFormulario } from "../../../../servidor/productos/c
 
 export const metadata = { title: "Nuevo producto" };
 
-/** Valores con los que empieza un producto nuevo: borrador, ofreciendo Básico y Plus. */
+/** Valores con los que empieza un producto nuevo: borrador y ofreciendo el plan Básico. */
 const VALORES_NUEVO = {
   estado: "borrador",
   tipo: "ligera",
   activo_basico: "on",
-  activo_plus: "on",
 };
 
 export default async function NuevoProducto() {

@@ -87,7 +87,9 @@ Referencia original:
 | `HASH_PIMIENTA` | secreto | Valor aleatorio largo que se suma al cifrado de tokens y respuestas |
 | `MERCADOPAGO_*` / `CULQI_*` | secreto | Fase 6 |
 
-- **En local**: un archivo `.dev.vars` (ignorado por git) con los mismos nombres. Se documenta en `.dev.vars.example`.
+- **En local**: un archivo `.dev.vars` (ignorado por git) con los mismos nombres. Se documenta en `.dev.vars.example`; `npm run entorno:local` lo crea si no existe.
+  - `ENTORNO=local` en `.dev.vars` habilita el **modo de desarrollo del panel** (solo desde `localhost`, sin Access, con el primer correo de `ADMIN_EMAILS`). En preview y producción `ENTORNO` lo fija `wrangler.jsonc`, y `.dev.vars` nunca se sube a Cloudflare.
+  - Wrangler tipa los secretos a partir de `.dev.vars`: por eso `npm run cf:tipos` primero crea ese archivo. Si agregas un secreto nuevo, ponlo también en `.dev.vars.example` y corre `npm run cf:tipos`.
 - **En Cloudflare**: `npx wrangler secret put NOMBRE` (y `--env preview` para preview).
 - **El número de WhatsApp y los datos de pago NO son variables**: se gestionan en el panel (tabla `ajustes`).
 
@@ -129,6 +131,8 @@ Referencia original:
 | `npm run test:e2e` | Playwright contra `npm run preview` |
 | `npm run db:generar` | `drizzle-kit generate`: crea la migración SQL desde el esquema |
 | `npm run db:migrar:local` / `:preview` / `:remoto` | `wrangler d1 migrations apply` |
+| `npm run db:reiniciar:local` | **Borra** la base y la caché local de desarrollo y las vuelve a crear con migraciones y semilla (solo datos de prueba; lo usan las pruebas E2E) |
+| `npm run entorno:local` | Crea `.dev.vars` desde `.dev.vars.example` si todavía no existe |
 | `npm run db:semilla:local` / `:preview` / `:remoto` | Carga los datos iniciales de la tienda (repetible, no pisa ediciones) |
 | `npm run cf:tipos` | `wrangler types`: genera los tipos de los bindings |
 

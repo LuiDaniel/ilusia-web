@@ -57,6 +57,11 @@ export async function obtenerDatosFicha(slug: string, ahoraMs: number): Promise<
     relacionados,
     niveles: nivelesDelProducto,
     ajustes,
-    anuncio: elegirAnuncio(anuncios, "ficha_producto", ahoraMs),
+    // Un anuncio de ficha puede ser de un producto concreto o de todos (sin producto).
+    anuncio: elegirAnuncio(
+      anuncios.filter((a) => a.productoId === null || a.productoId === producto.id),
+      "ficha_producto",
+      ahoraMs,
+    ),
   };
 }

@@ -16,6 +16,8 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - 🔒 **Modo sin tarjeta** (decisión del 1 dic): se trabaja solo con Workers gratis, D1 y KV. R2 y Access quedan preparados y apagados; ver "Pendiente de activar" abajo. La caché de OpenNext usa KV (incremental) + D1 (etiquetas).
 - ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1 y KV, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
 - ✅ **Fase 1, parte de código, terminada** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): esquema completo de D1 (23 tablas + migraciones), semilla con los datos de la maqueta, la página de ventas leyendo todo desde D1, ficha `/p/[slug]`, demo `/demo/[slug]`, caché por etiquetas, SEO y eventos. Se desarrolló y probó en local contra el Worker real (D1 y KV simulados): 77 pruebas unitarias y 36 E2E pasan.
+- ✅ **Fase 2, parte de código, terminada** (con la limitación de «sin tarjeta»): acceso con doble verificación que **falla cerrado**, **Productos**, **Categorías**, **Preguntas**, **Contenido**, **Anuncios**, **Campañas**, **Ajustes** (WhatsApp, redes y reglas) y **Actividad**. Probada con 189 pruebas unitarias y 49 E2E (13 del panel, incluidos los flujos 4 y 5).
+- ⏳ **Falta para cerrar la Fase 2** (requiere tarjeta): **Medios** (R2) y probar **Access** de verdad. Hasta entonces el panel solo abre en local; en preview y producción queda cerrado a propósito.
 - ⏳ **Falta para cerrar la Fase 1** (necesita Cloudflare): ver la tienda en preview, medir **Lighthouse ≥ 90** y el **CPU por solicitud** (el plan gratis permite 10 ms; si Next.js lo supera habrá que decidir entre Workers Paid o ISR; decisión 14 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)). Lighthouse **no se midió todavía**.
 
 ---
@@ -75,17 +77,19 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 
 **Objetivo:** manejar toda la tienda sin tocar código. Ver [panel-admin.md](panel-admin.md).
 
-- [ ] Cloudflare Access + verificación del JWT + roles + `auditoria`
-- [ ] Diseño base del panel (menú, tablas, formularios, estados vacíos) usable en celular
-- [ ] Productos (formulario completo, precios por nivel, validación de plantilla, vista previa, reordenar)
-- [ ] Categorías, Preguntas, Contenido (textos editables)
-- [ ] Medios (subida a R2, conversión a WebP, texto alternativo)
-- [ ] Anuncios (4 ubicaciones, programación por fechas) y Campañas (cuenta regresiva + productos)
-- [ ] Revalidación de la tienda al guardar
-- [ ] Registro de actividad
-- [ ] E2E: flujos 4 y 5
+- [x] Verificación del JWT de Cloudflare Access + roles + `auditoria` (código y pruebas; **falla cerrado**: sin Access solo abre en local)
+- [ ] ⏸️ Crear la aplicación de Access en Zero Trust y probarla de verdad (requiere tarjeta; pasos en [guia-cloudflare.md](guia-cloudflare.md))
+- [x] Diseño base del panel (menú, tablas, formularios, estados vacíos) usable en celular
+- [x] Productos (formulario completo, precios por nivel, validación de plantilla, vista previa, reordenar con subir/bajar, archivar)
+- [x] Categorías, Preguntas, Contenido (textos editables con límite de caracteres)
+- [ ] ⏸️ Medios (subida a R2, conversión a WebP, texto alternativo): **aplazado hasta activar R2**
+- [x] Anuncios (4 ubicaciones, programación por fechas) y Campañas (cuenta regresiva + productos + duplicar para el año siguiente)
+- [x] Revalidación de la tienda al guardar
+- [x] Registro de actividad
+- [x] **Ajustes** básicos (WhatsApp, redes y reglas): no estaba en la lista, pero sin ellos el número de WhatsApp de la tienda no se podía cambiar
+- [x] E2E: flujos 4 y 5
 
-**Sale cuando:** puedes crear un producto, programar un anuncio y cambiar un texto del inicio, y verlo publicado sin deploy.
+**Sale cuando:** puedes crear un producto, programar un anuncio y cambiar un texto del inicio, y verlo publicado sin deploy. **Verificado en local** (E2E contra el Worker real); falta repetirlo en preview con Access.
 
 ## Fase 3: Pedidos, pagos y regalos · 1–12 ene
 

@@ -1,8 +1,10 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { ZodType } from "zod";
 import type { Modulo } from "../../lib/permisos";
 import { type Administrador, exigirAdministrador } from "../auth/access";
+import "./camposZod"; // Activa los mensajes de Zod en español para todas las acciones.
 import { ErrorNegocio, mensajeSeguro } from "./errores";
 import {
   type EstadoFormulario,
@@ -51,24 +53,39 @@ export async function correrAccion(
   return estadoGuardado(valores, resultado.mensaje);
 }
 
+/** El trabajo de una fila puede devolver `{ redirigirA }` para llevar a otra pantalla. */
+function destinoDe(resultado: unknown): string | undefined {
+  if (resultado && typeof resultado === "object" && "redirigirA" in resultado) {
+    const destino = (resultado as { redirigirA?: unknown }).redirigirA;
+    if (typeof destino === "string") return destino;
+  }
+  return undefined;
+}
+
 /**
- * Para botones sueltos de una fila (subir, bajar, encender, archivar). Si algo falla vuelve a la
- * lista con `?error=…` para mostrarlo; si sale bien, Next.js refresca la página solo.
+ * Para botones sueltos de una fila (subir, bajar, encender, archivar).
+ * - Si sale bien: refresca la pantalla actual (`rutaDeVuelta`) o, si el trabajo devuelve
+ *   `redirigirA`, lleva a esa pantalla (por ejemplo la lista, con un aviso).
+ * - Si falla: vuelve a `rutaDeVuelta` con `?error=…` para mostrarlo.
  */
 export async function correrAccionDeFila(
   modulo: Modulo,
   rutaDeVuelta: string,
-  trabajo: (administrador: Administrador) => Promise<void>,
+  trabajo: (administrador: Administrador) => Promise<unknown>,
 ): Promise<void> {
   let falla: string | null = null;
+  let destino: string | undefined;
   try {
-    await trabajo(await exigirAdministrador(modulo));
+    destino = destinoDe(await trabajo(await exigirAdministrador(modulo)));
   } catch (error) {
     if (esInterrupcionDeNext(error)) throw error;
     if (!(error instanceof ErrorNegocio)) console.error("Error en una acción del panel", error);
     falla = mensajeSeguro(error);
   }
   if (falla) redirect(`${rutaDeVuelta}?error=${encodeURIComponent(falla)}`);
+  if (destino) redirect(destino);
+  // Sin esto, la lista en pantalla seguiría mostrando lo de antes de la acción.
+  revalidatePath(rutaDeVuelta);
 }
 
 /** Valida con Zod y devuelve los datos limpios o los errores por campo. */

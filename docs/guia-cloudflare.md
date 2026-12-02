@@ -156,9 +156,26 @@ Se necesitan desde la Fase 3 (pedidos) pero conviene crearlos ya.
 4. Dime y reviso con ustedes la caché: hoy usa KV; podemos pasarla a R2 si conviene (decisión 11 de `arquitectura.md`).
 
 **Access (protege `/admin`)**
-1. Cloudflare → *Zero Trust* → crear la organización (pide tarjeta aunque el plan sea gratis).
-2. *Access → Applications → Self-hosted*, dominio de preview (y luego `ilusia.pe/admin*`). Política *Allow* solo para tus correos.
-3. Copia el *Audience tag* y el dominio del equipo (`https://<equipo>.cloudflareaccess.com`); se cargan como secretos `ACCESS_AUD` y `ACCESS_TEAM_DOMAIN` (te guío en la Fase 2).
+1. Cloudflare → *Zero Trust* → crear la organización (pide tarjeta aunque el plan sea gratis). Anota el nombre del equipo: tu dominio será `https://<equipo>.cloudflareaccess.com`.
+2. *Access → Applications → Add an application → Self-hosted*. Dominio: el de preview (`ilusia-preview.<cuenta>.workers.dev`), ruta `admin*`. Repite para producción (y luego `ilusia.pe/admin*`). Política **Allow** solo para tus correos (login con código al correo).
+3. Copia el **Audience tag** de cada aplicación (es distinto en preview y en producción).
+4. Carga los secretos del panel, **uno por uno y para cada entorno** (cada comando te pide pegar el valor; no lo escribas en archivos del proyecto):
+   ```powershell
+   npx wrangler secret put ADMIN_EMAILS
+   npx wrangler secret put ADMIN_ROLES
+   npx wrangler secret put ACCESS_TEAM_DOMAIN
+   npx wrangler secret put ACCESS_AUD
+   npx wrangler secret put ADMIN_EMAILS --env preview
+   npx wrangler secret put ADMIN_ROLES --env preview
+   npx wrangler secret put ACCESS_TEAM_DOMAIN --env preview
+   npx wrangler secret put ACCESS_AUD --env preview
+   ```
+   - `ADMIN_EMAILS`: tu correo (varios, separados por comas).
+   - `ADMIN_ROLES`: déjalo vacío al inicio (todos son dueño). Con más personas: `tu@correo.com:dueno,ana@correo.com:editor`.
+   - `ACCESS_TEAM_DOMAIN`: `https://<equipo>.cloudflareaccess.com`.
+   - `ACCESS_AUD`: el Audience tag del paso 3 (el de ese entorno).
+5. Prueba: abre `/admin` en preview. Debe pedirte el código por correo y luego mostrar el panel. Si ves «El panel todavía no está habilitado», falta algún secreto; si ves «Tu correo no tiene acceso», el correo no está en `ADMIN_EMAILS`.
+6. Mientras Access no esté configurado, el panel está **cerrado** en preview y producción a propósito. En tu computadora (`npm run dev`) sí abre, sin clave, con el primer correo de `.dev.vars`.
 
 ---
 
@@ -166,7 +183,7 @@ Se necesitan desde la Fase 3 (pedidos) pero conviene crearlos ya.
 
 | Cuándo | Qué |
 |---|---|
-| Antes de la Fase 2 | **Activar R2 y Access** (ver sección anterior). |
+| Cuando tengas tarjeta | **Activar R2 y Access** (ver sección anterior). El panel de la Fase 2 ya está construido y probado en local; sin Access queda cerrado en preview y producción. Con R2 se agrega **Medios** (portadas e imágenes). |
 | Fase 3 | Secretos: `HASH_PIMIENTA`, `ADMIN_EMAILS`, `ADMIN_ROLES`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `TURNSTILE_SECRET_KEY`. |
 | Fase 5 | Comprar dominio, conectarlo a Cloudflare, `medios.ilusia.pe`, HSTS, Web Analytics. |
 
