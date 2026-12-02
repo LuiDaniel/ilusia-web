@@ -1,27 +1,45 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { AsiLoVaAVivir } from "../../componentes/inicio/AsiLoVaAVivir";
-import { BannerTemporada } from "../../componentes/inicio/BannerTemporada";
-import { BarraInferiorMovil } from "../../componentes/inicio/BarraInferiorMovil";
-import { Catalogo } from "../../componentes/inicio/Catalogo";
-import { ComoFunciona } from "../../componentes/inicio/ComoFunciona";
-import { Confianza } from "../../componentes/inicio/Confianza";
-import { Hero } from "../../componentes/inicio/Hero";
-import { LlamadoFinal } from "../../componentes/inicio/LlamadoFinal";
-import { Planes } from "../../componentes/inicio/Planes";
-import { PreguntasFrecuentes } from "../../componentes/inicio/PreguntasFrecuentes";
-import { SeccionVip } from "../../componentes/inicio/SeccionVip";
-import { enlaceSeguro } from "../../lib/enlaces";
-import { obtenerDatosInicio } from "../../servidor/tienda/inicio";
+import { notFound } from "next/navigation";
+import { AsiLoVaAVivir } from "../../../../componentes/inicio/AsiLoVaAVivir";
+import { BannerTemporada } from "../../../../componentes/inicio/BannerTemporada";
+import { BarraInferiorMovil } from "../../../../componentes/inicio/BarraInferiorMovil";
+import { Catalogo } from "../../../../componentes/inicio/Catalogo";
+import { ComoFunciona } from "../../../../componentes/inicio/ComoFunciona";
+import { Confianza } from "../../../../componentes/inicio/Confianza";
+import { Hero } from "../../../../componentes/inicio/Hero";
+import { LlamadoFinal } from "../../../../componentes/inicio/LlamadoFinal";
+import { Planes } from "../../../../componentes/inicio/Planes";
+import { PreguntasFrecuentes } from "../../../../componentes/inicio/PreguntasFrecuentes";
+import { SeccionVip } from "../../../../componentes/inicio/SeccionVip";
+import { enlaceSeguro } from "../../../../lib/enlaces";
+import { obtenerDatosInicio } from "../../../../servidor/tienda/inicio";
 
 const ESCENAS_EN_EL_TELEFONO = 3;
 
+/**
+ * El inicio vive aquí y `next.config.ts` reescribe "/" hacia "/inicio/principal". Así es una
+ * ruta con parámetro que se arma en la primera visita y queda en caché (ISR), en vez de
+ * prerenderizarse en el build, que no tiene la base real (docs/arquitectura.md, decisión 21).
+ */
+const VISTA = "principal";
+
+// Se renueva cada hora para lo que depende de la fecha; los cambios del panel llegan antes,
+// por etiquetas (servidor/comun/cache.ts).
+export const revalidate = 3600;
+
+/** Nada se arma en el build: se arma en la primera visita y queda en caché. */
+export function generateStaticParams(): { vista: string }[] {
+  return [];
+}
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+type Parametros = { params: Promise<{ vista: string }> };
+
 /** Inicio: la tienda y la vitrina de Ilusia (docs/pagina-de-ventas.md). */
-export default async function Inicio({
-  searchParams,
-}: {
-  searchParams: Promise<{ cat?: string | string[] }>;
-}) {
-  const { cat } = await searchParams;
+export default async function Inicio({ params }: Parametros) {
+  if ((await params).vista !== VISTA) notFound();
   const datos = await obtenerDatosInicio(Date.now());
   const { contenido, ajustes } = datos;
 
@@ -63,7 +81,6 @@ export default async function Inicio({
         <Catalogo
           categorias={datos.categorias}
           productos={datos.tarjetas}
-          categoriaInicial={typeof cat === "string" ? cat : undefined}
           numeroWhatsapp={ajustes.whatsapp}
         />
         <ComoFunciona pasos={contenido["inicio.pasos"]} />

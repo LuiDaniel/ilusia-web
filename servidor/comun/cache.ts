@@ -18,8 +18,14 @@ export const ETIQUETAS = {
 
 export const etiquetaProducto = (slug: string) => `producto:${slug}`;
 
-/** Respaldo por si alguna revalidación falla: la tienda se refresca sola cada hora. */
-const SEGUNDOS_RESPALDO = 3600;
+/**
+ * Respaldo de los DATOS por si alguna revalidación por etiqueta falla. Los datos solo cambian
+ * desde el panel (que revalida sus etiquetas), así que basta con un día. Lo que depende de la
+ * hora (campañas, anuncios programados, insignias) se calcula al armar la PÁGINA, que se
+ * renueva cada hora (ver las páginas de app/(tienda) y docs/arquitectura.md, decisión 21).
+ * Cada renovación escribe en KV, y el plan gratis permite 1 000 escrituras al día.
+ */
+const SEGUNDOS_RESPALDO = 86_400;
 
 /**
  * Guarda en la caché de datos de Next.js (KV en Cloudflare) el resultado de una consulta.
@@ -37,7 +43,11 @@ export function cachear<R>(
   })();
 }
 
-/** Invalida las etiquetas indicadas; la tienda se regenera en la siguiente visita. */
+/**
+ * Vence YA las etiquetas indicadas: la siguiente visita arma la página de nuevo con los datos
+ * nuevos. Con "max" se serviría una vez más la copia anterior (por ejemplo, la ficha de un
+ * producto recién archivado). `{ expire: 0 }` sirve tanto en Server Actions como en crons.
+ */
 export function revalidarEtiquetas(etiquetas: readonly string[]): void {
-  for (const etiqueta of etiquetas) revalidateTag(etiqueta, "max");
+  for (const etiqueta of etiquetas) revalidateTag(etiqueta, { expire: 0 });
 }

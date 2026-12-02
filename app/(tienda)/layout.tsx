@@ -12,10 +12,6 @@ import "../../estilos/inicio.css";
 import "../../estilos/escenas.css";
 import "../../estilos/ficha.css";
 
-// Las páginas de la tienda se arman en cada visita; lo costoso (consultas a D1) está en la
-// caché de datos con etiquetas. Así el build nunca lee datos de una base vacía.
-export const dynamic = "force-dynamic";
-
 /** Barra, pie y elementos fijos de las páginas públicas de la tienda. */
 export default async function LayoutTienda({ children }: { children: React.ReactNode }) {
   const [ajustes, contenido, anuncios] = await Promise.all([

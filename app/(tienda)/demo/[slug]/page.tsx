@@ -6,6 +6,15 @@ import { obtenerProductoActivo } from "../../../../servidor/productos/consultas"
 
 type Parametros = { params: Promise<{ slug: string }> };
 
+// Se arma en la primera visita y queda en caché (ISR). Se renueva cada hora por lo que depende
+// de la fecha; los cambios del panel llegan antes, por etiquetas (docs/arquitectura.md, decisión 21).
+export const revalidate = 3600;
+
+/** Nada se arma en el build (no tiene la base real): cada demo se arma en su primera visita. */
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
 export async function generateMetadata({ params }: Parametros): Promise<Metadata> {
   const { slug } = await params;
   const producto = await obtenerProductoActivo(slug);

@@ -31,7 +31,7 @@ El archivo real está en la raíz del repositorio y sus claves fueron verificada
 - Wrangler **no hereda** `vars`, `d1_databases`, `r2_buckets` ni `services` dentro de `env.preview`, por eso se repiten ahí.
 - El `database_id` de D1 es un marcador (`0000…`) hasta que se cree la base ([guia-cloudflare.md](guia-cloudflare.md)).
 - `ratelimits`: el periodo solo puede ser 10 o 60 segundos y `namespace_id` es único por cuenta (preview usa 2001 y 2002).
-- **Modo sin tarjeta:** R2 está comentado (preparado, desactivado). La caché de OpenNext usa **KV** (incremental) y **D1** (etiquetas, tabla `revalidations` creada por la migración `0000_cache_etiquetas.sql`). No hay cola: solo hace falta con revalidación por tiempo.
+- **Modo sin tarjeta:** R2 está comentado (preparado, desactivado). La caché de OpenNext usa **KV** (incremental) y **D1** (etiquetas, tabla `revalidations` creada por la migración `0000_cache_etiquetas.sql`). Cola **en memoria** (gratis, usa `WORKER_SELF_REFERENCE`) e **intercepción de caché** activada: las páginas de la tienda se sirven ya armadas desde KV (decisión 21 de arquitectura.md). Vigilar las **1 000 escrituras diarias** de KV del plan gratis.
 - KV es eventualmente consistente: un cambio del panel puede tardar hasta ~60 s en verse. Plan gratis de KV: 100 mil lecturas y 1.000 escrituras por día.
 - El login del panel («Entrar con GitHub») no se configura en `wrangler.jsonc`: usa los secretos `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` y `SESION_SECRETO`. Access (opcional) se crea en Zero Trust y se verifica con `ACCESS_TEAM_DOMAIN` y `ACCESS_AUD`.
 

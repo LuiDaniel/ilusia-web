@@ -19,7 +19,9 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ **Fase 1, parte de código, terminada** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): esquema completo de D1 (23 tablas + migraciones), semilla con los datos de la maqueta, la página de ventas leyendo todo desde D1, ficha `/p/[slug]`, demo `/demo/[slug]`, caché por etiquetas, SEO y eventos. Se desarrolló y probó en local contra el Worker real (D1 y KV simulados): 77 pruebas unitarias y 36 E2E pasan.
 - ✅ **Fase 2, parte de código, terminada** (con la limitación de «sin tarjeta»): acceso con doble verificación que **falla cerrado**, **Productos**, **Categorías**, **Preguntas**, **Contenido**, **Anuncios**, **Campañas**, **Ajustes** (WhatsApp, redes y reglas) y **Actividad**. Probada con 189 pruebas unitarias y 49 E2E (13 del panel, incluidos los flujos 4 y 5).
 - ⏳ **Falta para cerrar la Fase 2**: crear la OAuth App de GitHub, cargar los secretos y probar el login en preview (sin tarjeta), y **Medios** (R2, requiere tarjeta; pendiente de decidir alternativa). Hasta entonces el panel solo abre en local; en preview y producción queda cerrado a propósito.
-- ⏳ **Falta para cerrar la Fase 1** (necesita Cloudflare): ver la tienda en preview, medir **Lighthouse ≥ 90** y el **CPU por solicitud** (el plan gratis permite 10 ms; si Next.js lo supera habrá que decidir entre Workers Paid o ISR; decisión 14 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)). Lighthouse **no se midió todavía**.
+- ✅ **Lighthouse en preview (2 dic)**, inicio: celular 95 / 96 / 100 / 100 y escritorio 99 / 96 / 100 / 100 (rendimiento / accesibilidad / buenas prácticas / SEO). En celular: LCP 2.7 s, TBT 60 ms, CLS 0. Accesibilidad pierde puntos por el contraste de textos decorativos dentro de las mini demos (`enamorada__si`, `enamorada__no`, `escena__script`) a mitad de su animación.
+- ✅ **CPU por solicitud (2 dic, `wrangler tail`)**: con las páginas dinámicas gastaba **23–69 ms** (límite gratis: 10 ms). Se pasó la tienda a **ISR bajo demanda + intercepción de caché** (decisión 21 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)): ahora **3–6 ms** por visita; solo la primera visita de cada página tras vencer (una vez por hora) cuesta 40–330 ms. Los cambios del panel se ven al instante.
+- ⏳ **Falta para cerrar la Fase 1**: la imagen Open Graph de 1200 × 630.
 
 ---
 
@@ -69,7 +71,8 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 - [x] SEO: metadatos, Open Graph, `sitemap.ts`, `robots.ts` (pendiente: imagen Open Graph 1200 × 630)
 - [x] Eventos: `vio_demo`, `escribio_nombre` (sin datos personales)
 - [x] Pruebas: unitarias de temporada e insignias; E2E del flujo 1
-- [ ] Medir en preview: Lighthouse ≥ 90 y CPU por solicitud (requiere Cloudflare)
+- [x] Medir en preview: Lighthouse ≥ 90 (✅ 95 en celular) y CPU por solicitud (23–69 ms)
+- [x] Bajar el CPU por solicitud a 10 ms o menos: ISR + intercepción de caché, 3–6 ms (decisión 21)
 
 > Diferencias con la maqueta, anotadas en [diseno-ui.md](diseno-ui.md#diferencias-de-la-versión-en-código-respecto-a-la-maqueta-fase-1): la insignia «San Valentín» solo sale con la campaña visible, y no se enlazan páginas legales que aún no existen.
 

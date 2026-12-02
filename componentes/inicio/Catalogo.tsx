@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CategoriaTienda } from "../../servidor/productos/consultas";
 import type { TarjetaProducto as DatosTarjeta } from "../../servidor/tienda/vitrina";
 import { TarjetaProducto } from "./TarjetaProducto";
@@ -12,18 +12,21 @@ const TODOS = "todos";
 export function Catalogo({
   categorias,
   productos,
-  categoriaInicial,
   numeroWhatsapp,
 }: {
   categorias: CategoriaTienda[];
   productos: DatosTarjeta[];
-  /** Categoría preseleccionada (por ejemplo desde `/?cat=pareja`). */
-  categoriaInicial?: string;
   numeroWhatsapp: string | null;
 }) {
-  const inicial = categorias.some((c) => c.slug === categoriaInicial) ? categoriaInicial : TODOS;
-  const [categoria, setCategoria] = useState(inicial ?? TODOS);
+  const [categoria, setCategoria] = useState(TODOS);
   const [abierto, setAbierto] = useState<DatosTarjeta | null>(null);
+
+  // Categoría preseleccionada desde el enlace (`/?cat=pareja#detalles`, lo usan campañas y
+  // anuncios). Se lee en el navegador porque el inicio se sirve desde caché, igual para todos.
+  useEffect(() => {
+    const pedida = new URLSearchParams(window.location.search).get("cat");
+    if (pedida && categorias.some((c) => c.slug === pedida)) setCategoria(pedida);
+  }, [categorias]);
 
   return (
     <section className="seccion" id="detalles" aria-labelledby="titulo-detalles">
