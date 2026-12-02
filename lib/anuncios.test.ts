@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type AnuncioProgramable, anuncioVigente, elegirAnuncio } from "./anuncios";
+import { type AnuncioProgramable, anuncioVigente, elegirAnuncio, estadoAnuncio } from "./anuncios";
 
 const AHORA = 1_000;
 const anuncio = (cambios: Partial<AnuncioProgramable> = {}): AnuncioProgramable => ({
@@ -45,5 +45,31 @@ describe("elegirAnuncio", () => {
     const vencido = anuncio({ prioridad: 9, terminaEnMs: AHORA - 1 });
     const bueno = anuncio({ prioridad: 1 });
     expect(elegirAnuncio([vencido, bueno], "barra_superior", AHORA)).toBe(bueno);
+  });
+});
+
+describe("estadoAnuncio", () => {
+  it("distingue apagado, programado, vigente y terminado", () => {
+    expect(estadoAnuncio(anuncio({ activo: false }), AHORA)).toBe("apagado");
+    expect(estadoAnuncio(anuncio({ iniciaEnMs: AHORA + 1 }), AHORA)).toBe("programado");
+    expect(estadoAnuncio(anuncio(), AHORA)).toBe("vigente");
+    expect(estadoAnuncio(anuncio({ terminaEnMs: AHORA }), AHORA)).toBe("terminado");
+  });
+
+  it("apagado gana a las fechas", () => {
+    expect(estadoAnuncio(anuncio({ activo: false, terminaEnMs: AHORA - 5 }), AHORA)).toBe(
+      "apagado",
+    );
+  });
+
+  it("coincide con anuncioVigente", () => {
+    for (const a of [
+      anuncio(),
+      anuncio({ activo: false }),
+      anuncio({ terminaEnMs: AHORA }),
+      anuncio({ iniciaEnMs: AHORA + 9 }),
+    ]) {
+      expect(estadoAnuncio(a, AHORA) === "vigente").toBe(anuncioVigente(a, AHORA));
+    }
   });
 });

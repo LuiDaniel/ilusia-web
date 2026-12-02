@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { type ClaveVistaPrevia, esClaveVistaPrevia } from "../../lib/vistasPrevias";
 import { EscenaCarta } from "./EscenaCarta";
 import { EscenaCine } from "./EscenaCine";
 import { EscenaCofre } from "./EscenaCofre";
@@ -12,10 +13,10 @@ type PropiedadesEscena = { activa?: boolean };
 
 /**
  * Registro de mini demos. La clave es la columna `productos.vista_previa`.
- * Para agregar una: crear `EscenaXxx.tsx`, su CSS en `estilos/escenas.css` y registrarla aquí.
- * El panel (fase 2) valida que la clave exista en esta lista.
+ * Para agregar una: crear `EscenaXxx.tsx`, su CSS en `estilos/escenas.css`, sumar la clave en
+ * `lib/vistasPrevias.ts` y registrarla aquí (el compilador avisa si falta alguna).
  */
-const ESCENAS = {
+const ESCENAS: Record<ClaveVistaPrevia, ComponentType<PropiedadesEscena>> = {
   flores: EscenaFlores,
   enamorada: EscenaEnamorada,
   carta: EscenaCarta,
@@ -24,15 +25,9 @@ const ESCENAS = {
   cine: EscenaCine,
   cofre: EscenaCofre,
   mama: EscenaMama,
-} satisfies Record<string, ComponentType<PropiedadesEscena>>;
+};
 
-export type ClaveVistaPrevia = keyof typeof ESCENAS;
-
-export const CLAVES_VISTA_PREVIA = Object.keys(ESCENAS) as ClaveVistaPrevia[];
-
-export function esClaveVistaPrevia(clave: string): clave is ClaveVistaPrevia {
-  return clave in ESCENAS;
-}
+export { esClaveVistaPrevia };
 
 /**
  * La mini demo de un producto, a partir de su clave. Si la clave no existe muestra una escena

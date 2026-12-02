@@ -27,3 +27,13 @@ export function elegirAnuncio<T extends AnuncioProgramable>(
     .sort((a, b) => b.prioridad - a.prioridad || (b.iniciaEnMs ?? 0) - (a.iniciaEnMs ?? 0));
   return candidatos[0] ?? null;
 }
+
+export type EstadoAnuncio = "apagado" | "programado" | "vigente" | "terminado";
+
+/** El estado de un anuncio para mostrarlo en el panel. */
+export function estadoAnuncio(anuncio: AnuncioProgramable, ahoraMs: number): EstadoAnuncio {
+  if (!anuncio.activo) return "apagado";
+  if (anuncio.iniciaEnMs !== null && ahoraMs < anuncio.iniciaEnMs) return "programado";
+  if (anuncio.terminaEnMs !== null && ahoraMs >= anuncio.terminaEnMs) return "terminado";
+  return "vigente";
+}

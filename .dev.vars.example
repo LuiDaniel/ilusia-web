@@ -1,14 +1,20 @@
 # Copia este archivo como .dev.vars (nunca lo subas a git) y completa los valores.
+# `npm run entorno:local` lo hace por ti si todavía no existe.
 # En Cloudflare, los mismos nombres se cargan con: npx wrangler secret put NOMBRE
 # Detalle de cada variable: docs/infraestructura.md (10.2)
 
+# "local" habilita el modo de desarrollo del panel (solo desde localhost y sin Cloudflare Access).
+# En preview y producción lo fija wrangler.jsonc: nunca pongas "local" allí.
 ENTORNO=local
 URL_SITIO=http://localhost:3000
 URL_MEDIOS=http://localhost:3000/medios-locales
 
-# Panel de administrador
-ADMIN_EMAILS=
+# Panel de administrador.
+# En local, entra el PRIMER correo de la lista (sin pedir clave). Es solo para desarrollo.
+# Con roles (ADMIN_ROLES) solo entran los que aparecen allí. Vacío = todos son "dueno".
+ADMIN_EMAILS=dueno@ilusia.local
 ADMIN_ROLES=
+# Cloudflare Access (cuando exista; mientras estén vacíos, solo funciona el modo local):
 ACCESS_TEAM_DOMAIN=
 ACCESS_AUD=
 

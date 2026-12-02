@@ -25,7 +25,8 @@ export default defineConfig({
     ? undefined
     : {
         // Prepara la base local (migraciones + datos de la maqueta) y levanta el Worker real.
-        command: "npm run db:migrar:local && npm run db:semilla:local && npm run preview",
+        command:
+          "npm run entorno:local && npm run db:migrar:local && npm run db:semilla:local && npm run preview",
         url: urlLocal,
         reuseExistingServer: !process.env.CI,
         timeout: 300_000,

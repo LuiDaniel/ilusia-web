@@ -16,6 +16,10 @@
   --enlace: #ffd2c4;
   --noche: #0a1020;
   --negro: #05080f;
+
+  /* Avisos funcionales (panel y formularios) */
+  --error: #ffb3a7;
+  --exito: #9be3c2;
   --vidrio: rgba(20, 33, 61, 0.72);
   --fondo: linear-gradient(170deg, #14213d 0%, #34406a 45%, #6e5277 80%, #8e5568 100%);
 

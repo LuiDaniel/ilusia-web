@@ -17,10 +17,11 @@
     "db:migrar:local": "wrangler d1 migrations apply DB --local",
     "db:migrar:preview": "wrangler d1 migrations apply DB --remote --env preview",
     "db:migrar:remoto": "wrangler d1 migrations apply DB --remote",
-    "cf:tipos": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "cf:tipos": "node scripts/preparar-entorno-local.mjs && wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "db:semilla:local": "tsx db/semilla.ts local",
     "db:semilla:preview": "tsx db/semilla.ts preview",
-    "db:semilla:remoto": "tsx db/semilla.ts remoto"
+    "db:semilla:remoto": "tsx db/semilla.ts remoto",
+    "entorno:local": "node scripts/preparar-entorno-local.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",

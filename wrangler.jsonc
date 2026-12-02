@@ -10,14 +10,22 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
-  "observability": { "enabled": true },
-
+  "observability": {
+    "enabled": true
+  },
   // Archivos estáticos generados por OpenNext. No cambiar mientras no cambie el build.
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
 
   // El Worker se llama a sí mismo (lo exige OpenNext). "service" debe coincidir con "name".
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ilusia" }],
-
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "ilusia"
+    }
+  ],
   // IMPORTANTE: los id de abajo son marcadores. Se reemplazan por los reales después de
   // `npx wrangler d1 create ilusia` y `npx wrangler kv namespace create ...`
   // (ver docs/guia-cloudflare.md).
@@ -34,13 +42,38 @@
       "database_name": "ilusia",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "db/migraciones"
+    },
+    {
+      "binding": "ilusia_preview",
+      "database_name": "ilusia-preview",
+      "database_id": "e2bdeaad-7dcc-4190-918f-1dbbf034e649",
+      "remote": true
+    },
+    {
+      "binding": "ilusia",
+      "database_name": "ilusia",
+      "database_id": "494e485a-61ff-4108-95ef-eaaccb6b6fda",
+      "remote": true
     }
   ],
-
   // Caché incremental de OpenNext en KV (no requiere R2). Es eventualmente consistente:
   // un cambio hecho en el panel puede tardar hasta ~60 s en verse en todo el mundo.
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "00000000000000000000000000000000" }],
-
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "00000000000000000000000000000000"
+    },
+    {
+      "binding": "ILUSIA_CACHE",
+      "id": "eeb77333b3bf44e88cfb47a624d6894d",
+      "remote": true
+    },
+    {
+      "binding": "ILUSIA_CACHE_PREVIEW",
+      "id": "e3f59805d2a74ec8b2aa5c3c0a2222a4",
+      "remote": true
+    }
+  ],
   // ─── R2: PREPARADO, DESACTIVADO (requiere activar R2 en Cloudflare) ───
   // Se activa antes de la fase 2 (medios del panel). Al activarlo:
   //   1) crear los buckets (docs/guia-cloudflare.md, sección "Activar R2")
@@ -50,20 +83,27 @@
   //   { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
   //   { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" }
   // ],
-
   // El periodo solo puede ser 10 o 60 segundos. namespace_id debe ser único en la cuenta.
   "ratelimits": [
-    { "name": "LIMITE_CLAVE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    {
+      "name": "LIMITE_CLAVE",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
     {
       "name": "LIMITE_FORMULARIOS",
       "namespace_id": "1002",
-      "simple": { "limit": 10, "period": 60 }
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
     }
   ],
-
   // Sin "triggers.crons" todavía: el Worker aún no tiene manejador "scheduled".
   // Se agregan en la fase 3 junto con las tareas programadas (docs/base-de-datos.md §8.9).
-
   // Cloudflare Access (Zero Trust) no se configura aquí: se crea en el panel de Cloudflare
   // y el Worker lo verifica con los secretos ACCESS_TEAM_DOMAIN y ACCESS_AUD (fase 2).
   "vars": {
@@ -71,13 +111,17 @@
     "URL_SITIO": "https://ilusia.pe",
     "URL_MEDIOS": "https://medios.ilusia.pe"
   },
-
   // Wrangler NO hereda bindings ni variables en los entornos: se repiten aquí.
   "env": {
     "preview": {
       "name": "ilusia-preview",
       "workers_dev": true,
-      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ilusia-preview" }],
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "ilusia-preview"
+        }
+      ],
       "d1_databases": [
         {
           "binding": "DB",
@@ -94,18 +138,33 @@
       ],
       // Caché propia: preview y producción no deben compartir páginas generadas.
       "kv_namespaces": [
-        { "binding": "NEXT_INC_CACHE_KV", "id": "00000000000000000000000000000000" }
+        {
+          "binding": "NEXT_INC_CACHE_KV",
+          "id": "00000000000000000000000000000000"
+        }
       ],
       // "r2_buckets": [ ...mismos buckets de arriba (R2 PREPARADO, DESACTIVADO)... ],
       "ratelimits": [
-        { "name": "LIMITE_CLAVE", "namespace_id": "2001", "simple": { "limit": 5, "period": 60 } },
+        {
+          "name": "LIMITE_CLAVE",
+          "namespace_id": "2001",
+          "simple": {
+            "limit": 5,
+            "period": 60
+          }
+        },
         {
           "name": "LIMITE_FORMULARIOS",
           "namespace_id": "2002",
-          "simple": { "limit": 10, "period": 60 }
+          "simple": {
+            "limit": 10,
+            "period": 60
+          }
         }
       ],
-      "vars": { "ENTORNO": "preview" }
+      "vars": {
+        "ENTORNO": "preview"
+      }
     }
   }
 }
