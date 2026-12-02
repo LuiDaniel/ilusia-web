@@ -1,0 +1,77 @@
+name: CI
+
+# En cada Pull Request: revisar + test + build. Si Cloudflare ya está configurado
+# (variable del repositorio CLOUDFLARE_LISTO = true), además publica en preview
+# y corre las pruebas E2E contra esa URL. Ver docs/infraestructura.md §10.5.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    name: calidad
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Revisar (Biome + TypeScript)
+        run: npm run revisar
+      - name: Pruebas unitarias
+        run: npm run test
+      - name: Build de Next.js
+        run: npm run build
+
+  preview:
+    name: preview
+    needs: calidad
+    # Solo si Cloudflare está listo y el PR viene de este mismo repositorio (los forks no ven secretos).
+    if: ${{ vars.CLOUDFLARE_LISTO == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Un solo entorno de preview: si hay dos PR, el último gana.
+    concurrency:
+      group: deploy-preview
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Migraciones de la base de preview (si ya existen)
+        run: |
+          if [ -d db/migraciones ] && ls db/migraciones/*.sql >/dev/null 2>&1; then
+            npm run db:migrar:preview
+          else
+            echo "Todavía no hay migraciones."
+          fi
+      - name: Publicar en preview
+        run: npm run deploy:preview
+      - name: Instalar navegador de Playwright
+        run: npx playwright install --with-deps chromium
+      - name: E2E contra preview
+        env:
+          URL_PRUEBAS: ${{ vars.URL_PREVIEW }}
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: reporte-playwright
+          path: playwright-report/
+          retention-days: 7

@@ -31,3 +31,6 @@ npm-debug.log*
 
 # Archivos de marca empaquetados (ya están descomprimidos en public/marca)
 ilusia-marca.zip
+
+# Reportes de Playwright en CI
+blob-report/

@@ -1,0 +1,85 @@
+{
+  // Referencia: docs/infraestructura.md §10.1. Claves verificadas en la documentación
+  // oficial de Wrangler y OpenNext el 1 de diciembre de 2026.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ilusia",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+
+  // Archivos estáticos generados por OpenNext. No cambiar mientras no cambie el build.
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  // El Worker se llama a sí mismo (lo exige OpenNext). "service" debe coincidir con "name".
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ilusia" }],
+
+  // IMPORTANTE: el database_id de abajo es un marcador. Se reemplaza por el real
+  // después de ejecutar `npx wrangler d1 create ilusia` (ver docs/guia-cloudflare.md).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ilusia",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "db/migraciones"
+    }
+  ],
+
+  "r2_buckets": [
+    { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
+    { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" },
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ilusia-cache" }
+  ],
+
+  // El periodo solo puede ser 10 o 60 segundos. namespace_id debe ser único en la cuenta.
+  "ratelimits": [
+    { "name": "LIMITE_CLAVE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    {
+      "name": "LIMITE_FORMULARIOS",
+      "namespace_id": "1002",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
+
+  // Sin "triggers.crons" todavía: el Worker aún no tiene manejador "scheduled".
+  // Se agregan en la fase 3 junto con las tareas programadas (docs/base-de-datos.md §8.9).
+
+  "vars": {
+    "ENTORNO": "produccion",
+    "URL_SITIO": "https://ilusia.pe",
+    "URL_MEDIOS": "https://medios.ilusia.pe"
+  },
+
+  // Wrangler NO hereda bindings ni variables en los entornos: se repiten aquí.
+  "env": {
+    "preview": {
+      "name": "ilusia-preview",
+      "workers_dev": true,
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ilusia-preview" }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "ilusia-preview",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "db/migraciones"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
+        { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" },
+        // Caché propia: preview y producción no deben compartir páginas generadas.
+        { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ilusia-cache-preview" }
+      ],
+      "ratelimits": [
+        { "name": "LIMITE_CLAVE", "namespace_id": "2001", "simple": { "limit": 5, "period": 60 } },
+        {
+          "name": "LIMITE_FORMULARIOS",
+          "namespace_id": "2002",
+          "simple": { "limit": 10, "period": 60 }
+        }
+      ],
+      "vars": { "ENTORNO": "preview" }
+    }
+  }
+}

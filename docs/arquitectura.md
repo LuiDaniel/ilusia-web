@@ -91,7 +91,7 @@ ilusia/
 │  │  ├─ medios/[...clave]/route.ts  ← entrega archivos privados de R2 con permisos
 │  │  ├─ subidas/route.ts            ← subida de fotos (editor y panel)
 │  │  └─ webhooks/[proveedor]/route.ts ← pasarelas de pago (fase 6)
-│  ├─ layout.tsx  globals.css  icon.svg  robots.ts  sitemap.ts
+│  ├─ layout.tsx  icon.svg  robots.ts  sitemap.ts
 ├─ componentes/
 │  ├─ comunes/                       ← Logo, Simbolos (SVG), Nombre, Boton, Dialogo…
 │  ├─ inicio/                        ← secciones de la página de ventas
@@ -111,7 +111,7 @@ ilusia/
 │  └─ cliente.ts                     ← obtiene D1 del contexto de Cloudflare
 ├─ plantillas/                       ← plantillas de productos (ver plantillas.md)
 ├─ vip/                              ← proyectos VIP a medida
-├─ estilos/                          ← base.css, inicio.css, escenas.css, admin.css
+├─ estilos/                          ← base.css (tokens), proximamente.css, inicio.css, escenas.css, admin.css
 ├─ lib/                              ← utilidades sin acceso a datos (formatos, whatsapp, temporada)
 ├─ public/                           ← marca/, musica/
 ├─ pruebas/                          ← e2e de Playwright
@@ -198,5 +198,10 @@ Detalle de configuración, secretos y despliegue en [infraestructura.md](infraes
 | 7 | **Pago manual con Yape/Plin** primero | Pasarela desde el día 1 | Cero comisión y cero trámites para validar el negocio. La pasarela llega en la fase 6. |
 | 8 | **Dinero en céntimos enteros** | Decimales | Evita errores de redondeo. |
 | 9 | Nombres de código **en español** | Inglés | El equipo y el negocio hablan español; el panel de D1 se lee directo. |
+
+| 10 | **Drizzle estable** (`drizzle-orm` 0.45 + `drizzle-kit` 0.31), no la línea 1.0 RC | Drizzle 1.0 RC | 1 dic 2026. La 0.31 genera archivos `.sql` planos que `wrangler d1 migrations apply` lee; la 1.0 cambia a carpetas por migración y no está verificada con Wrangler. Reevaluar cuando salga la 1.0 estable. |
+| 11 | **Caché de OpenNext**: solo R2 en la fase 0; cola (Durable Objects) + caché de etiquetas (D1) en la fase 1 | `doShardedTagCache` | 1 dic 2026. Es la opción que OpenNext recomienda para sitios pequeños con revalidación; se activa cuando se use `revalidateTag`. |
+| 12 | **Bucket de caché separado para preview** (`ilusia-cache-preview`) | Compartir `ilusia-cache` | Preview y producción tienen builds distintos; compartir caché serviría páginas equivocadas. |
+| 13 | **TypeScript 7** se mantiene | `typescript@5` | 1 dic 2026. `next build` y `tsc --noEmit` funcionan con 7.0.2. |
 
 > Nueva decisión importante = nueva fila aquí, con fecha si cambia una anterior.

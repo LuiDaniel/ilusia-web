@@ -47,12 +47,15 @@ npm run db:migrar:local   # aplicar migraciones a D1 local
 npm run deploy:preview    # publicar en preview
 ```
 
-> En la fase 0 algunos scripts todavía no existen: créalos según `docs/infraestructura.md`.
+> Los scripts de semilla (`db:semilla:*`) llegan en la fase 1.
 
 ## Estado y avisos
 
 - Ver la sección **"Estado actual"** de `docs/roadmap.md`.
-- Instalado: Next.js 16.4, React 19.3 y **TypeScript 7.0**. Si Next.js no es compatible con TypeScript 7, instalar `typescript@5`.
+- Instalado: Next.js 16.4, React 19.3 y **TypeScript 7.0** (verificado: compila y `tsc --noEmit` funciona; no hace falta `typescript@5`).
+- **Windows:** OpenNext funciona en Windows nativo (con avisos); el CI corre en Linux. Usa **PowerShell** (no Git Bash) para `npm run test`: Git Bash escribe la ruta como `d:` en minúscula y Vitest falla con "failed to find the current suite".
+- Drizzle: se usa la línea estable 0.45/0.31 a propósito (decisión 10 en `docs/arquitectura.md`).
+- Cuentas (GitHub, Cloudflare): ver `docs/guia-cloudflare.md`. Los workflows de deploy se encienden con la variable `CLOUDFLARE_LISTO`.
 - Las claves exactas de configuración de OpenNext, Wrangler, rate limiting y Access cambian con el tiempo: **verificarlas en la documentación oficial** antes de escribirlas; lo de `docs/infraestructura.md` es una referencia.
 - Una app Next.js completa probablemente necesite **Workers Paid** (~US$ 5/mes) en producción por tamaño y CPU. Medir el tamaño del Worker en la fase 0.
 

@@ -23,6 +23,7 @@ Esta carpeta explica **qué es Ilusia, cómo funciona y cómo se construye**. Es
 | 4 | [plantillas.md](plantillas.md) | Cómo se crea un producto (una plantilla) y qué reglas cumple |
 | 10 | [infraestructura.md](infraestructura.md) | Configuración de Cloudflare, secretos, scripts, CI/CD, dominio, costos y respaldos |
 | 11 | [calidad-y-seguridad.md](calidad-y-seguridad.md) | Reglas de código, pruebas, seguridad, privacidad, rendimiento y "terminado" |
+| — | [guia-cloudflare.md](guia-cloudflare.md) | Guía paso a paso para poner Ilusia en GitHub y Cloudflare (una sola vez) |
 
 ### Plan
 | # | Documento | De qué trata |

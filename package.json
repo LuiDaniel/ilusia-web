@@ -5,17 +5,40 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy:preview": "opennextjs-cloudflare build --env preview && opennextjs-cloudflare deploy --env preview",
+    "revisar": "biome check . && tsc --noEmit",
+    "revisar:arreglar": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:generar": "drizzle-kit generate",
+    "db:migrar:local": "wrangler d1 migrations apply DB --local",
+    "db:migrar:preview": "wrangler d1 migrations apply DB --remote --env preview",
+    "db:migrar:remoto": "wrangler d1 migrations apply DB --remote",
+    "cf:tipos": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
+    "drizzle-orm": "^0.45.4",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2"
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

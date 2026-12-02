@@ -10,25 +10,26 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 
 - ✅ Documentación completa (esta carpeta) y manual de marca.
 - ✅ Maqueta aprobada de la página de ventas: [../diseno/pagina-de-ventas.html](../diseno/pagina-de-ventas.html).
-- ✅ Instalados en el repositorio: Next.js 16, React 19, TypeScript, sus tipos y los archivos de marca (`public/marca/`, `app/icon.svg`).
-- ✅ Creados: `package.json`, `tsconfig.json`, `next.config.ts`, `.gitignore`, `.dev.vars.example`, `CLAUDE.md`.
-- ⚠️ Pendiente de verificar: Next.js 16 con **TypeScript 7**. Si el build falla por TypeScript, instalar `typescript@5`.
-- ⏳ Aún no hay código de la app (`app/layout.tsx`, páginas, componentes).
-
----
+- ✅ **Fase 0, parte de código, terminada** (todo lo que no necesita cuentas): git, OpenNext + Wrangler, Drizzle, Biome, Vitest, Playwright, layout con fuentes, `estilos/base.css` con los tokens, página "Muy pronto" y workflows de GitHub Actions. `npm run revisar`, `npm run test` y `npm run build` pasan; el E2E pasa contra el Worker local.
+- ✅ **Next.js 16.4 compila con TypeScript 7.0** (verificado con `next build`; no hace falta `typescript@5`).
+- ✅ Tamaño del Worker medido: ~988 KiB comprimido (límite gratis ~3 MiB). Se vuelve a medir en cada fase.
+- ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1, R2, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
+- ⏳ Aún no hay datos ni esquema: empieza en la Fase 1.
 
 ## Fase 0: Fundaciones · 1–7 dic
 
 **Objetivo:** un repositorio profesional que ya se publica en Cloudflare.
 
-- [ ] `git init`, repositorio privado en GitHub y protección de `main`
-- [ ] Agregar OpenNext (`@opennextjs/cloudflare`), `wrangler.jsonc`, `open-next.config.ts`
-- [ ] Biome, Vitest y Playwright configurados; scripts de [infraestructura.md](infraestructura.md#104-scripts-del-proyecto)
-- [ ] Drizzle + `drizzle.config.ts` + `db/cliente.ts`
+- [x] `git init` (rama `main`, `origin` apuntando a `LuiDaniel/ilusia-web`)
+- [ ] Subir a GitHub (privado) y proteger `main`: **lo haces tú**, ver [guia-cloudflare.md](guia-cloudflare.md) (A)
+- [x] Agregar OpenNext (`@opennextjs/cloudflare`), `wrangler.jsonc`, `open-next.config.ts`
+- [x] Biome, Vitest y Playwright configurados; scripts de [infraestructura.md](infraestructura.md#104-scripts-del-proyecto)
+- [x] Drizzle + `drizzle.config.ts` + `db/cliente.ts`
 - [ ] Cloudflare: D1 (`ilusia`, `ilusia-preview`), R2 (3 buckets), Turnstile, Web Analytics
-- [ ] GitHub Actions: revisar + test + build en cada PR; deploy a preview y a producción
-- [ ] `app/layout.tsx` con fuentes, metadatos y `estilos/base.css` (tokens de la maqueta)
-- [ ] Página "Próximamente" publicada en `ilusia-preview` y en `*.workers.dev`
+- [x] GitHub Actions: revisar + test + build en cada PR; deploy a preview y a producción (listos; se encienden con la variable `CLOUDFLARE_LISTO`)
+- [x] `app/layout.tsx` con fuentes, metadatos y `estilos/base.css` (tokens de la maqueta)
+- [x] Página "Muy pronto" hecha y verificada en local (celular y escritorio)
+- [ ] Página publicada en `ilusia-preview` y en `*.workers.dev` (requiere Cloudflare)
 
 **Sale cuando:** un `git push` a `main` publica automáticamente y el CI está en verde.
 

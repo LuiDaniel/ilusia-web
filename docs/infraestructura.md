@@ -14,12 +14,26 @@ Todo corre en **Cloudflare**. El código está en **GitHub** y se publica con **
 | R2 | `ilusia-privado` | `R2_PRIVADO` | Fotos de regalos, comprobantes, VIP |
 | R2 | `ilusia-cache` | `NEXT_INC_CACHE_R2_BUCKET` | Caché incremental de OpenNext |
 | Rate Limiting | `LIMITE_CLAVE`, `LIMITE_FORMULARIOS` | igual | Intentos de pregunta secreta y envíos de formularios |
+| Service binding | el propio Worker | `WORKER_SELF_REFERENCE` | Lo exige OpenNext (el Worker se llama a sí mismo) |
+| R2 | `ilusia-cache-preview` | `NEXT_INC_CACHE_R2_BUCKET` (solo en `env.preview`) | Caché incremental propia de preview |
 | Cron Triggers | — | — | Ver [base-de-datos.md](base-de-datos.md#89-tareas-programadas-cron-triggers) |
 | Access | Aplicación "ilusia admin" | — | Protege `/admin/*` |
 | Turnstile | Widget "ilusia" | — | Anti-spam en formularios públicos |
 | Web Analytics | Sitio `ilusia.pe` | — | Visitas sin cookies |
 
-### `wrangler.jsonc` (referencia)
+### `wrangler.jsonc`
+
+El archivo real está en la raíz del repositorio y sus claves fueron verificadas contra la documentación oficial el 1 de diciembre de 2026. Lo de abajo es solo una referencia resumida; **manda el archivo real**. Diferencias importantes con esta referencia:
+
+- Se agrega `services` con `WORKER_SELF_REFERENCE` (obligatorio en OpenNext).
+- `compatibility_date` es `2026-12-01`.
+- Todavía **no hay `triggers.crons`**: el Worker aún no tiene manejador `scheduled` (se agregan en la fase 3).
+- Wrangler **no hereda** `vars`, `d1_databases`, `r2_buckets` ni `services` dentro de `env.preview`, por eso se repiten ahí.
+- El `database_id` de D1 es un marcador (`0000…`) hasta que se cree la base ([guia-cloudflare.md](guia-cloudflare.md)).
+- `ratelimits`: el periodo solo puede ser 10 o 60 segundos y `namespace_id` es único por cuenta (preview usa 2001 y 2002).
+- La caché de etiquetas de OpenNext (D1 o Durable Objects) y la cola se agregan en la fase 1, cuando se use `revalidateTag`.
+
+Referencia original:
 
 ```jsonc
 {
@@ -96,6 +110,8 @@ Todo corre en **Cloudflare**. El código está en **GitHub** y se publica con **
 9. Aplicar migraciones y semilla: `npm run db:migrar:remoto` y `npm run db:semilla:remoto`.
 10. Primer deploy: `npm run deploy`.
 
+> Guía detallada y en lenguaje sencillo: [guia-cloudflare.md](guia-cloudflare.md). Se necesitan 4 buckets: `ilusia-publico`, `ilusia-privado`, `ilusia-cache` e `ilusia-cache-preview`.
+
 ## 10.4 Scripts del proyecto
 
 | Script | Qué hace |
@@ -106,11 +122,12 @@ Todo corre en **Cloudflare**. El código está en **GitHub** y se publica con **
 | `npm run deploy` | Build con OpenNext + `wrangler deploy` |
 | `npm run deploy:preview` | Igual, al entorno preview |
 | `npm run revisar` | Biome (formato y lint) + `tsc --noEmit` |
+| `npm run revisar:arreglar` | Biome arregla formato y orden de imports |
 | `npm run test` | Vitest |
 | `npm run test:e2e` | Playwright contra `npm run preview` |
 | `npm run db:generar` | `drizzle-kit generate`: crea la migración SQL desde el esquema |
 | `npm run db:migrar:local` / `:preview` / `:remoto` | `wrangler d1 migrations apply` |
-| `npm run db:semilla:local` / `:remoto` | Carga datos iniciales |
+| `npm run db:semilla:local` / `:remoto` | Carga datos iniciales (**fase 1**, aún no existe) |
 | `npm run cf:tipos` | `wrangler types`: genera los tipos de los bindings |
 
 ## 10.5 Flujo de trabajo y CI/CD
@@ -126,6 +143,8 @@ Todo corre en **Cloudflare**. El código está en **GitHub** y se publica con **
 - **Cada PR**: Biome, TypeScript, Vitest y build. Si pasa, deploy a **preview** y Playwright contra preview.
 - **Merge a `main`**: migraciones D1 a producción → deploy → prueba de humo (carga `/`, una ficha y `/admin` responde con redirección a Access).
 - Secretos de GitHub: `CLOUDFLARE_API_TOKEN` (permisos mínimos: Workers, D1, R2) y `CLOUDFLARE_ACCOUNT_ID`.
+- Variables de GitHub: `CLOUDFLARE_LISTO` (`true` enciende los deploys automáticos), `URL_PREVIEW` y `URL_PRODUCCION`.
+- Workflows: `.github/workflows/ci.yml` (cada PR) y `.github/workflows/produccion.yml` (push a `main`). Hay un solo entorno preview: dos PR abiertos a la vez se pisan.
 - **Volver atrás**: `npx wrangler rollback` restaura la versión anterior del Worker. Para la base de datos, D1 Time Travel.
 
 ## 10.6 Dominio
