@@ -37,13 +37,14 @@ Next.js 16 (App Router) · React 19 · TypeScript estricto · Cloudflare Workers
 ## Comandos (ver `docs/infraestructura.md` §10.4)
 
 ```bash
-npm run dev               # desarrollo
+npm run dev               # desarrollo (antes, una vez: npm run db:migrar:local && npm run db:semilla:local)
 npm run preview           # Worker real en local (OpenNext + wrangler)
 npm run revisar           # Biome + TypeScript
 npm run test              # Vitest
 npm run test:e2e          # Playwright
 npm run db:generar        # nueva migración desde el esquema
 npm run db:migrar:local   # aplicar migraciones a D1 local
+npm run db:semilla:local   # cargar los datos de la tienda en D1 local (repetible)
 npm run deploy:preview    # publicar en preview
 ```
 

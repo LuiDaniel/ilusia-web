@@ -16,6 +16,12 @@ describe("whatsapp", () => {
     );
   });
 
+  it("puede incluir el plan elegido", () => {
+    expect(mensajeLoQuiero("Flores amarillas", "Ana", "Plus")).toBe(
+      'Hola Ilusia, quiero el detalle "Flores amarillas" (plan Plus) para Ana.',
+    );
+  });
+
   it("sin número abre WhatsApp sin contacto", () => {
     expect(enlaceWhatsapp(null, "Hola")).toBe("https://wa.me/?text=Hola");
   });

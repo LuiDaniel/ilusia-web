@@ -41,7 +41,7 @@ export function campanaVisible(campana: CampanaTemporada, ahoraMs: number): bool
 
 /** De las campañas visibles hoy, la del evento más cercano. */
 export function elegirCampana<T extends CampanaTemporada>(
-  campanas: T[],
+  campanas: readonly T[],
   ahoraMs: number,
 ): T | null {
   const visibles = campanas.filter((c) => campanaVisible(c, ahoraMs));

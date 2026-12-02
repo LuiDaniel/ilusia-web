@@ -12,8 +12,13 @@ export function enlaceWhatsapp(numero: string | null | undefined, mensaje: strin
   return `https://wa.me/${base ?? ""}?text=${encodeURIComponent(mensaje)}`;
 }
 
-export function mensajeLoQuiero(nombreProducto: string, nombrePara: string): string {
-  return `Hola Ilusia, quiero el detalle "${nombreProducto}" para ${nombrePara}.`;
+export function mensajeLoQuiero(
+  nombreProducto: string,
+  nombrePara: string,
+  nombreNivel?: string,
+): string {
+  const plan = nombreNivel ? ` (plan ${nombreNivel})` : "";
+  return `Hola Ilusia, quiero el detalle "${nombreProducto}"${plan} para ${nombrePara}.`;
 }
 
 export const MENSAJE_GENERAL = "Hola Ilusia, quiero un detalle.";

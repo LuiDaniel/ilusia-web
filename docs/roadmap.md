@@ -15,7 +15,8 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ Tamaño del Worker medido: ~992 KiB comprimido (la documentación de Cloudflare de dic. 2026 indica un límite de 64 MiB sin comprimir en el plan gratis). Se vuelve a medir en cada fase.
 - 🔒 **Modo sin tarjeta** (decisión del 1 dic): se trabaja solo con Workers gratis, D1 y KV. R2 y Access quedan preparados y apagados; ver "Pendiente de activar" abajo. La caché de OpenNext usa KV (incremental) + D1 (etiquetas).
 - ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1 y KV, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
-- ▶️ **Fase 1 en curso** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): se desarrolla y prueba en local; publicar en preview llegará cuando exista Cloudflare.
+- ✅ **Fase 1, parte de código, terminada** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): esquema completo de D1 (23 tablas + migraciones), semilla con los datos de la maqueta, la página de ventas leyendo todo desde D1, ficha `/p/[slug]`, demo `/demo/[slug]`, caché por etiquetas, SEO y eventos. Se desarrolló y probó en local contra el Worker real (D1 y KV simulados): 77 pruebas unitarias y 36 E2E pasan.
+- ⏳ **Falta para cerrar la Fase 1** (necesita Cloudflare): ver la tienda en preview, medir **Lighthouse ≥ 90** y el **CPU por solicitud** (el plan gratis permite 10 ms; si Next.js lo supera habrá que decidir entre Workers Paid o ISR; decisión 14 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)). Lighthouse **no se midió todavía**.
 
 ---
 
@@ -45,7 +46,7 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 - [ ] ⏸️ Cloudflare: R2 (`ilusia-publico`, `ilusia-privado`) y Access: **aplazados hasta tener tarjeta** (antes de la Fase 2)
 - [x] GitHub Actions: revisar + test + build en cada PR; deploy a preview y a producción (listos; se encienden con la variable `CLOUDFLARE_LISTO`)
 - [x] `app/layout.tsx` con fuentes, metadatos y `estilos/base.css` (tokens de la maqueta)
-- [x] Página "Muy pronto" hecha y verificada en local (celular y escritorio)
+- [x] Página "Muy pronto" hecha y verificada en local (ya reemplazada por la tienda de la Fase 1; si hace falta una portada mientras tanto, se recupera del historial de git)
 - [ ] Página publicada en `ilusia-preview` y en `*.workers.dev` (requiere Cloudflare)
 
 **Sale cuando:** un `git push` a `main` publica automáticamente y el CI está en verde.
@@ -54,16 +55,19 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 
 **Objetivo:** la página de ventas de la maqueta, funcionando con datos reales de D1.
 
-- [ ] Esquema completo de [base-de-datos.md](base-de-datos.md) (todas las tablas, aunque algunas se usen después) + primera migración
-- [ ] Semilla: categorías, niveles, 8 productos con las mini demos, preguntas y contenido de la maqueta
-- [ ] `estilos/inicio.css` y `estilos/escenas.css` desde la maqueta
-- [ ] Componentes de [diseno-ui.md §7.9](diseno-ui.md#79-de-la-maqueta-al-código): secciones, mini demos, `Simbolos`, `Logo`, `NombreProvider`
-- [ ] Inicio (`/`) leyendo productos, precios, niveles, campaña activa, anuncios, contenido y preguntas desde D1
-- [ ] Ficha `/p/[slug]` y demo `/demo/[slug]`
-- [ ] Caché con revalidación por etiquetas
-- [ ] SEO: metadatos, Open Graph, `sitemap.ts`, `robots.ts`
-- [ ] Eventos: `vio_demo`, `escribio_nombre`
-- [ ] Pruebas: unitarias de temporada e insignias; E2E del flujo 1
+- [x] Esquema completo de [base-de-datos.md](base-de-datos.md) (23 tablas) + primera migración (`0001_esquema_completo.sql`)
+- [x] Semilla: categorías, niveles, 8 productos con las mini demos, campañas, preguntas y contenido de la maqueta (`npm run db:semilla:*`, repetible)
+- [x] `estilos/inicio.css` y `estilos/escenas.css` desde la maqueta (más `ficha.css`); revisados contra la maqueta con capturas
+- [x] Componentes de [diseno-ui.md §7.9](diseno-ui.md#79-de-la-maqueta-al-código): secciones, mini demos, `Simbolos`, `Logo`, `NombreProvider`
+- [x] Inicio (`/`) leyendo productos, precios, niveles, campaña activa, anuncios, contenido y preguntas desde D1
+- [x] Ficha `/p/[slug]` y demo `/demo/[slug]`
+- [x] Caché con revalidación por etiquetas (`servidor/comun/cache.ts`; la invalidación real la dispara el panel en la fase 2)
+- [x] SEO: metadatos, Open Graph, `sitemap.ts`, `robots.ts` (pendiente: imagen Open Graph 1200 × 630)
+- [x] Eventos: `vio_demo`, `escribio_nombre` (sin datos personales)
+- [x] Pruebas: unitarias de temporada e insignias; E2E del flujo 1
+- [ ] Medir en preview: Lighthouse ≥ 90 y CPU por solicitud (requiere Cloudflare)
+
+> Diferencias con la maqueta, anotadas en [diseno-ui.md](diseno-ui.md#diferencias-de-la-versión-en-código-respecto-a-la-maqueta-fase-1): la insignia «San Valentín» solo sale con la campaña visible, y no se enlazan páginas legales que aún no existen.
 
 **Sale cuando:** la tienda en preview se ve igual que la maqueta, en celular y escritorio, con Lighthouse ≥ 90.
 

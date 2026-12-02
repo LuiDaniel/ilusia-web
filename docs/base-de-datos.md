@@ -69,7 +69,7 @@ Motor: **Cloudflare D1** (SQLite). Esquema y migraciones con **Drizzle ORM**. El
 | `descripcion` | texto | Texto largo para la ficha |
 | `tipo` | `ligera` \| `cinematografica` | Ver [plantillas.md](plantillas.md) |
 | `estado` | `borrador` \| `activo` \| `pausado` \| `archivado` | Solo `activo` aparece en la tienda |
-| `destacado` | booleano | Aparece en el teléfono del hero y primero en el catálogo |
+| `destacado` | booleano | Aparece en el teléfono del hero (hasta 3, por `orden`). El catálogo se ordena solo por `orden`, igual que la maqueta aprobada. |
 | `insignia_manual` | texto, opcional | Texto libre del panel ("Edición limitada") |
 | `nuevo_hasta` | fecha, opcional | Muestra "Nuevo" hasta esta fecha (por defecto: 30 días desde que se activa) |
 | `orden` | entero | Orden manual en el catálogo |
@@ -144,7 +144,7 @@ Fechas especiales (San Valentín, Día de la Madre…). Alimentan el **banner de
 |---|---|---|
 | `id` | texto PK | |
 | `slug` | texto único | `san-valentin-2027` |
-| `nombre` | texto | "San Valentín" |
+| `nombre` | texto | "San Valentín". Se usa en "Faltan N días para <nombre>", así que lleva el artículo cuando hace falta: "el Día de la Madre". En las insignias se muestra sin el artículo. |
 | `fecha_evento` | fecha | 14/02/2027 |
 | `mostrar_desde` | fecha | Normalmente 30 días antes |
 | `texto_banner` | texto | "Pide hoy y lo tienes listo en minutos." |
@@ -194,6 +194,7 @@ Configuración del negocio (una fila por clave).
 | `pedidos.horas_para_pagar` | `48` |
 | `regalos.dias_vigencia_basico` | `365` |
 | `mas_pedido.minimo_ventas` | `10` (mínimo de ventas en 30 días para mostrar la insignia) |
+| `vip.desde_centimos` | `8000` (precio "desde" del plan VIP en la sección Planes; el VIP no tiene precio por producto) |
 
 ## 8.5 Ventas
 
@@ -350,5 +351,12 @@ Un cron resume cada día en `metricas_diarias` (`fecha`, `producto_id`, `vistas_
 
 - **Cambiar el esquema** = editar `db/esquema/*.ts` → `npm run db:generar` → revisar el SQL generado → `npm run db:migrar:local` → probar → commit. En preview y producción las migraciones se aplican en el pipeline **antes** del deploy.
 - **Nunca** editar una migración ya aplicada; se crea una nueva.
-- **Semilla** (`db/semilla.ts`): categorías, niveles con sus límites, las 8 mini demos como productos en `borrador`, preguntas frecuentes, contenido inicial (los textos de la maqueta) y ajustes vacíos.
+- **Semilla** (`db/semilla.ts`, datos en `db/semilla/datos.ts`): categorías, niveles con sus límites, las 8 mini demos como productos, campañas de temporada, preguntas frecuentes, contenido inicial (los textos de la maqueta) y ajustes (sin WhatsApp: lo configura el dueño). Se corre con `npm run db:semilla:local | :preview | :remoto`.
+  - Es **repetible**: usa `INSERT … ON CONFLICT DO NOTHING`, así que nunca pisa lo que se editó desde el panel.
+  - Los ids de la semilla son **legibles y fijos** (`prod-flores-amarillas`) para poder repetirla; el resto del sistema usa UUID.
+  - Decisión de la fase 1: los 8 productos quedan en **`activo`** (y no en `borrador`) para que la tienda se vea como la maqueta. **Antes del lanzamiento (fase 5), todo producto sin plantilla real debe pasar a `borrador`**, para no vender algo que no existe.
+  - Los precios de la semilla (Básico S/ 12–15, Plus +S/ 13) son referenciales (ver [negocio.md](negocio.md#13-niveles-y-precios-referenciales)).
+
+### Tabla de la caché de OpenNext (`revalidations`)
+La migración `0000_cache_etiquetas.sql` crea la tabla `revalidations` (`tag`, `revalidatedAt`, `stale`, `expire`) que usa el adaptador de OpenNext para saber qué etiquetas se revalidaron. Es una migración manual (no está en `db/esquema/` porque Drizzle no expresa `UNIQUE … ON CONFLICT REPLACE`). **No tocarla.**
 - **Copias**: D1 Time Travel permite volver a cualquier minuto de los últimos días (ver plazo vigente en la documentación de Cloudflare). Además, exportación semanal (`wrangler d1 export`) a R2 privado desde GitHub Actions.

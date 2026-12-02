@@ -161,6 +161,21 @@ Cada producto del catálogo tiene una **mini demo hecha solo con HTML + CSS** (s
 | Logo de WhatsApp | Ícono genérico de chat + texto | Evita usar una marca ajena como decoración |
 | Sección de reacciones y contador | **No aparece** | Se agregará con videos y números reales |
 
+### Diferencias de la versión en código respecto a la maqueta (fase 1)
+
+| Maqueta | Código | Por qué |
+|---|---|---|
+| Insignia «San Valentín» siempre visible en la carta | Solo mientras la campaña esté visible (desde 30 días antes) | Es una regla automática de datos reales: antes del 15 de enero no es San Valentín |
+| Banner de temporada calculado en el navegador | Calculado en el servidor desde la tabla `campanas` | Se edita desde el panel; se oculta si no hay campaña visible |
+| Enlaces a Privacidad y Términos (`#`) | No se muestran todavía | Esas páginas son de la fase 5; no se enlaza a páginas que no existen |
+| Pie: «Diseño de referencia: textos, precios y enlaces son provisionales» | «© año Ilusia. Hecho en Perú.» | Texto de producción |
+| TikTok e Instagram con `#` | Solo aparecen si están configurados en el panel (`ajustes.redes`) | Nada de enlaces vacíos |
+| WhatsApp con `wa.me/` sin número | Igual hasta que se configure el número en el panel | El número es dato del negocio, no del código |
+| Fotogramas del VIP como `div role="list"` | `<ul>`/`<li>` | Elemento semántico real |
+| Chips con `div role="group"` | `<fieldset>` con leyenda oculta | Elemento semántico real |
+| Visor clonaba el DOM de la tarjeta | Renderiza la misma mini demo con React | Sin duplicar marcado |
+| — | Enlace «Saltar al contenido» y `?cat=` para preseleccionar una categoría | Accesibilidad y enlaces de campaña |
+
 ## 7.8 Pendientes antes de lanzar
 
 - [ ] Número real de WhatsApp en todos los enlaces (`wa.me/51…`).
@@ -174,7 +189,7 @@ Cada producto del catálogo tiene una **mini demo hecha solo con HTML + CSS** (s
 
 | Maqueta | Next.js |
 |---|---|
-| `<style>` del archivo | `estilos/base.css`, `estilos/inicio.css`, `estilos/escenas.css` (importados en `app/globals.css`) |
+| `<style>` del archivo | `estilos/base.css` (tokens, reset, botones; lo importa `app/layout.tsx`), `estilos/inicio.css` (secciones), `estilos/escenas.css` (mini demos) y `estilos/ficha.css` (ficha y demo); los tres últimos los importa `app/(tienda)/layout.tsx`. Los colores sueltos de la maqueta fuera de las escenas pasaron a tokens. |
 | Fuentes de Google Fonts | `next/font/google` (sin parpadeo de texto) |
 | `<svg>` de símbolos | Componente `Simbolos` |
 | Cada sección | Un componente en `componentes/inicio/` |

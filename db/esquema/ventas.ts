@@ -71,7 +71,7 @@ export const pedidos = sqliteTable(
     productoId: text("producto_id")
       .notNull()
       .references(() => productos.id),
-    nivel: text("nivel")
+    nivel: text("nivel", { enum: CLAVES_NIVEL })
       .notNull()
       .references(() => niveles.clave),
     estado: text("estado", { enum: ESTADOS_PEDIDO }).notNull().default("pendiente_pago"),

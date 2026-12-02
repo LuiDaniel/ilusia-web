@@ -129,7 +129,7 @@ Referencia original:
 | `npm run test:e2e` | Playwright contra `npm run preview` |
 | `npm run db:generar` | `drizzle-kit generate`: crea la migración SQL desde el esquema |
 | `npm run db:migrar:local` / `:preview` / `:remoto` | `wrangler d1 migrations apply` |
-| `npm run db:semilla:local` / `:remoto` | Carga datos iniciales (**fase 1**, aún no existe) |
+| `npm run db:semilla:local` / `:preview` / `:remoto` | Carga los datos iniciales de la tienda (repetible, no pisa ediciones) |
 | `npm run cf:tipos` | `wrangler types`: genera los tipos de los bindings |
 
 ## 10.5 Flujo de trabajo y CI/CD

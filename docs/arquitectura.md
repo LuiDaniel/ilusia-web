@@ -126,7 +126,7 @@ ilusia/
 
 | Ruta | Quién | Render | Notas |
 |---|---|---|---|
-| `/` | Todos | Estática + revalidación por etiqueta | Se regenera al guardar productos, anuncios o contenido en el panel. |
+| `/` | Todos | Dinámica; **datos** en caché con etiquetas | La página se arma en cada visita con datos de la caché (KV). Se invalidan al guardar productos, anuncios o contenido en el panel. |
 | `/p/[slug]` | Todos | Estática + revalidación | Una por producto activo. SEO propio. |
 | `/demo/[slug]` | Todos | Estática | Datos de demo del producto + marca de agua. |
 | `/pedido/[numero]?t=…` | Comprador | Dinámica | Instrucciones de pago y estado. Requiere el token del pedido. |
@@ -154,7 +154,7 @@ Reglas:
 
 ## 2.7 Caché y rendimiento
 
-- **Páginas públicas**: estáticas con **revalidación por etiquetas** (`productos`, `producto:<slug>`, `anuncios`, `contenido`, `campanas`). Al guardar en el panel se llama a `revalidateTag`. OpenNext guarda esta caché en KV (incremental; R2 cuando se active) y las etiquetas en D1 (tabla `revalidations`).
+- **Páginas públicas** (fase 1: `/`, `/p/[slug]`, `/demo/[slug]`, `sitemap.xml`, `robots.txt`): se arman en cada visita (`dynamic = "force-dynamic"`) y los **datos** salen de la caché con **revalidación por etiquetas**, vía `unstable_cache` en `servidor/comun/cache.ts`. Así el build nunca lee datos de una base vacía. Al guardar en el panel se llama a `revalidarEtiquetas` (`revalidateTag(etiqueta, "max")`). Etiquetas (`productos`, `producto:<slug>`, `anuncios`, `contenido`, `campanas`). Al guardar en el panel se llama a `revalidateTag`. OpenNext guarda esta caché en KV (incremental; R2 cuando se active) y las etiquetas en D1 (tabla `revalidations`).
 - **Regalos y editor**: siempre dinámicos. Los datos se leen de D1 por clave única (rápido).
 - **Imágenes públicas**: R2 detrás de un subdominio propio (`medios.ilusia.pe`) con caché larga. Se suben ya optimizadas (WebP, máx. 1600 px).
 - **Presupuesto**: ver [calidad-y-seguridad.md](calidad-y-seguridad.md#116-rendimiento).
@@ -203,5 +203,9 @@ Detalle de configuración, secretos y despliegue en [infraestructura.md](infraes
 | 11 | **Caché de OpenNext sin R2**: incremental en **KV** + etiquetas en **D1**, sin cola | R2 + cola de Durable Objects (lo que OpenNext recomienda para sitios pequeños) | 1 dic 2026. Aún no hay tarjeta para activar R2. KV y D1 no mencionan tarjeta en su documentación de precios. Costo: KV es eventualmente consistente (hasta ~60 s) y la doc de OpenNext no lo recomienda; es aceptable porque los cambios del panel no son críticos al segundo. La cola solo se necesita con revalidación por tiempo, que no usamos. Reevaluar al activar R2. |
 | 12 | **Caché separada para preview** (namespace KV `ILUSIA_CACHE_PREVIEW`) | Compartir `ILUSIA_CACHE` | Preview y producción tienen builds distintos; compartir caché serviría páginas equivocadas. |
 | 13 | **TypeScript 7** se mantiene | `typescript@5` | 1 dic 2026. `next build` y `tsc --noEmit` funcionan con 7.0.2. |
+
+| 14 | **Páginas de la tienda dinámicas + datos cacheados con etiquetas** (`unstable_cache`) | Prerenderizar en el build (ISR) | 1 dic 2026. El build no tiene acceso a la base real, y prerenderizar hornearía la semilla local en producción. Costo: cada visita arma el HTML (CPU). Si el plan gratis (10 ms de CPU por solicitud) no alcanza, se evalúa Workers Paid o ISR con ruta en blanco (`generateStaticParams` vacío). **Medir en preview.** |
+| 15 | **Enlaces editables solo `https` o rutas internas** (`lib/enlaces.ts`) | Aceptar cualquier URL | Los botones de campañas y anuncios los edita el panel; evita `javascript:` y redirecciones a otros sitios. |
+| 16 | **Eventos de analítica sin datos personales**: solo `vio_demo` y `escribio_nombre`, con tipo, producto e id de visita; nunca el nombre | Registrar el nombre | Privacidad (Ley 29733) y `docs/calidad-y-seguridad.md` §11.5. |
 
 > Nueva decisión importante = nueva fila aquí, con fecha si cambia una anterior.

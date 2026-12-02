@@ -24,7 +24,8 @@ export default defineConfig({
   webServer: urlRemota
     ? undefined
     : {
-        command: "npm run preview",
+        // Prepara la base local (migraciones + datos de la maqueta) y levanta el Worker real.
+        command: "npm run db:migrar:local && npm run db:semilla:local && npm run preview",
         url: urlLocal,
         reuseExistingServer: !process.env.CI,
         timeout: 300_000,

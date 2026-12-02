@@ -1,5 +1,5 @@
-﻿/* Tokens y base de Ilusia. Origen: diseno/pagina-de-ventas.html (:root) e ILUSIA-MARCA.md.
-   Los colores solo se usan aquí como tokens; el resto de CSS usa var(--…). */
+/* Tokens y base de Ilusia. Origen: diseno/pagina-de-ventas.html y ILUSIA-MARCA.md.
+   Fuera de las mini demos y plantillas, los colores solo se usan a través de estos tokens. */
 
 :root {
   /* Marca */
@@ -8,14 +8,26 @@
   --malva: #6e5277;
   --rosa: #8e5568;
   --tarjeta: #4a5e86;
+  --tarjeta-clara: #52689a;
   --borde: #5b6e96;
   --texto: #fff8f3;
   --texto-suave: #d6ddeb;
   --acento: #ff7a5c;
   --enlace: #ffd2c4;
   --noche: #0a1020;
+  --negro: #05080f;
   --vidrio: rgba(20, 33, 61, 0.72);
   --fondo: linear-gradient(170deg, #14213d 0%, #34406a 45%, #6e5277 80%, #8e5568 100%);
+
+  /* Carcasa del teléfono de las vistas previas */
+  --carcasa-clara: #26334f;
+  --carcasa-oscura: #0b1222;
+
+  /* Sección VIP (aspecto de cine) */
+  --vip-fondo: #090d18;
+  --vip-franja: #03050a;
+  --vip-pelicula: #111622;
+  --vip-perforacion: #e9e2d6;
 
   /* Tipografía (las variables --tipo-* las define app/layout.tsx con next/font) */
   --fuente-titulos: var(--tipo-sora), "Sora", system-ui, sans-serif;
@@ -33,24 +45,19 @@
 * {
   box-sizing: border-box;
 }
-
 [hidden] {
   /* biome-ignore lint/complexity/noImportantStyles: "hidden" debe ganar a cualquier display */
   display: none !important;
 }
-
 figure {
   margin: 0;
 }
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
-
 body {
   margin: 0;
-  min-height: 100vh;
   background-color: var(--marino);
   background-image: var(--fondo);
   background-attachment: fixed;
@@ -60,23 +67,140 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--marino);
+}
 h1,
 h2,
 h3 {
   font-family: var(--fuente-titulos);
-  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
   margin: 0;
 }
-
 a {
   color: var(--enlace);
 }
-
+img,
+svg {
+  max-width: 100%;
+}
 :focus-visible {
   outline: 3px solid var(--enlace);
   outline-offset: 3px;
   border-radius: 8px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 40px), env(safe-area-inset-right, 0px));
+}
+.seccion {
+  padding-block: var(--seccion);
+}
+.etiqueta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--enlace);
+}
+.encabezado {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+.encabezado h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+.encabezado p {
+  color: var(--texto-suave);
+  font-size: 1.06rem;
+  max-width: 56ch;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Botones ---------- */
+.btn,
+.btn-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font: 600 1rem / 1 var(--fuente-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.btn {
+  background: var(--acento);
+  color: var(--marino);
+  border: 0;
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--acento) 70%, transparent);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px color-mix(in srgb, var(--acento) 85%, transparent);
+}
+.btn-sec {
+  background: transparent;
+  color: var(--texto);
+  border: 1.5px solid var(--texto);
+}
+.btn-sec:hover {
+  background: color-mix(in srgb, var(--texto) 10%, transparent);
+  transform: translateY(-2px);
+}
+.btn svg,
+.btn-sec svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* Enlace para saltar al contenido: solo se ve al enfocarlo con el teclado */
+.saltar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--texto);
+  color: var(--marino);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -88,10 +212,8 @@ a {
   *::before,
   *::after {
     /* biome-ignore lint/complexity/noImportantStyles: patrón estándar de movimiento reducido */
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     /* biome-ignore lint/complexity/noImportantStyles: patrón estándar de movimiento reducido */
-    animation-iteration-count: 1 !important;
-    /* biome-ignore lint/complexity/noImportantStyles: patrón estándar de movimiento reducido */
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }

@@ -118,7 +118,7 @@ export const productoPrecios = sqliteTable(
     productoId: text("producto_id")
       .notNull()
       .references(() => productos.id),
-    nivel: text("nivel")
+    nivel: text("nivel", { enum: CLAVES_NIVEL })
       .notNull()
       .references(() => niveles.clave),
     precioCentimos: integer("precio_centimos").notNull(),

@@ -1,0 +1,37 @@
+import { z } from "zod";
+import {
+  type ClaveContenido,
+  type ContenidoTienda,
+  ICONOS_CONTENIDO,
+} from "../../lib/contenidoInicial";
+
+/**
+ * Esquema Zod de cada texto editable. El panel (fase 2) genera su formulario a partir de aquí.
+ * Los límites de caracteres evitan que un texto largo rompa el diseño.
+ */
+const icono = z.enum(ICONOS_CONTENIDO);
+const texto = (max: number) => z.string().trim().min(1).max(max);
+
+export const ESQUEMAS_CONTENIDO = {
+  "inicio.hero.etiqueta": z.object({ texto: texto(60) }),
+  "inicio.hero.titulo": z.object({ texto: texto(60), acento: z.string().trim().max(30) }),
+  "inicio.hero.bajada": z.object({ texto: texto(220) }),
+  "inicio.garantias": z.object({
+    items: z
+      .array(z.object({ icono, texto: texto(48) }))
+      .min(1)
+      .max(4),
+  }),
+  "inicio.pasos": z.object({
+    items: z
+      .array(z.object({ icono, titulo: texto(40), texto: texto(120) }))
+      .min(1)
+      .max(4),
+  }),
+  "inicio.vip.titulo": z.object({ texto: texto(60) }),
+  "inicio.vip.bajada": z.object({ texto: texto(260) }),
+  "inicio.final.titulo": z.object({ texto: texto(70) }),
+  "pie.lema": z.object({ texto: texto(100) }),
+} satisfies { [K in ClaveContenido]: z.ZodType<ContenidoTienda[K]> };
+
+export const CLAVES_CONTENIDO = Object.keys(ESQUEMAS_CONTENIDO) as ClaveContenido[];

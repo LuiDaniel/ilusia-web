@@ -64,10 +64,12 @@ El repositorio `LuiDaniel/ilusia-web` ya está conectado como `origin` en tu car
    - Los **dos** de dentro de `env.preview` (`database_name: "ilusia-preview"`) → el id de `ilusia-preview`.
    - El `id` de `kv_namespaces` de arriba (`00000…`) → el id de `ILUSIA_CACHE`.
    - El `id` de `kv_namespaces` dentro de `env.preview` → el id de `ILUSIA_CACHE_PREVIEW`.
-5. Crea las tablas en las bases (la primera migración crea la tabla que usa la caché; en la Fase 1 se agregarán las demás):
+5. Crea las tablas y carga los datos de la tienda en las bases (migraciones y semilla; la semilla se puede repetir sin problema):
    ```powershell
    npm run db:migrar:preview
+   npm run db:semilla:preview
    npm run db:migrar:remoto
+   npm run db:semilla:remoto
    ```
    Si pregunta "continue?", responde `y`.
 6. Regenera los tipos y comprueba que todo sigue bien:
