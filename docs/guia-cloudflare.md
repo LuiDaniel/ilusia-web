@@ -4,7 +4,9 @@ Esta guía es para **una sola vez**. Está escrita para no programadores: cada p
 
 > Las pantallas de GitHub y Cloudflare cambian de vez en cuando. Si un botón tiene otro nombre, busca el más parecido. Si te trabas, pregúntame con una captura.
 
-**Orden:** A) GitHub → B) Cuenta de Cloudflare → C) Crear la base de datos y los archivos → D) Primer deploy → E) Conectar GitHub con Cloudflare → F) Turnstile y Web Analytics.
+**Orden:** A) GitHub → B) Cuenta de Cloudflare → C) Crear la base de datos y la caché → D) Primer deploy → E) Conectar GitHub con Cloudflare → F) Turnstile y Web Analytics.
+
+> **Modo sin tarjeta.** Por ahora usamos solo lo que Cloudflare ofrece gratis sin pedir tarjeta: Workers, D1 y KV. **No actives R2 ni Zero Trust (Access)** todavía: están preparados en la configuración pero apagados. Cuando tengas tarjeta, mira la sección "Activar R2 y Access" al final.
 
 ---
 
@@ -33,12 +35,12 @@ El repositorio `LuiDaniel/ilusia-web` ya está conectado como `origin` en tu car
 1. Crea la cuenta en <https://dash.cloudflare.com/sign-up> con tu correo. Confirma el correo.
 2. No necesitas dominio todavía. Ilusia se publicará primero en una dirección `*.workers.dev` gratuita.
 3. Entra a **Workers & Pages**. Cloudflare te pedirá elegir un **subdominio de workers.dev** (por ejemplo `ilusia`). Será parte de tus URLs: `https://ilusia.TU-SUBDOMINIO.workers.dev`. Anótalo.
-4. **R2** (archivos): menú *R2 Object Storage* → *Purchase R2 Plan / Activar*. El plan gratis no cobra dentro de sus límites, pero Cloudflare **puede pedir una tarjeta** para activarlo. Si no quieres poner tarjeta todavía, avísame y dejamos R2 para después (la caché de OpenNext lo necesita, así que lo veríamos juntos).
+4. **No actives R2 ni Zero Trust todavía** (pueden pedir tarjeta). Si al crear la cuenta Cloudflare te pide una tarjeta para algo de lo que usamos (Workers, D1, KV), detente y avísame.
 5. Anota tu **Account ID**: en el panel, menú *Workers & Pages* → a la derecha aparece "Account ID" (o en la URL del panel). Lo usarás en el paso E.
 
 ---
 
-## C. Crear la base de datos y los buckets
+## C. Crear la base de datos y la caché
 
 1. Inicia sesión en Wrangler (la herramienta de Cloudflare del proyecto):
    ```powershell
@@ -51,19 +53,24 @@ El repositorio `LuiDaniel/ilusia-web` ya está conectado como `origin` en tu car
    npx wrangler d1 create ilusia-preview
    ```
    Cada comando imprime un bloque con un **`database_id`** (una cadena larga con guiones). **Cópialo.**
-3. Crea los buckets de archivos (4):
+3. Crea los dos espacios de caché (KV):
    ```powershell
-   npx wrangler r2 bucket create ilusia-publico
-   npx wrangler r2 bucket create ilusia-privado
-   npx wrangler r2 bucket create ilusia-cache
-   npx wrangler r2 bucket create ilusia-cache-preview
+   npx wrangler kv namespace create ILUSIA_CACHE
+   npx wrangler kv namespace create ILUSIA_CACHE_PREVIEW
    ```
-4. Abre `wrangler.jsonc` y reemplaza los dos `00000000-0000-0000-0000-000000000000`:
-   - El de arriba (producción, `database_name: "ilusia"`) → el id de `ilusia`.
-   - El de dentro de `env.preview` (`database_name: "ilusia-preview"`) → el id de `ilusia-preview`.
-
-   > El `database_id` **no es un secreto**: puede ir en el repositorio.
-5. Regenera los tipos y comprueba que todo sigue bien:
+   Cada comando imprime un **`id`** (32 letras y números). **Cópialo.** (Si te pregunta si quiere agregarlo a `wrangler.jsonc` automáticamente, responde que **no**: lo haremos a mano.)
+4. Abre `wrangler.jsonc` y reemplaza los marcadores (todos son públicos, **no son secretos**, pueden ir en el repositorio):
+   - Los **dos** `00000000-0000-0000-0000-000000000000` de arriba (los de `database_name: "ilusia"`, bindings `DB` y `NEXT_TAG_CACHE_D1`) → el id de `ilusia`.
+   - Los **dos** de dentro de `env.preview` (`database_name: "ilusia-preview"`) → el id de `ilusia-preview`.
+   - El `id` de `kv_namespaces` de arriba (`00000…`) → el id de `ILUSIA_CACHE`.
+   - El `id` de `kv_namespaces` dentro de `env.preview` → el id de `ILUSIA_CACHE_PREVIEW`.
+5. Crea las tablas en las bases (la primera migración crea la tabla que usa la caché; en la Fase 1 se agregarán las demás):
+   ```powershell
+   npm run db:migrar:preview
+   npm run db:migrar:remoto
+   ```
+   Si pregunta "continue?", responde `y`.
+6. Regenera los tipos y comprueba que todo sigue bien:
    ```powershell
    npm run cf:tipos
    npm run revisar
@@ -85,7 +92,7 @@ El repositorio `LuiDaniel/ilusia-web` ya está conectado como `origin` en tu car
    Imprime `https://ilusia.TU-SUBDOMINIO.workers.dev`. Ábrela.
 3. Anota las dos URLs (las usarás en el paso E).
 
-> Si el deploy falla con un error de **tamaño** del Worker ("exceeds size limit"), avísame: significaría que necesitamos el plan **Workers Paid** (~US$ 5 al mes). Hoy mide ~1 MB comprimido, el límite gratis es ~3 MB.
+> **Límites del plan gratis** (según la documentación de Cloudflare a dic. 2026): 100 mil solicitudes al día y **10 ms de CPU por solicitud**. Ese último es el más delicado para Next.js: las páginas que vienen de la caché gastan poco, pero una página que se arma al momento puede pasarse y dar error 1102. Lo medimos en preview. Si pasa, la solución es el plan **Workers Paid** (~US$ 5 al mes), que también necesita tarjeta.
 
 ---
 
@@ -134,11 +141,30 @@ Se necesitan desde la Fase 3 (pedidos) pero conviene crearlos ya.
 
 ---
 
+## Activar R2 y Access (cuando tengas tarjeta; antes de la Fase 2)
+
+**R2 (archivos)**
+1. Cloudflare → *R2 Object Storage* → activar el plan (el gratis no cobra dentro de sus límites).
+2. Crear los buckets:
+   ```powershell
+   npx wrangler r2 bucket create ilusia-publico
+   npx wrangler r2 bucket create ilusia-privado
+   ```
+3. En `wrangler.jsonc`, descomenta el bloque `r2_buckets` (arriba y en `env.preview`), luego `npm run cf:tipos` y `npm run revisar`.
+4. Dime y reviso con ustedes la caché: hoy usa KV; podemos pasarla a R2 si conviene (decisión 11 de `arquitectura.md`).
+
+**Access (protege `/admin`)**
+1. Cloudflare → *Zero Trust* → crear la organización (pide tarjeta aunque el plan sea gratis).
+2. *Access → Applications → Self-hosted*, dominio de preview (y luego `ilusia.pe/admin*`). Política *Allow* solo para tus correos.
+3. Copia el *Audience tag* y el dominio del equipo (`https://<equipo>.cloudflareaccess.com`); se cargan como secretos `ACCESS_AUD` y `ACCESS_TEAM_DOMAIN` (te guío en la Fase 2).
+
+---
+
 ## Pendiente para más adelante (no hacer ahora)
 
 | Cuándo | Qué |
 |---|---|
-| Fase 2 | **Cloudflare Access** para proteger `/admin` (Zero Trust → Access → Applications). Te guío entonces. |
+| Antes de la Fase 2 | **Activar R2 y Access** (ver sección anterior). |
 | Fase 3 | Secretos: `HASH_PIMIENTA`, `ADMIN_EMAILS`, `ADMIN_ROLES`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `TURNSTILE_SECRET_KEY`. |
 | Fase 5 | Comprar dominio, conectarlo a Cloudflare, `medios.ilusia.pe`, HSTS, Web Analytics. |
 

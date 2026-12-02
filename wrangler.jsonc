@@ -1,6 +1,9 @@
 {
   // Referencia: docs/infraestructura.md §10.1. Claves verificadas en la documentación
   // oficial de Wrangler y OpenNext el 1 de diciembre de 2026.
+  //
+  // MODO SIN TARJETA (hasta antes de la fase 2): solo Workers gratis, D1 y KV.
+  // R2 y Access están preparados más abajo, DESACTIVADOS. Ver docs/roadmap.md ("Pendiente de activar").
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ilusia",
   "main": ".open-next/worker.js",
@@ -15,22 +18,38 @@
   // El Worker se llama a sí mismo (lo exige OpenNext). "service" debe coincidir con "name".
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ilusia" }],
 
-  // IMPORTANTE: el database_id de abajo es un marcador. Se reemplaza por el real
-  // después de ejecutar `npx wrangler d1 create ilusia` (ver docs/guia-cloudflare.md).
+  // IMPORTANTE: los id de abajo son marcadores. Se reemplazan por los reales después de
+  // `npx wrangler d1 create ilusia` y `npx wrangler kv namespace create ...`
+  // (ver docs/guia-cloudflare.md).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "ilusia",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "db/migraciones"
+    },
+    // Misma base: OpenNext guarda aquí qué etiquetas se revalidaron (tabla "revalidations").
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "ilusia",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "db/migraciones"
     }
   ],
 
-  "r2_buckets": [
-    { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
-    { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" },
-    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ilusia-cache" }
-  ],
+  // Caché incremental de OpenNext en KV (no requiere R2). Es eventualmente consistente:
+  // un cambio hecho en el panel puede tardar hasta ~60 s en verse en todo el mundo.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "00000000000000000000000000000000" }],
+
+  // ─── R2: PREPARADO, DESACTIVADO (requiere activar R2 en Cloudflare) ───
+  // Se activa antes de la fase 2 (medios del panel). Al activarlo:
+  //   1) crear los buckets (docs/guia-cloudflare.md, sección "Activar R2")
+  //   2) descomentar este bloque (y el de env.preview)
+  //   3) `npm run cf:tipos`
+  // "r2_buckets": [
+  //   { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
+  //   { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" }
+  // ],
 
   // El periodo solo puede ser 10 o 60 segundos. namespace_id debe ser único en la cuenta.
   "ratelimits": [
@@ -45,6 +64,8 @@
   // Sin "triggers.crons" todavía: el Worker aún no tiene manejador "scheduled".
   // Se agregan en la fase 3 junto con las tareas programadas (docs/base-de-datos.md §8.9).
 
+  // Cloudflare Access (Zero Trust) no se configura aquí: se crea en el panel de Cloudflare
+  // y el Worker lo verifica con los secretos ACCESS_TEAM_DOMAIN y ACCESS_AUD (fase 2).
   "vars": {
     "ENTORNO": "produccion",
     "URL_SITIO": "https://ilusia.pe",
@@ -63,14 +84,19 @@
           "database_name": "ilusia-preview",
           "database_id": "00000000-0000-0000-0000-000000000000",
           "migrations_dir": "db/migraciones"
+        },
+        {
+          "binding": "NEXT_TAG_CACHE_D1",
+          "database_name": "ilusia-preview",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "db/migraciones"
         }
       ],
-      "r2_buckets": [
-        { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
-        { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" },
-        // Caché propia: preview y producción no deben compartir páginas generadas.
-        { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ilusia-cache-preview" }
+      // Caché propia: preview y producción no deben compartir páginas generadas.
+      "kv_namespaces": [
+        { "binding": "NEXT_INC_CACHE_KV", "id": "00000000000000000000000000000000" }
       ],
+      // "r2_buckets": [ ...mismos buckets de arriba (R2 PREPARADO, DESACTIVADO)... ],
       "ratelimits": [
         { "name": "LIMITE_CLAVE", "namespace_id": "2001", "simple": { "limit": 5, "period": 60 } },
         {

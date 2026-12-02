@@ -56,6 +56,8 @@ npm run deploy:preview    # publicar en preview
 - **Windows:** OpenNext funciona en Windows nativo (con avisos); el CI corre en Linux. Usa **PowerShell** (no Git Bash) para `npm run test`: Git Bash escribe la ruta como `d:` en minúscula y Vitest falla con "failed to find the current suite".
 - Drizzle: se usa la línea estable 0.45/0.31 a propósito (decisión 10 en `docs/arquitectura.md`).
 - Cuentas (GitHub, Cloudflare): ver `docs/guia-cloudflare.md`. Los workflows de deploy se encienden con la variable `CLOUDFLARE_LISTO`.
+- **Modo sin tarjeta (hasta antes de la fase 2):** solo Workers gratis, D1 y KV. **R2 y Access están preparados pero desactivados** (ver "Pendiente de activar" en `docs/roadmap.md`). No escribir código que dependa de R2 (`R2_PUBLICO`, `R2_PRIVADO`) ni de Access hasta activarlos. La caché de OpenNext usa KV + D1 (decisión 11).
+- Plan gratis de Workers: **10 ms de CPU por solicitud**. Preferir páginas servidas desde caché y vigilar el CPU en preview.
 - Las claves exactas de configuración de OpenNext, Wrangler, rate limiting y Access cambian con el tiempo: **verificarlas en la documentación oficial** antes de escribirlas; lo de `docs/infraestructura.md` es una referencia.
 - Una app Next.js completa probablemente necesite **Workers Paid** (~US$ 5/mes) en producción por tamaño y CPU. Medir el tamaño del Worker en la fase 0.
 

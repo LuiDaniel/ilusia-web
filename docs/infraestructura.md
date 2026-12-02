@@ -10,12 +10,12 @@ Todo corre en **Cloudflare**. El código está en **GitHub** y se publica con **
 |---|---|---|---|
 | Worker | `ilusia` / `ilusia-preview` | — | La web completa (Next.js con OpenNext) |
 | D1 | `ilusia` / `ilusia-preview` | `DB` | Base de datos |
-| R2 | `ilusia-publico` | `R2_PUBLICO` | Portadas, banners |
-| R2 | `ilusia-privado` | `R2_PRIVADO` | Fotos de regalos, comprobantes, VIP |
-| R2 | `ilusia-cache` | `NEXT_INC_CACHE_R2_BUCKET` | Caché incremental de OpenNext |
+| R2 *(desactivado hasta tener tarjeta)* | `ilusia-publico` | `R2_PUBLICO` | Portadas, banners |
+| R2 *(desactivado)* | `ilusia-privado` | `R2_PRIVADO` | Fotos de regalos, comprobantes, VIP |
+| KV | `ILUSIA_CACHE` / `ILUSIA_CACHE_PREVIEW` | `NEXT_INC_CACHE_KV` | Caché incremental de OpenNext (reemplaza a R2 por ahora) |
+| D1 | la misma `ilusia` / `ilusia-preview` | `NEXT_TAG_CACHE_D1` | Etiquetas revalidadas (tabla `revalidations`) |
 | Rate Limiting | `LIMITE_CLAVE`, `LIMITE_FORMULARIOS` | igual | Intentos de pregunta secreta y envíos de formularios |
 | Service binding | el propio Worker | `WORKER_SELF_REFERENCE` | Lo exige OpenNext (el Worker se llama a sí mismo) |
-| R2 | `ilusia-cache-preview` | `NEXT_INC_CACHE_R2_BUCKET` (solo en `env.preview`) | Caché incremental propia de preview |
 | Cron Triggers | — | — | Ver [base-de-datos.md](base-de-datos.md#89-tareas-programadas-cron-triggers) |
 | Access | Aplicación "ilusia admin" | — | Protege `/admin/*` |
 | Turnstile | Widget "ilusia" | — | Anti-spam en formularios públicos |
@@ -31,7 +31,9 @@ El archivo real está en la raíz del repositorio y sus claves fueron verificada
 - Wrangler **no hereda** `vars`, `d1_databases`, `r2_buckets` ni `services` dentro de `env.preview`, por eso se repiten ahí.
 - El `database_id` de D1 es un marcador (`0000…`) hasta que se cree la base ([guia-cloudflare.md](guia-cloudflare.md)).
 - `ratelimits`: el periodo solo puede ser 10 o 60 segundos y `namespace_id` es único por cuenta (preview usa 2001 y 2002).
-- La caché de etiquetas de OpenNext (D1 o Durable Objects) y la cola se agregan en la fase 1, cuando se use `revalidateTag`.
+- **Modo sin tarjeta:** R2 está comentado (preparado, desactivado). La caché de OpenNext usa **KV** (incremental) y **D1** (etiquetas, tabla `revalidations` creada por la migración `0000_cache_etiquetas.sql`). No hay cola: solo hace falta con revalidación por tiempo.
+- KV es eventualmente consistente: un cambio del panel puede tardar hasta ~60 s en verse. Plan gratis de KV: 100 mil lecturas y 1.000 escrituras por día.
+- Access no se configura en `wrangler.jsonc`: se crea en Zero Trust y el Worker lo verifica con `ACCESS_TEAM_DOMAIN` y `ACCESS_AUD`.
 
 Referencia original:
 
@@ -110,7 +112,7 @@ Referencia original:
 9. Aplicar migraciones y semilla: `npm run db:migrar:remoto` y `npm run db:semilla:remoto`.
 10. Primer deploy: `npm run deploy`.
 
-> Guía detallada y en lenguaje sencillo: [guia-cloudflare.md](guia-cloudflare.md). Se necesitan 4 buckets: `ilusia-publico`, `ilusia-privado`, `ilusia-cache` e `ilusia-cache-preview`.
+> Guía detallada y en lenguaje sencillo: [guia-cloudflare.md](guia-cloudflare.md). Sin tarjeta se crean solo 2 D1 y 2 KV; los buckets de R2 se crean al activarlo.
 
 ## 10.4 Scripts del proyecto
 

@@ -154,7 +154,7 @@ Reglas:
 
 ## 2.7 Caché y rendimiento
 
-- **Páginas públicas**: estáticas con **revalidación por etiquetas** (`productos`, `producto:<slug>`, `anuncios`, `contenido`, `campanas`). Al guardar en el panel se llama a `revalidateTag`. OpenNext guarda esta caché en R2 (caché incremental) y las etiquetas en D1 o Durable Objects, según su configuración.
+- **Páginas públicas**: estáticas con **revalidación por etiquetas** (`productos`, `producto:<slug>`, `anuncios`, `contenido`, `campanas`). Al guardar en el panel se llama a `revalidateTag`. OpenNext guarda esta caché en KV (incremental; R2 cuando se active) y las etiquetas en D1 (tabla `revalidations`).
 - **Regalos y editor**: siempre dinámicos. Los datos se leen de D1 por clave única (rápido).
 - **Imágenes públicas**: R2 detrás de un subdominio propio (`medios.ilusia.pe`) con caché larga. Se suben ya optimizadas (WebP, máx. 1600 px).
 - **Presupuesto**: ver [calidad-y-seguridad.md](calidad-y-seguridad.md#116-rendimiento).
@@ -200,8 +200,8 @@ Detalle de configuración, secretos y despliegue en [infraestructura.md](infraes
 | 9 | Nombres de código **en español** | Inglés | El equipo y el negocio hablan español; el panel de D1 se lee directo. |
 
 | 10 | **Drizzle estable** (`drizzle-orm` 0.45 + `drizzle-kit` 0.31), no la línea 1.0 RC | Drizzle 1.0 RC | 1 dic 2026. La 0.31 genera archivos `.sql` planos que `wrangler d1 migrations apply` lee; la 1.0 cambia a carpetas por migración y no está verificada con Wrangler. Reevaluar cuando salga la 1.0 estable. |
-| 11 | **Caché de OpenNext**: solo R2 en la fase 0; cola (Durable Objects) + caché de etiquetas (D1) en la fase 1 | `doShardedTagCache` | 1 dic 2026. Es la opción que OpenNext recomienda para sitios pequeños con revalidación; se activa cuando se use `revalidateTag`. |
-| 12 | **Bucket de caché separado para preview** (`ilusia-cache-preview`) | Compartir `ilusia-cache` | Preview y producción tienen builds distintos; compartir caché serviría páginas equivocadas. |
+| 11 | **Caché de OpenNext sin R2**: incremental en **KV** + etiquetas en **D1**, sin cola | R2 + cola de Durable Objects (lo que OpenNext recomienda para sitios pequeños) | 1 dic 2026. Aún no hay tarjeta para activar R2. KV y D1 no mencionan tarjeta en su documentación de precios. Costo: KV es eventualmente consistente (hasta ~60 s) y la doc de OpenNext no lo recomienda; es aceptable porque los cambios del panel no son críticos al segundo. La cola solo se necesita con revalidación por tiempo, que no usamos. Reevaluar al activar R2. |
+| 12 | **Caché separada para preview** (namespace KV `ILUSIA_CACHE_PREVIEW`) | Compartir `ILUSIA_CACHE` | Preview y producción tienen builds distintos; compartir caché serviría páginas equivocadas. |
 | 13 | **TypeScript 7** se mantiene | `typescript@5` | 1 dic 2026. `next build` y `tsc --noEmit` funcionan con 7.0.2. |
 
 > Nueva decisión importante = nueva fila aquí, con fecha si cambia una anterior.

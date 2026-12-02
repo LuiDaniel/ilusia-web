@@ -1,9 +1,16 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import kvIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/kv-incremental-cache";
+import d1NextTagCache from "@opennextjs/cloudflare/overrides/tag-cache/d1-next-tag-cache";
 
-// Fase 0: solo la caché incremental en R2 (bucket NEXT_INC_CACHE_R2_BUCKET).
-// Fase 1: al usar revalidateTag se agregan la cola (doQueue) y la caché de etiquetas
-// (d1NextTagCache o doShardedTagCache). Ver docs/arquitectura.md §2.7 y §2.11.
+// Sin R2 (aún no hay tarjeta para activarlo):
+// - Caché incremental en Workers KV (binding NEXT_INC_CACHE_KV). Eventualmente consistente.
+// - Caché de etiquetas en D1 (binding NEXT_TAG_CACHE_D1, tabla "revalidations"), para
+//   que revalidateTag funcione al guardar en el panel.
+// - Sin cola: solo hace falta con revalidación por tiempo (`revalidate: N`), que no usamos.
+//   Toda la revalidación de Ilusia es por etiquetas (docs/arquitectura.md §2.7).
+//
+// Para volver a R2 cuando esté activo: ver docs/arquitectura.md, decisión 11.
 export default defineCloudflareConfig({
-  incrementalCache: r2IncrementalCache,
+  incrementalCache: kvIncrementalCache,
+  tagCache: d1NextTagCache,
 });

@@ -12,9 +12,25 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ Maqueta aprobada de la página de ventas: [../diseno/pagina-de-ventas.html](../diseno/pagina-de-ventas.html).
 - ✅ **Fase 0, parte de código, terminada** (todo lo que no necesita cuentas): git, OpenNext + Wrangler, Drizzle, Biome, Vitest, Playwright, layout con fuentes, `estilos/base.css` con los tokens, página "Muy pronto" y workflows de GitHub Actions. `npm run revisar`, `npm run test` y `npm run build` pasan; el E2E pasa contra el Worker local.
 - ✅ **Next.js 16.4 compila con TypeScript 7.0** (verificado con `next build`; no hace falta `typescript@5`).
-- ✅ Tamaño del Worker medido: ~988 KiB comprimido (límite gratis ~3 MiB). Se vuelve a medir en cada fase.
-- ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1, R2, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
-- ⏳ Aún no hay datos ni esquema: empieza en la Fase 1.
+- ✅ Tamaño del Worker medido: ~992 KiB comprimido (la documentación de Cloudflare de dic. 2026 indica un límite de 64 MiB sin comprimir en el plan gratis). Se vuelve a medir en cada fase.
+- 🔒 **Modo sin tarjeta** (decisión del 1 dic): se trabaja solo con Workers gratis, D1 y KV. R2 y Access quedan preparados y apagados; ver "Pendiente de activar" abajo. La caché de OpenNext usa KV (incremental) + D1 (etiquetas).
+- ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1 y KV, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
+- ▶️ **Fase 1 en curso** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): se desarrolla y prueba en local; publicar en preview llegará cuando exista Cloudflare.
+
+---
+
+## Pendiente de activar (requiere tarjeta)
+
+Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 2**:
+
+| Qué | Estado hoy | Cómo activarlo | Para qué lo necesita el proyecto |
+|---|---|---|---|
+| **R2** (`ilusia-publico`, `ilusia-privado`) | `r2_buckets` comentado en `wrangler.jsonc` | [guia-cloudflare.md](guia-cloudflare.md), "Activar R2 y Access" | Medios del panel (fase 2), fotos de regalos (fase 4) |
+| **Caché en R2** (opcional) | La caché usa KV | Cambiar `open-next.config.ts` si conviene (decisión 11) | Mayor consistencia que KV |
+| **Cloudflare Access** (Zero Trust) | Sin crear | [guia-cloudflare.md](guia-cloudflare.md) | Proteger `/admin` (fase 2) |
+| **Workers Paid** (opcional) | Plan gratis: 10 ms de CPU por solicitud | Plan de pago | Solo si Next.js supera el CPU del plan gratis |
+
+---
 
 ## Fase 0: Fundaciones · 1–7 dic
 
@@ -25,7 +41,8 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - [x] Agregar OpenNext (`@opennextjs/cloudflare`), `wrangler.jsonc`, `open-next.config.ts`
 - [x] Biome, Vitest y Playwright configurados; scripts de [infraestructura.md](infraestructura.md#104-scripts-del-proyecto)
 - [x] Drizzle + `drizzle.config.ts` + `db/cliente.ts`
-- [ ] Cloudflare: D1 (`ilusia`, `ilusia-preview`), R2 (3 buckets), Turnstile, Web Analytics
+- [ ] Cloudflare: D1 (`ilusia`, `ilusia-preview`), KV (`ILUSIA_CACHE`, `ILUSIA_CACHE_PREVIEW`), Turnstile, Web Analytics
+- [ ] ⏸️ Cloudflare: R2 (`ilusia-publico`, `ilusia-privado`) y Access: **aplazados hasta tener tarjeta** (antes de la Fase 2)
 - [x] GitHub Actions: revisar + test + build en cada PR; deploy a preview y a producción (listos; se encienden con la variable `CLOUDFLARE_LISTO`)
 - [x] `app/layout.tsx` con fuentes, metadatos y `estilos/base.css` (tokens de la maqueta)
 - [x] Página "Muy pronto" hecha y verificada en local (celular y escritorio)
