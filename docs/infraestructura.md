@@ -33,7 +33,7 @@ El archivo real está en la raíz del repositorio y sus claves fueron verificada
 - `ratelimits`: el periodo solo puede ser 10 o 60 segundos y `namespace_id` es único por cuenta (preview usa 2001 y 2002).
 - **Modo sin tarjeta:** R2 está comentado (preparado, desactivado). La caché de OpenNext usa **KV** (incremental) y **D1** (etiquetas, tabla `revalidations` creada por la migración `0000_cache_etiquetas.sql`). No hay cola: solo hace falta con revalidación por tiempo.
 - KV es eventualmente consistente: un cambio del panel puede tardar hasta ~60 s en verse. Plan gratis de KV: 100 mil lecturas y 1.000 escrituras por día.
-- Access no se configura en `wrangler.jsonc`: se crea en Zero Trust y el Worker lo verifica con `ACCESS_TEAM_DOMAIN` y `ACCESS_AUD`.
+- El login del panel («Entrar con GitHub») no se configura en `wrangler.jsonc`: usa los secretos `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` y `SESION_SECRETO`. Access (opcional) se crea en Zero Trust y se verifica con `ACCESS_TEAM_DOMAIN` y `ACCESS_AUD`.
 
 Referencia original:
 
@@ -80,7 +80,10 @@ Referencia original:
 | `URL_MEDIOS` | variable | Dominio del bucket público |
 | `ADMIN_EMAILS` | secreto | Lista separada por comas |
 | `ADMIN_ROLES` | secreto | `correo:dueno,correo2:ventas` |
-| `ACCESS_TEAM_DOMAIN` | secreto | `https://<equipo>.cloudflareaccess.com` |
+| `GITHUB_CLIENT_ID` | secreto | Id de la OAuth App de GitHub («Entrar con GitHub») |
+| `GITHUB_CLIENT_SECRET` | secreto | Secreto de esa OAuth App |
+| `SESION_SECRETO` | secreto | Texto aleatorio de 32+ letras para firmar la cookie de sesión |
+| `ACCESS_TEAM_DOMAIN` | secreto | (Opcional, con tarjeta) `https://<equipo>.cloudflareaccess.com` |
 | `ACCESS_AUD` | secreto | El "Audience tag" de la aplicación de Access |
 | `TURNSTILE_SITE_KEY` | variable | Pública |
 | `TURNSTILE_SECRET_KEY` | secreto | |

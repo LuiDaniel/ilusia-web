@@ -12,6 +12,7 @@ const base: DatosAcceso = {
   entorno: "produccion",
   host: "ilusia.pe",
   accessConfigurado: false,
+  githubConfigurado: false,
   correoVerificado: null,
   administradores: admins,
 };
@@ -52,12 +53,34 @@ describe("con Access configurado", () => {
   });
 });
 
-describe("sin Access (fallar cerrado)", () => {
+describe("con GitHub configurado", () => {
+  it("entra quien trae una sesión válida y está en la lista, con su rol", () => {
+    expect(
+      decidirAcceso(con({ githubConfigurado: true, correoVerificado: "ana@ilusia.com" })),
+    ).toEqual({ permitido: true, correo: "ana@ilusia.com", rol: "editor", via: "github" });
+  });
+
+  it("sin sesión se niega, aunque sea local", () => {
+    for (const entorno of ["produccion", "preview", "local"]) {
+      expect(
+        decidirAcceso(con({ githubConfigurado: true, entorno, host: "localhost:8787" })),
+      ).toEqual({ permitido: false, motivo: "sin_sesion_github" });
+    }
+  });
+
+  it("un correo fuera de la lista se niega", () => {
+    expect(
+      decidirAcceso(con({ githubConfigurado: true, correoVerificado: "intruso@x.com" })),
+    ).toEqual({ permitido: false, motivo: "no_autorizado" });
+  });
+});
+
+describe("sin Access ni GitHub (fallar cerrado)", () => {
   it("en producción y en preview el panel queda cerrado", () => {
     for (const entorno of ["produccion", "preview", undefined, "cualquiera"]) {
       expect(decidirAcceso(con({ entorno, host: "ilusia.pe" }))).toEqual({
         permitido: false,
-        motivo: "access_no_configurado",
+        motivo: "login_no_configurado",
       });
     }
   });

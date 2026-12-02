@@ -15,7 +15,16 @@ const TITULOS_GRUPO: Record<ElementoMenu["grupo"], string> = {
  * Menú lateral (escritorio) que en el celular pasa a barra inferior desplazable.
  * Solo recibe los elementos que el rol puede ver.
  */
-export function MenuAdmin({ elementos, correo }: { elementos: ElementoMenu[]; correo: string }) {
+export function MenuAdmin({
+  elementos,
+  correo,
+  conSalida = false,
+}: {
+  elementos: ElementoMenu[];
+  correo: string;
+  /** Muestra «Cerrar sesión» (solo cuando la sesión es la de GitHub). */
+  conSalida?: boolean;
+}) {
   const rutaActual = usePathname();
   const grupos = (["ventas", "tienda", "sistema"] as const)
     .map((grupo) => ({ grupo, items: elementos.filter((e) => e.grupo === grupo) }))
@@ -47,6 +56,13 @@ export function MenuAdmin({ elementos, correo }: { elementos: ElementoMenu[]; co
       <p className="admin__usuario" title={correo}>
         {correo}
       </p>
+      {conSalida && (
+        <form method="post" action="/admin/salir">
+          <button className="admin__salir" type="submit">
+            Cerrar sesión
+          </button>
+        </form>
+      )}
     </nav>
   );
 }

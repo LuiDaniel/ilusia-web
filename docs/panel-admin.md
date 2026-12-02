@@ -6,8 +6,9 @@ El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: pro
 
 ## 9.1 Acceso y seguridad
 
-- **Cloudflare Access** protege `/admin/*`: solo entran los correos de la lista (al inicio, el tuyo). El login es con un código que llega al correo.
-- **Doble verificación:** además de Access, el servidor valida en cada solicitud el token firmado que Access envía (`Cf-Access-Jwt-Assertion`) y que el correo esté en la lista de administradores (`ADMIN_EMAILS`). Si alguien llegara al Worker saltándose Access, no entra.
+- **Entrar con GitHub** (decisión 20, sin tarjeta): `/admin/entrar` lleva a GitHub; al volver, el servidor toma solo los correos **verificados** de la cuenta y, si alguno está en `ADMIN_EMAILS`, crea una cookie de sesión firmada (HMAC, `HttpOnly`, 8 horas). No se guardan contraseñas. `Cerrar sesión` es un POST a `/admin/salir`.
+- **Cloudflare Access** (opcional, cuando haya tarjeta): si `ACCESS_TEAM_DOMAIN` y `ACCESS_AUD` están configurados, tiene prioridad y el servidor valida el token firmado `Cf-Access-Jwt-Assertion`.
+- **En ambos casos** el correo debe estar en la lista de administradores (`ADMIN_EMAILS`); la sesión sola no basta.
 - **Roles** (preparado para crecer):
 
 | Rol | Puede |
@@ -20,7 +21,7 @@ El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: pro
   - Con `ADMIN_ROLES` vacío, todos los correos de `ADMIN_EMAILS` son `dueno`.
   - Con `ADMIN_ROLES` con contenido, **solo entra quien aparece allí con un rol válido** y además está en `ADMIN_EMAILS` (nunca se da `dueno` por defecto).
   - El `editor` no ve **Ajustes** ni **Actividad**; el `ventas` solo ve Resumen, Pedidos, Regalos, Clientes y VIP.
-- **Falla cerrado (decisión de la fase 2):** el panel solo se abre si Cloudflare Access está configurado (`ACCESS_TEAM_DOMAIN` y `ACCESS_AUD`). Sin Access, solo funciona en desarrollo local (`ENTORNO=local` **y** desde `localhost`), con el primer correo de `ADMIN_EMAILS`. En preview y producción responde «el panel todavía no está habilitado». Ver `servidor/auth/decision.ts` (con pruebas).
+- **Falla cerrado (decisión de la fase 2):** el panel solo se abre si hay un inicio de sesión configurado (GitHub: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` y `SESION_SECRETO` de 32+ letras; o Access). Sin ninguno, solo funciona en desarrollo local (`ENTORNO=local` **y** desde `localhost`), con el primer correo de `ADMIN_EMAILS`. En preview y producción responde «el panel todavía no está habilitado». Ver `servidor/auth/decision.ts` (con pruebas).
 - **Todo queda registrado** en `auditoria`: quién, qué, cuándo, antes y después.
 - **Confirmación** antes de cualquier acción irreversible (cancelar pedido, despublicar regalo, archivar producto).
 
@@ -191,7 +192,8 @@ Hecho y probado (pruebas unitarias y E2E, flujos 4 y 5 del documento de calidad)
 
 Pendiente de la fase 2, **por falta de tarjeta** (ver "Pendiente de activar" en [roadmap.md](roadmap.md)):
 - **Medios** (subida a R2, WebP, texto alternativo): necesita R2. Por eso el producto aún no tiene imagen de portada ni de SEO.
-- **Verificar Access de verdad**: la verificación del token está probada con claves generadas en las pruebas, pero no contra un Access real.
+- **Probar el login con GitHub de verdad** (necesita que crees la OAuth App; ver [guia-cloudflare.md](guia-cloudflare.md)). Está probado con pruebas unitarias y con el servidor local, pero no contra GitHub real.
+- Access (opcional): su verificación está probada con claves generadas en las pruebas, no contra un Access real.
 
 Pendiente de la fase 3: **Datos de demo** del producto (el formulario se genera desde el `config.ts` de la plantilla, que todavía no existe).
 

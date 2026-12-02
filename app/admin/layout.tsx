@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Primera barrera del panel: sin un administrador válido (Cloudflare Access + lista de correos)
+ * Primera barrera del panel: sin un administrador válido (inicio de sesión + lista de correos)
  * no se muestra nada. Cada página y cada acción vuelven a verificar el permiso de su módulo.
  */
 export default async function LayoutAdmin({ children }: { children: React.ReactNode }) {
@@ -26,7 +26,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
 
   return (
     <div className="admin">
-      <MenuAdmin elementos={elementos} correo={acceso.correo} />
+      <MenuAdmin elementos={elementos} correo={acceso.correo} conSalida={acceso.via === "github"} />
       <main className="admin__contenido" id="contenido">
         {children}
       </main>

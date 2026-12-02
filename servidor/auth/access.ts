@@ -1,19 +1,20 @@
 import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { cache } from "react";
 import { type Modulo, puede, type Rol } from "../../lib/permisos";
 import { ErrorNegocio } from "../comun/errores";
 import { interpretarAdministradores } from "./administradores";
 import { type Acceso, decidirAcceso } from "./decision";
 import { crearObtenerClavesAccess, verificarJwtAccess } from "./jwt";
+import { LARGO_MINIMO_SECRETO, NOMBRE_COOKIE_SESION, verificarSesion } from "./sesion";
 
-export type Administrador = { correo: string; rol: Rol; via: "access" | "local" };
+export type Administrador = { correo: string; rol: Rol; via: "access" | "github" | "local" };
 
 /**
  * Evalúa quién hace la petición actual (una sola vez por petición).
- * Lee los secretos del Worker (`ADMIN_EMAILS`, `ADMIN_ROLES`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`)
- * y el token de Cloudflare Access. Ver `decidirAcceso` para las reglas.
+ * Lee los secretos del Worker (`ADMIN_EMAILS`, `ADMIN_ROLES`, `GITHUB_*`, `SESION_SECRETO` y,
+ * si existe, `ACCESS_*`), el token de Cloudflare Access y la cookie de sesión de GitHub. Ver `decidirAcceso` para las reglas.
  */
 export const evaluarAcceso = cache(async (): Promise<Acceso> => {
   const { env } = await getCloudflareContext({ async: true });
@@ -23,9 +24,18 @@ export const evaluarAcceso = cache(async (): Promise<Acceso> => {
   const aud = env.ACCESS_AUD?.trim() ?? "";
   const accessConfigurado = dominioEquipo !== "" && aud !== "";
 
+  const secretoSesion = env.SESION_SECRETO?.trim() ?? "";
+  const githubConfigurado =
+    (env.GITHUB_CLIENT_ID?.trim() ?? "") !== "" &&
+    (env.GITHUB_CLIENT_SECRET?.trim() ?? "") !== "" &&
+    secretoSesion.length >= LARGO_MINIMO_SECRETO;
+
   let correoVerificado: string | null = null;
   const token = pedido.get("cf-access-jwt-assertion");
-  if (accessConfigurado && token) {
+  if (!accessConfigurado && githubConfigurado) {
+    const galleta = (await cookies()).get(NOMBRE_COOKIE_SESION)?.value;
+    correoVerificado = await verificarSesion(galleta, secretoSesion, Date.now());
+  } else if (accessConfigurado && token) {
     try {
       const { correo } = await verificarJwtAccess(token, {
         dominioEquipo,
@@ -43,6 +53,7 @@ export const evaluarAcceso = cache(async (): Promise<Acceso> => {
     entorno: env.ENTORNO,
     host: pedido.get("host"),
     accessConfigurado,
+    githubConfigurado,
     correoVerificado,
     administradores: interpretarAdministradores(env.ADMIN_EMAILS, env.ADMIN_ROLES),
   });

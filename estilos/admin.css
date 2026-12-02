@@ -91,6 +91,22 @@
   white-space: nowrap;
 }
 
+.admin__salir {
+  margin: 6px 10px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.admin__salir:hover {
+  color: var(--texto);
+}
+
 @media (max-width: 899px) {
   .admin {
     grid-template-columns: minmax(0, 1fr);
@@ -114,7 +130,8 @@
 
   .admin__marca,
   .admin__grupo-titulo,
-  .admin__usuario {
+  .admin__usuario,
+  .admin__salir {
     display: none;
   }
 

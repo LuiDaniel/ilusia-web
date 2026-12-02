@@ -14,7 +14,13 @@ URL_MEDIOS=http://localhost:3000/medios-locales
 # Con roles (ADMIN_ROLES) solo entran los que aparecen allí. Vacío = todos son "dueno".
 ADMIN_EMAILS=dueno@ilusia.local
 ADMIN_ROLES=
-# Cloudflare Access (cuando exista; mientras estén vacíos, solo funciona el modo local):
+# "Entrar con GitHub" (gratis, sin tarjeta). Mientras estén vacíos, solo funciona el modo local.
+# Se crea una OAuth App en GitHub (docs/guia-cloudflare.md, sección "Login del panel").
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+# Texto aleatorio de 32 letras o más para firmar la cookie de sesión.
+SESION_SECRETO=
+# Cloudflare Access (opcional, cuando haya tarjeta; si está configurado, tiene prioridad):
 ACCESS_TEAM_DOMAIN=
 ACCESS_AUD=
 

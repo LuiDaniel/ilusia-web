@@ -1,4 +1,5 @@
 import { ErrorNegocio } from "../comun/errores";
+import { decodificarBase64Url } from "./base64url";
 
 /**
  * Verifica el token firmado que Cloudflare Access envía en `Cf-Access-Jwt-Assertion`
@@ -22,15 +23,6 @@ const TOLERANCIA_RELOJ_S = 60;
 const ALGORITMO = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" } as const;
 
 const rechazo = () => new ErrorNegocio("acceso_token_invalido", "No se pudo verificar tu sesión.");
-
-function decodificarBase64Url(texto: string): Uint8Array<ArrayBuffer> {
-  const base64 = texto.replace(/-/g, "+").replace(/_/g, "/");
-  const relleno = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
-  const binario = atob(relleno);
-  const bytes = new Uint8Array(new ArrayBuffer(binario.length));
-  for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
-  return bytes;
-}
 
 function leerJson(parte: string): Record<string, unknown> {
   try {

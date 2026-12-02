@@ -121,6 +121,33 @@ GitHub necesita permiso para publicar por ti. Usa un **token** con permisos mín
 
 ---
 
+## E2. Login del panel con GitHub (sin tarjeta)
+
+Esto reemplaza a Cloudflare Access (decisión 20). Solo entra quien inicie sesión con GitHub **y** tenga un correo verificado que esté en `ADMIN_EMAILS`. Hazlo una vez por entorno (preview y producción).
+
+1. **Crear la OAuth App** en GitHub: foto de perfil → *Settings* → *Developer settings* → *OAuth Apps* → **New OAuth App**.
+   - *Application name*: `Ilusia panel (preview)` (y otra `Ilusia panel` para producción).
+   - *Homepage URL*: la URL del entorno, por ejemplo `https://ilusia-preview.lui-daniel-dev.workers.dev`.
+   - *Authorization callback URL*: esa misma URL + `/admin/github/retorno`, por ejemplo `https://ilusia-preview.lui-daniel-dev.workers.dev/admin/github/retorno`. Tiene que ser exacta.
+   - Pulsa *Register application*, luego **Generate a new client secret** y copia el *Client ID* y el *Client secret* (el secreto solo se muestra una vez).
+2. **Crear el secreto de sesión** (texto aleatorio largo). En PowerShell:
+   ```powershell
+   -join ((48..57)+(65..90)+(97..122) | Get-Random -Count 48 | ForEach-Object {[char]$_})
+   ```
+   Copia el resultado. **Cada entorno debe tener el suyo.**
+3. **Cargar los secretos** (cada comando te pide pegar el valor; no lo escribas en archivos del proyecto). Para preview:
+   ```powershell
+   npx wrangler secret put GITHUB_CLIENT_ID --env preview
+   npx wrangler secret put GITHUB_CLIENT_SECRET --env preview
+   npx wrangler secret put SESION_SECRETO --env preview
+   npx wrangler secret put ADMIN_EMAILS --env preview
+   ```
+   `ADMIN_EMAILS` es tu correo **de GitHub** (uno verificado en tu cuenta). Para producción, los mismos comandos sin `--env preview` y con los valores de la otra OAuth App.
+4. **Publicar de nuevo** (`npm run deploy:preview`) y abrir `/admin` en la URL de preview: debe aparecer **Entrar con GitHub**. Al pulsarlo, GitHub te pide autorizar y vuelves al panel.
+5. Si ves «Tu correo no tiene acceso», el correo verificado de tu GitHub no coincide con `ADMIN_EMAILS`. Si ves «El panel todavía no está habilitado», falta algún secreto (o `SESION_SECRETO` tiene menos de 32 letras).
+
+---
+
 ## F. Turnstile y Web Analytics (anti-spam y visitas)
 
 Se necesitan desde la Fase 3 (pedidos) pero conviene crearlos ya.
@@ -155,7 +182,7 @@ Se necesitan desde la Fase 3 (pedidos) pero conviene crearlos ya.
 3. En `wrangler.jsonc`, descomenta el bloque `r2_buckets` (arriba y en `env.preview`), luego `npm run cf:tipos` y `npm run revisar`.
 4. Dime y reviso con ustedes la caché: hoy usa KV; podemos pasarla a R2 si conviene (decisión 11 de `arquitectura.md`).
 
-**Access (protege `/admin`)**
+**Access (opcional; ya no es necesario: el panel usa «Entrar con GitHub», sección E2)**
 1. Cloudflare → *Zero Trust* → crear la organización (pide tarjeta aunque el plan sea gratis). Anota el nombre del equipo: tu dominio será `https://<equipo>.cloudflareaccess.com`.
 2. *Access → Applications → Add an application → Self-hosted*. Dominio: el de preview (`ilusia-preview.<cuenta>.workers.dev`), ruta `admin*`. Repite para producción (y luego `ilusia.pe/admin*`). Política **Allow** solo para tus correos (login con código al correo).
 3. Copia el **Audience tag** de cada aplicación (es distinto en preview y en producción).

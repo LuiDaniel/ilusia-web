@@ -1,10 +1,14 @@
 import type { MotivoDenegado } from "../../servidor/auth/decision";
 
 const MENSAJES: Record<MotivoDenegado, { titulo: string; texto: string }> = {
-  access_no_configurado: {
+  login_no_configurado: {
     titulo: "El panel todavía no está habilitado aquí",
     texto:
-      "Por seguridad, el panel solo se abre cuando Cloudflare Access está configurado. Mientras tanto se usa en tu computadora (npm run dev). Mira docs/guia-cloudflare.md para activarlo.",
+      "Por seguridad, el panel solo se abre cuando el inicio de sesión (Entrar con GitHub) está configurado. Mientras tanto se usa en tu computadora (npm run dev). Mira docs/guia-cloudflare.md para activarlo.",
+  },
+  sin_sesion_github: {
+    titulo: "Necesitas iniciar sesión",
+    texto: "Entra con tu cuenta de GitHub. Solo pueden pasar los correos autorizados.",
   },
   sin_sesion: {
     titulo: "Necesitas iniciar sesión",
@@ -13,7 +17,7 @@ const MENSAJES: Record<MotivoDenegado, { titulo: string; texto: string }> = {
   no_autorizado: {
     titulo: "Tu correo no tiene acceso",
     texto:
-      "Iniciaste sesión, pero este correo no está en la lista de administradores. Pídele al dueño que lo agregue.",
+      "Iniciaste sesión, pero este correo no está en la lista de administradores. Pídele al dueño que lo agregue, o cierra la sesión y entra con otra cuenta.",
   },
   sin_administradores: {
     titulo: "No hay administradores configurados",
@@ -31,6 +35,18 @@ export function AccesoDenegado({ motivo }: { motivo: MotivoDenegado }) {
         <p className="etiqueta">Panel de administrador</p>
         <h1>{titulo}</h1>
         <p>{texto}</p>
+        {motivo === "sin_sesion_github" && (
+          <a className="btn" href="/admin/entrar">
+            Entrar con GitHub
+          </a>
+        )}
+        {motivo === "no_autorizado" && (
+          <form method="post" action="/admin/salir">
+            <button className="btn" type="submit">
+              Cerrar sesión
+            </button>
+          </form>
+        )}
       </div>
     </main>
   );

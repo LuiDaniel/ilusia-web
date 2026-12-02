@@ -17,7 +17,7 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ⏳ **Falta para cerrar la Fase 0** (requiere tus cuentas): subir el código a GitHub, crear la cuenta de Cloudflare, D1 y KV, activar los workflows y publicar. Pasos en [guia-cloudflare.md](guia-cloudflare.md).
 - ✅ **Fase 1, parte de código, terminada** (autorizada el 1 dic aunque la Fase 0 siga abierta por falta de cuentas): esquema completo de D1 (23 tablas + migraciones), semilla con los datos de la maqueta, la página de ventas leyendo todo desde D1, ficha `/p/[slug]`, demo `/demo/[slug]`, caché por etiquetas, SEO y eventos. Se desarrolló y probó en local contra el Worker real (D1 y KV simulados): 77 pruebas unitarias y 36 E2E pasan.
 - ✅ **Fase 2, parte de código, terminada** (con la limitación de «sin tarjeta»): acceso con doble verificación que **falla cerrado**, **Productos**, **Categorías**, **Preguntas**, **Contenido**, **Anuncios**, **Campañas**, **Ajustes** (WhatsApp, redes y reglas) y **Actividad**. Probada con 189 pruebas unitarias y 49 E2E (13 del panel, incluidos los flujos 4 y 5).
-- ⏳ **Falta para cerrar la Fase 2** (requiere tarjeta): **Medios** (R2) y probar **Access** de verdad. Hasta entonces el panel solo abre en local; en preview y producción queda cerrado a propósito.
+- ⏳ **Falta para cerrar la Fase 2**: crear la OAuth App de GitHub, cargar los secretos y probar el login en preview (sin tarjeta), y **Medios** (R2, requiere tarjeta; pendiente de decidir alternativa). Hasta entonces el panel solo abre en local; en preview y producción queda cerrado a propósito.
 - ⏳ **Falta para cerrar la Fase 1** (necesita Cloudflare): ver la tienda en preview, medir **Lighthouse ≥ 90** y el **CPU por solicitud** (el plan gratis permite 10 ms; si Next.js lo supera habrá que decidir entre Workers Paid o ISR; decisión 14 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)). Lighthouse **no se midió todavía**.
 
 ---
@@ -30,7 +30,7 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 |---|---|---|---|
 | **R2** (`ilusia-publico`, `ilusia-privado`) | `r2_buckets` comentado en `wrangler.jsonc` | [guia-cloudflare.md](guia-cloudflare.md), "Activar R2 y Access" | Medios del panel (fase 2), fotos de regalos (fase 4) |
 | **Caché en R2** (opcional) | La caché usa KV | Cambiar `open-next.config.ts` si conviene (decisión 11) | Mayor consistencia que KV |
-| **Cloudflare Access** (Zero Trust) | Sin crear | [guia-cloudflare.md](guia-cloudflare.md) | Proteger `/admin` (fase 2) |
+| **Cloudflare Access** (Zero Trust) | Reemplazado por «Entrar con GitHub» (decisión 20); Access queda opcional | [guia-cloudflare.md](guia-cloudflare.md) | Ya no es necesario |
 | **Workers Paid** (opcional) | Plan gratis: 10 ms de CPU por solicitud | Plan de pago | Solo si Next.js supera el CPU del plan gratis |
 
 ---
@@ -78,7 +78,9 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 **Objetivo:** manejar toda la tienda sin tocar código. Ver [panel-admin.md](panel-admin.md).
 
 - [x] Verificación del JWT de Cloudflare Access + roles + `auditoria` (código y pruebas; **falla cerrado**: sin Access solo abre en local)
-- [ ] ⏸️ Crear la aplicación de Access en Zero Trust y probarla de verdad (requiere tarjeta; pasos en [guia-cloudflare.md](guia-cloudflare.md))
+- [x] Login «Entrar con GitHub» (OAuth + sesión firmada), sin tarjeta; código y pruebas listos
+- [ ] Crear la OAuth App en GitHub, cargar los secretos y probar el login en preview (lo haces tú; pasos en [guia-cloudflare.md](guia-cloudflare.md), «Login del panel»)
+- [ ] ⏸️ Access de Zero Trust: opcional, solo si algún día hay tarjeta
 - [x] Diseño base del panel (menú, tablas, formularios, estados vacíos) usable en celular
 - [x] Productos (formulario completo, precios por nivel, validación de plantilla, vista previa, reordenar con subir/bajar, archivar)
 - [x] Categorías, Preguntas, Contenido (textos editables con límite de caracteres)
