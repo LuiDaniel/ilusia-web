@@ -1,0 +1,22 @@
+# Copia este archivo como .dev.vars (nunca lo subas a git) y completa los valores.
+# En Cloudflare, los mismos nombres se cargan con: npx wrangler secret put NOMBRE
+# Detalle de cada variable: docs/infraestructura.md (10.2)
+
+ENTORNO=local
+URL_SITIO=http://localhost:3000
+URL_MEDIOS=http://localhost:3000/medios-locales
+
+# Panel de administrador
+ADMIN_EMAILS=
+ADMIN_ROLES=
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+
+# Anti-spam (en local se pueden usar las claves de prueba de Turnstile)
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
+# Valor aleatorio largo para cifrar tokens y respuestas secretas
+HASH_PIMIENTA=
+
+# El número de WhatsApp y los datos de pago NO van aquí: se configuran en el panel (Ajustes).

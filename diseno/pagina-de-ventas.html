@@ -1,0 +1,1646 @@
+<title>Página de ventas Ilusia</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700;800&family=Great+Vibes&display=swap">
+<style>
+/* Diseño: tienda-vitrina sobre el degradado atardecer de la marca. Página sobria (marino → rosa)
+   para que las vistas previas de colores brillen como joyas. El globo del logo es el hilo conductor. */
+:root {
+  /* Marca (ILUSIA-MARCA.md) */
+  --marino: #14213D;
+  --pizarra: #34406A;
+  --malva: #6E5277;
+  --rosa: #8E5568;
+  --tarjeta: #4A5E86;
+  --borde: #5B6E96;
+  --texto: #FFF8F3;
+  --texto-suave: #D6DDEB;
+  --acento: #FF7A5C;
+  --enlace: #FFD2C4;
+  --noche: #0A1020;
+  --vidrio: rgba(20, 33, 61, 0.72);
+  --fondo: linear-gradient(170deg, #14213D 0%, #34406A 45%, #6E5277 80%, #8E5568 100%);
+
+  /* Tipografía */
+  --fuente-titulos: "Sora", system-ui, sans-serif;
+  --fuente-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-script: "Great Vibes", "Brush Script MT", cursive;
+
+  /* Ritmo */
+  --radio: 20px;
+  --seccion: clamp(64px, 10vw, 120px);
+  --inflado: 1;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+figure { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background-color: var(--marino);
+  background-image: var(--fondo);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 60;
+  background: var(--marino);
+}
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+p { margin: 0; }
+a { color: var(--enlace); }
+img, svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; border-radius: 8px; }
+
+.contenedor {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-left: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 40px), env(safe-area-inset-right, 0px));
+}
+.seccion { padding-block: var(--seccion); }
+.etiqueta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--enlace);
+}
+.encabezado { display: grid; gap: 14px; max-width: 640px; }
+.encabezado h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.encabezado p { color: var(--texto-suave); font-size: 1.06rem; max-width: 56ch; }
+.oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Botones ---------- */
+.btn, .btn-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font: 600 1rem/1 var(--fuente-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn {
+  background: var(--acento);
+  color: var(--marino);
+  border: 0;
+  box-shadow: 0 10px 30px -10px rgba(255, 122, 92, 0.7);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -12px rgba(255, 122, 92, 0.85); }
+.btn-sec {
+  background: transparent;
+  color: var(--texto);
+  border: 1.5px solid var(--texto);
+}
+.btn-sec:hover { background: rgba(255, 248, 243, 0.1); transform: translateY(-2px); }
+.btn svg, .btn-sec svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- Barra superior ---------- */
+.barra {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(91, 110, 150, 0.45);
+}
+.barra .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 68px;
+}
+.logo { display: inline-flex; line-height: 0; border-radius: 10px; }
+.logo svg { height: 40px; width: auto; overflow: visible; }
+.logo .logo__globo { transform-box: fill-box; transform-origin: 50% 100%; animation: globo-sube 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.logo:hover .logo__globo { animation: globo-baila 1.4s ease-in-out infinite; }
+.menu { display: none; gap: 28px; }
+.menu a { color: var(--texto-suave); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.menu a:hover { color: var(--texto); }
+.barra .btn { min-height: 44px; padding: 10px 20px; font-size: 0.95rem; }
+@media (min-width: 900px) { .menu { display: flex; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero .contenedor {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 104px);
+}
+@media (min-width: 900px) {
+  .hero .contenedor { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+}
+.hero__texto { display: grid; gap: 22px; min-width: 0; }
+.hero h1 { font-size: clamp(3rem, 8.5vw, 5.8rem); letter-spacing: -0.045em; }
+.hero h1 .acento { color: var(--acento); }
+.hero__bajada { color: var(--texto-suave); font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 34rem; }
+
+.personalizador { display: grid; gap: 10px; max-width: 34rem; margin-top: 6px; }
+.personalizador label { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.05rem; }
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 248, 243, 0.08);
+  border: 1.5px solid var(--borde);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.campo:focus-within { border-color: var(--acento); background: rgba(255, 248, 243, 0.12); }
+.campo__globo { width: 22px; height: 44px; flex: none; overflow: visible; }
+.campo__globo .inflable {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(var(--inflado));
+  transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.campo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font: 500 1.15rem/1.2 var(--fuente-texto);
+  padding: 10px 0;
+  outline: none;
+}
+.campo input::placeholder { color: rgba(214, 221, 235, 0.75); }
+.campo .btn { min-height: 44px; padding: 10px 18px; }
+.personalizador small { color: var(--texto-suave); font-size: 0.9rem; }
+
+.hero__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.garantias { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 4px 0 0; list-style: none; color: var(--texto-suave); font-size: 0.92rem; }
+.garantias li { display: inline-flex; align-items: center; gap: 6px; }
+.garantias svg { width: 18px; height: 18px; color: var(--enlace); }
+
+.hero__vitrina { display: grid; justify-items: center; gap: 14px; min-width: 0; }
+.hero__vitrina figcaption { font-size: 0.85rem; color: var(--texto-suave); display: inline-flex; align-items: center; gap: 8px; }
+.punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 0 rgba(255, 122, 92, 0.7); animation: latido-punto 1.8s ease-out infinite; }
+
+/* Globos del cielo */
+.cielo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.globo-flotante {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(44px * var(--s));
+  height: calc(100px * var(--s));
+  opacity: var(--o, 1);
+  filter: blur(var(--b, 0px));
+  animation: flotar var(--t, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+/* ---------- Teléfono ---------- */
+.telefono {
+  position: relative;
+  width: min(300px, 74vw);
+  aspect-ratio: 9 / 19;
+  padding: 10px;
+  border-radius: 46px;
+  background: linear-gradient(160deg, #26334F, #0B1222 40%);
+  box-shadow:
+    0 0 0 1.5px rgba(214, 221, 235, 0.18) inset,
+    0 40px 80px -30px rgba(10, 16, 32, 0.9),
+    0 0 0 8px rgba(255, 248, 243, 0.03);
+  transform: rotate(-3deg);
+}
+.telefono::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  border-radius: 999px;
+  background: #05080F;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.pantalla {
+  position: relative;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--noche);
+}
+.pantalla > .escena,
+.pantalla > .marco {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+#pantalla-hero > .escena { opacity: 0; transition: opacity 0.7s ease; }
+#pantalla-hero > .escena.activa { opacity: 1; }
+
+/* ---------- Escenas (mini demos de cada producto) ---------- */
+.escena {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqi;
+  padding: 7cqi;
+  text-align: center;
+}
+.escena p { margin: 0; }
+.escena__script { font-family: var(--fuente-script); font-size: 12.5cqi; line-height: 1.05; }
+.escena__nota { font-size: 4.6cqi; font-weight: 500; opacity: 0.9; }
+.ramo { width: 80cqi; height: auto; overflow: visible; transform-origin: 50% 100%; animation: mecer 6s ease-in-out infinite; }
+.ramo .flor { transform-box: fill-box; transform-origin: center; }
+.activa .ramo .flor { animation: florecer 1.1s cubic-bezier(0.2, 1.4, 0.4, 1) var(--d, 0s) both; }
+
+/* Flores amarillas */
+.escena--flores {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(247, 197, 49, 0.28), transparent 55%),
+    linear-gradient(180deg, #1C3529, #0E1F19);
+  color: #FFF3C4;
+}
+.escena--flores .escena__script { color: #FFE27A; }
+
+/* ¿Quieres ser mi enamorada? */
+.escena--enamorada { background: linear-gradient(180deg, #FFE7EE, #FFC0CF); color: #74203A; }
+.escena--enamorada .corazon { width: 15cqi; height: 15cqi; color: #E8435A; animation: latido 1.3s ease-in-out infinite; }
+.enamorada__pregunta { font: 700 6.4cqi/1.2 var(--fuente-titulos); letter-spacing: -0.02em; }
+.escena--enamorada .escena__script { color: #D42F57; }
+.enamorada__botones { display: flex; gap: 6cqi; margin-top: 3cqi; }
+.enamorada__si, .enamorada__no { padding: 2.6cqi 8cqi; border-radius: 999px; font-weight: 600; font-size: 5cqi; }
+.enamorada__si { background: #E8435A; color: #fff; box-shadow: 0 2cqi 5cqi -2cqi rgba(232, 67, 90, 0.8); }
+.enamorada__no { background: #fff; color: #74203A; animation: escapa 4.5s ease-in-out infinite; }
+
+/* Carta en sobre */
+.escena--carta { background: linear-gradient(180deg, #FBE1D1, #ECB49B); color: #7A3426; gap: 7cqi; }
+.sobre { position: relative; width: 74cqi; aspect-ratio: 3 / 2; perspective: 120cqi; margin-top: 16cqi; }
+.sobre__fondo { position: absolute; inset: 0; background: #E3B49A; border-radius: 2cqi; }
+.sobre__carta {
+  position: absolute;
+  left: 6%; right: 6%; top: 6%; height: 90%;
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 2cqi;
+  padding-top: 5cqi;
+  background: #FFF9F3;
+  border-radius: 1.5cqi;
+  animation: carta-sube 6s ease-in-out infinite;
+}
+.sobre__carta .escena__script { font-size: 9.5cqi; color: #B23A48; }
+.sobre__lineas { width: 70%; height: 12cqi; background: repeating-linear-gradient(180deg, transparent 0 2.6cqi, #E9D2C5 2.6cqi 3.1cqi); }
+.sobre__frente {
+  position: absolute; inset: 0; z-index: 3;
+  background: #F1CDB6;
+  clip-path: polygon(0 32%, 50% 64%, 100% 32%, 100% 100%, 0 100%);
+  border-radius: 2cqi;
+}
+.sobre__solapa {
+  position: absolute; left: 0; right: 0; top: 0; height: 64%; z-index: 4;
+  background: #EBBEA4;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  animation: solapa 6s ease-in-out infinite;
+}
+.sobre__sello { position: absolute; left: 50%; top: 70%; width: 11cqi; height: 11cqi; border-radius: 50%; background: #C8424F; transform: translate(-50%, -50%); }
+
+/* Mesversario */
+.escena--mes {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(160, 96, 190, 0.45), transparent 62%),
+    linear-gradient(180deg, #2B1B3F, #170E25);
+  color: #F5E9FF;
+}
+.escena--mes .escena__script { color: #FFC4E1; font-size: 11cqi; }
+.mes__numero { font: 800 27cqi/1 var(--fuente-titulos); letter-spacing: -0.05em; color: #FFD9EC; font-variant-numeric: tabular-nums; }
+.mes__etiqueta { font-size: 4.6cqi; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+.mes__detalle { font-size: 4.3cqi; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.burbujas { position: absolute; inset: 0; z-index: -1; }
+.burbujas svg { position: absolute; bottom: -10%; width: 7cqi; height: 7cqi; color: #FF8FC0; opacity: 0.7; animation: sube-corazon 5s linear infinite; }
+.burbujas svg:nth-child(1) { left: 14%; }
+.burbujas svg:nth-child(2) { left: 78%; animation-delay: 1.6s; width: 5cqi; }
+.burbujas svg:nth-child(3) { left: 46%; animation-delay: 3.1s; width: 6cqi; }
+
+/* Cumpleaños */
+.escena--cumple { background: linear-gradient(180deg, #FFF4D6, #FFD3A1); color: #6B3414; }
+.cumple__titulo { font: 800 7cqi/1.1 var(--fuente-titulos); letter-spacing: -0.03em; }
+.escena--cumple .escena__script { color: #D9480F; }
+.torta { position: relative; width: 56cqi; height: 40cqi; margin-top: 10cqi; }
+.torta__plato { position: absolute; bottom: 0; left: -7%; right: -7%; height: 3cqi; border-radius: 999px; background: #fff; box-shadow: 0 1cqi 0 #E6C49A; }
+.torta__piso { position: absolute; bottom: 3cqi; left: 0; right: 0; height: 17cqi; border-radius: 2cqi 2cqi 1cqi 1cqi; background: #F28DB0; }
+.torta__piso--arriba { bottom: 20cqi; left: 15%; right: 15%; height: 13cqi; background: #F7AFC7; }
+.torta__piso::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 5cqi;
+  border-radius: 2cqi 2cqi 0 0;
+  background:
+    radial-gradient(circle at 50% 0, #FFF7EE 2.6cqi, transparent 2.8cqi) 0 0 / 7cqi 5cqi repeat-x,
+    linear-gradient(#FFF7EE, #FFF7EE) 0 0 / 100% 2cqi no-repeat;
+}
+.velas { position: absolute; bottom: 33cqi; left: 0; right: 0; display: flex; justify-content: center; gap: 6cqi; }
+.vela { position: relative; width: 2.6cqi; height: 9cqi; border-radius: 1cqi; background: repeating-linear-gradient(135deg, #fff 0 1.2cqi, #7DB2F2 1.2cqi 2.4cqi); }
+.vela::before {
+  content: "";
+  position: absolute; left: 50%; bottom: 100%;
+  width: 3.4cqi; height: 5.4cqi;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 70%, #FFF8C8 0 28%, #FFB938 55%, #FF6A2B 78%, transparent 80%);
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  animation: llama 0.7s ease-in-out infinite alternate;
+}
+.vela:nth-child(2)::before { animation-delay: 0.2s; }
+.vela:nth-child(3)::before { animation-delay: 0.4s; }
+
+/* Invitación al cine */
+.escena--cine {
+  background:
+    radial-gradient(ellipse at 50% -5%, rgba(232, 176, 74, 0.4), transparent 58%),
+    #0E0F16;
+  color: #F7EBD3;
+  gap: 5cqi;
+}
+.boleto {
+  position: relative;
+  width: 82cqi;
+  display: flex; flex-direction: column; align-items: center; gap: 2.8cqi;
+  padding: 6cqi 8cqi;
+  background: linear-gradient(135deg, #2D2316, #18120B);
+  border: 0.6cqi solid #E8B04A;
+  border-radius: 3cqi;
+  overflow: hidden;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 5cqi, #000 5.2cqi) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 5cqi, #000 5.2cqi) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 5cqi, #000 5.2cqi) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 5cqi, #000 5.2cqi) right / 51% 100% no-repeat;
+  animation: flotar-suave 4s ease-in-out infinite alternate;
+}
+.boleto::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 190, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: brillo 3.6s ease-in-out infinite;
+}
+.boleto__etiqueta { font-size: 3.6cqi; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #E8B04A; }
+.escena--cine .escena__script { color: #FFE0A0; font-size: 10.5cqi; }
+.boleto__datos { width: 100%; padding-top: 2.8cqi; border-top: 0.5cqi dashed rgba(232, 176, 74, 0.6); font-size: 3.8cqi; font-variant-numeric: tabular-nums; }
+
+/* Cofre secreto */
+.escena--cofre {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(79, 199, 184, 0.3), transparent 60%),
+    linear-gradient(180deg, #10343A, #081C20);
+  color: #DFF7F4;
+  gap: 4cqi;
+}
+.candado { display: grid; place-items: center; width: 22cqi; height: 22cqi; border-radius: 50%; background: rgba(255, 255, 255, 0.07); border: 0.5cqi solid rgba(143, 227, 214, 0.5); animation: latido 2.4s ease-in-out infinite; }
+.candado svg { width: 10cqi; height: 10cqi; color: #8FE3D6; }
+.escena--cofre .escena__script { color: #8FE3D6; font-size: 11cqi; }
+.cofre__pregunta { font-size: 4.4cqi; font-weight: 600; }
+.cofre__campo { width: 86cqi; padding: 3cqi 4.5cqi; border-radius: 999px; background: rgba(255, 255, 255, 0.09); border: 0.4cqi solid rgba(223, 247, 244, 0.3); font-size: 4.2cqi; text-align: left; color: rgba(223, 247, 244, 0.75); }
+.cursor { display: inline-block; width: 0.5cqi; height: 4.8cqi; margin-left: 0.8cqi; vertical-align: middle; background: #DFF7F4; animation: parpadeo 1s steps(1) infinite; }
+
+/* Para mamá */
+.escena--mama { background: linear-gradient(180deg, #FFE8EF, #F5B9CB); color: #7B2342; }
+.escena--mama .ramo { width: 62cqi; --petalo: #E5577F; --petalo-claro: #F59AB6; --centro: #FFD166; }
+.escena--mama .escena__script { color: #C2185B; }
+
+/* ---------- Banner de temporada ---------- */
+.temporada { padding-block: 0 8px; }
+.temporada__tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: rgba(20, 33, 61, 0.55);
+  border: 1px solid var(--borde);
+}
+.temporada__texto { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.temporada__icono { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(255, 122, 92, 0.16); color: var(--acento); }
+.temporada__icono svg { width: 22px; height: 22px; }
+.temporada strong { font-family: var(--fuente-titulos); font-size: 1.1rem; display: block; }
+.temporada__sub { color: var(--texto-suave); font-size: 0.95rem; }
+.temporada a { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.temporada a svg { width: 18px; height: 18px; }
+
+/* ---------- Catálogo ---------- */
+.catalogo__cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 4px;
+  max-width: 100%;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: rgba(74, 94, 134, 0.45);
+  color: var(--texto);
+  font: 500 0.95rem/1 var(--fuente-texto);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover { border-color: var(--texto-suave); }
+.chip[aria-pressed="true"] { background: var(--texto); color: var(--marino); border-color: var(--texto); }
+
+.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 900px) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
+
+.producto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 243, 0.12), 0 18px 40px -28px rgba(10, 16, 32, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.producto:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255, 248, 243, 0.16), 0 26px 50px -26px rgba(10, 16, 32, 0.95); }
+.producto:has(.producto__abrir:focus-visible) { outline: 3px solid var(--enlace); outline-offset: 3px; }
+.producto__info { display: grid; gap: 6px; padding: 14px 8px 8px; flex: 1; align-content: start; }
+.producto h3 { font-size: clamp(1rem, 2.4vw, 1.12rem); font-weight: 700; letter-spacing: -0.02em; }
+.producto__desc { color: var(--texto-suave); font-size: 0.88rem; line-height: 1.45; }
+.producto__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.precio { font-size: 0.85rem; color: var(--texto-suave); }
+.precio strong { color: var(--texto); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.producto__abrir {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--enlace);
+  font: 600 0.88rem/1 var(--fuente-texto);
+  cursor: pointer;
+}
+.producto__abrir svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+.producto:hover .producto__abrir svg { transform: translateX(3px); }
+.producto__abrir::after { content: ""; position: absolute; inset: 0; border-radius: var(--radio); }
+.producto__abrir:focus-visible { outline: none; }
+.insignia {
+  position: absolute; top: 18px; left: 18px; z-index: 2;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 33, 61, 0.82);
+  color: var(--texto);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+}
+.insignia--temporada { background: var(--acento); color: var(--marino); }
+
+/* ---------- Cómo funciona ---------- */
+.pasos-envoltura { position: relative; isolation: isolate; margin-top: 40px; }
+.pasos { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 900px) { .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.pasos__hilo { display: none; }
+@media (min-width: 900px) {
+  .pasos__hilo { display: block; position: absolute; left: 8%; top: 36px; width: 84%; height: 40px; z-index: -1; overflow: visible; }
+}
+.pasos__hilo path { fill: none; stroke: var(--texto); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 10; opacity: 0.55; }
+.paso { display: grid; gap: 12px; padding: 28px; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--borde); }
+.paso__numero {
+  display: grid; place-items: center;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--marino);
+  border: 1.5px solid var(--borde);
+  color: var(--acento);
+}
+.paso__numero svg { width: 26px; height: 26px; }
+.paso h3 { font-size: 1.3rem; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }
+.paso h3 span { font-size: 0.85rem; color: var(--enlace); font-family: var(--fuente-texto); font-weight: 600; letter-spacing: 0.08em; }
+.paso p { color: var(--texto-suave); }
+
+/* ---------- Así lo va a vivir ---------- */
+.vivir .contenedor { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 900px) { .vivir .contenedor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.vivir__lista { display: grid; gap: 18px; margin: 28px 0 0; padding: 0; list-style: none; }
+.vivir__lista li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+.vivir__lista b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 248, 243, 0.1); font-family: var(--fuente-titulos); }
+.vivir__lista strong { display: block; font-family: var(--fuente-titulos); font-size: 1.08rem; }
+.vivir__lista span { color: var(--texto-suave); }
+.vivir__aviso {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 26px; padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(20, 33, 61, 0.55);
+  border: 1px dashed var(--borde);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+.vivir__aviso svg { width: 22px; height: 22px; color: var(--acento); flex: none; }
+.vivir .telefono { transform: rotate(2.5deg); justify-self: center; }
+
+.marco { opacity: 0; animation: marco 12s infinite; container-type: inline-size; }
+.marco--2 { animation-delay: 4s; }
+.marco--3 { animation-delay: 8s; }
+.marco--1 { background: #101826; display: flex; flex-direction: column; }
+.chat__cabeza { display: flex; align-items: center; gap: 3.5cqi; padding: 16cqi 5cqi 4cqi; background: #172234; }
+.chat__avatar { display: grid; place-items: center; width: 11cqi; height: 11cqi; border-radius: 50%; background: #FFB199; color: #14213D; font-weight: 700; font-size: 5cqi; }
+.chat__cabeza p { font-weight: 600; font-size: 5cqi; line-height: 1.2; }
+.chat__cabeza small { display: block; font-weight: 400; font-size: 3.6cqi; color: #9FB0CC; }
+.chat__cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 3cqi; padding: 5cqi; }
+.burbuja { max-width: 82%; padding: 3cqi 4cqi; border-radius: 4cqi 4cqi 4cqi 1cqi; background: #22304A; font-size: 4.4cqi; line-height: 1.35; }
+.burbuja--enlace { padding: 0; overflow: hidden; }
+.burbuja--enlace .vista { height: 30cqi; background: linear-gradient(160deg, #FFD6E2, #F3A6BE); display: grid; place-items: center; font-family: var(--fuente-script); font-size: 11cqi; color: #B8264C; }
+.burbuja--enlace p { padding: 3cqi 4cqi 0; font-weight: 600; }
+.burbuja--enlace small { display: block; padding: 0 4cqi 3cqi; color: #9FB0CC; font-size: 3.6cqi; }
+.burbuja time { display: block; text-align: right; font-size: 3.2cqi; color: #8193B2; margin-top: 1cqi; }
+.marco--2 { background: linear-gradient(170deg, #FFE7EE, #F7B8CB); color: #7B2342; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqi; text-align: center; padding: 8cqi; }
+.marco--2 .escena__script { color: #C2185B; font-size: 15cqi; }
+.marco--2 svg { width: 30cqi; height: 30cqi; color: #E8435A; animation: latido 1.3s ease-in-out infinite; }
+.toque { position: relative; padding: 3.5cqi 8cqi; border-radius: 999px; background: #E8435A; color: #fff; font-weight: 600; font-size: 5cqi; }
+.toque::after { content: ""; position: absolute; inset: -2cqi; border-radius: inherit; border: 0.6cqi solid #E8435A; animation: onda 1.6s ease-out infinite; }
+.marco--2 small { font-size: 3.8cqi; opacity: 0.8; }
+
+/* ---------- Planes ---------- */
+.planes { display: grid; gap: 18px; margin-top: 40px; }
+@media (min-width: 900px) { .planes { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
+.plan { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 26px; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--borde); }
+.plan--destacado { background: linear-gradient(180deg, #52689A, var(--tarjeta)); border: 2px solid var(--acento); box-shadow: 0 30px 60px -36px rgba(255, 122, 92, 0.6); }
+.plan__insignia { position: absolute; top: -13px; left: 26px; padding: 5px 12px; border-radius: 999px; background: var(--acento); color: var(--marino); font-size: 0.76rem; font-weight: 600; }
+.plan h3 { font-size: 1.4rem; font-weight: 700; }
+.plan__para { color: var(--texto-suave); font-size: 0.95rem; margin-top: -10px; }
+.plan__precio { font-family: var(--fuente-titulos); font-weight: 800; font-size: 2.6rem; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan__precio small { font-family: var(--fuente-texto); font-weight: 500; font-size: 0.9rem; letter-spacing: 0; color: var(--texto-suave); margin-right: 4px; }
+.plan ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.plan li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 0.95rem; }
+.plan li svg { width: 20px; height: 20px; margin-top: 2px; color: var(--enlace); }
+.plan li.no { color: rgba(214, 221, 235, 0.7); }
+.plan li.no svg { color: rgba(214, 221, 235, 0.45); }
+.plan .btn, .plan .btn-sec { width: 100%; }
+.planes__nota { margin-top: 18px; color: var(--texto-suave); font-size: 0.9rem; }
+
+/* ---------- VIP ---------- */
+.vip {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255, 122, 92, 0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(110, 82, 119, 0.35), transparent 60%),
+    #090D18;
+  border-block: 16px solid #03050A;
+}
+.vip::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.vip .contenedor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; }
+.vip h2 { font-size: clamp(2.4rem, 7vw, 4.6rem); letter-spacing: -0.045em; max-width: 12ch; }
+.vip__bajada { color: var(--texto-suave); font-size: 1.1rem; max-width: 52ch; }
+.vip__cabeza { display: grid; gap: 18px; }
+.pelicula {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 1fr);
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 22px 0;
+  background:
+    repeating-linear-gradient(90deg, #E9E2D6 0 10px, transparent 10px 26px) 0 7px / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, #E9E2D6 0 10px, transparent 10px 26px) 0 calc(100% - 7px) / 100% 8px no-repeat,
+    #111622;
+  border-radius: 10px;
+}
+.cuadro { margin: 0 6px; display: grid; align-content: end; aspect-ratio: 16 / 10; padding: 16px; border-radius: 6px; position: relative; overflow: hidden; }
+.cuadro:nth-child(1) { background: linear-gradient(200deg, #F2A65A, #6E3B5E 70%); }
+.cuadro:nth-child(2) { background: linear-gradient(200deg, #6FB5C9, #253F6B 70%); }
+.cuadro:nth-child(3) { background: linear-gradient(200deg, #FF9AA8, #5B2445 70%); }
+.cuadro::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 8, 15, 0.75), transparent 60%); }
+.cuadro figcaption { position: relative; display: grid; gap: 2px; }
+.cuadro small { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--enlace); font-weight: 600; }
+.cuadro strong { font-family: var(--fuente-titulos); font-size: 1.1rem; }
+.vip__nota { font-size: 0.82rem; color: var(--texto-suave); }
+.proceso { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+@media (min-width: 700px) { .proceso { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.proceso li { counter-increment: p; display: grid; gap: 6px; padding: 18px; border-top: 1px solid rgba(214, 221, 235, 0.25); }
+.proceso li::before { content: "0" counter(p); font-family: var(--fuente-titulos); font-weight: 800; color: var(--acento); }
+.proceso strong { font-family: var(--fuente-titulos); }
+.proceso span { color: var(--texto-suave); font-size: 0.92rem; }
+
+/* ---------- Confianza ---------- */
+.confianza { display: grid; gap: 16px; margin-top: 36px; }
+@media (min-width: 900px) { .confianza { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.confianza article { display: grid; gap: 10px; padding: 26px; border-radius: var(--radio); background: rgba(20, 33, 61, 0.5); border: 1px solid var(--borde); }
+.confianza svg { width: 28px; height: 28px; color: var(--acento); }
+.confianza h3 { font-size: 1.15rem; font-weight: 700; }
+.confianza p { color: var(--texto-suave); }
+.medios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.medios span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--borde); font-size: 0.85rem; font-weight: 600; }
+
+/* ---------- Preguntas ---------- */
+.preguntas .contenedor { display: grid; gap: 36px; }
+@media (min-width: 900px) { .preguntas .contenedor { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; } }
+.acordeon { display: grid; gap: 10px; }
+.acordeon details { border-radius: 16px; background: var(--tarjeta); border: 1px solid var(--borde); }
+.acordeon summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px;
+  padding: 16px 20px;
+  font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.02rem;
+  cursor: pointer;
+  list-style: none;
+}
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary svg { width: 20px; height: 20px; flex: none; color: var(--enlace); transition: transform 0.25s ease; }
+.acordeon details[open] summary svg { transform: rotate(45deg); }
+.acordeon details p { padding: 0 20px 18px; color: var(--texto-suave); max-width: 60ch; }
+
+/* ---------- Llamado final ---------- */
+.final { position: relative; isolation: isolate; overflow: hidden; text-align: center; }
+.final .contenedor { display: grid; justify-items: center; gap: 22px; }
+.final h2 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 16ch; }
+.final .personalizador { width: 100%; text-align: left; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--marino); border-top: 1px solid rgba(91, 110, 150, 0.5); }
+.pie .contenedor { display: grid; gap: 32px; padding-block: 56px 40px; }
+@media (min-width: 800px) { .pie .contenedor { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); } }
+.pie__marca { display: grid; gap: 14px; justify-items: start; }
+.pie__marca p { color: var(--texto-suave); max-width: 30ch; }
+.pie h3 { font-size: 0.8rem; font-family: var(--fuente-texto); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); margin-bottom: 12px; }
+.pie ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pie ul a { color: var(--texto); text-decoration: none; }
+.pie ul a:hover { color: var(--enlace); }
+.pie__legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid rgba(91, 110, 150, 0.4); color: var(--texto-suave); font-size: 0.85rem; }
+
+/* ---------- Elementos fijos ---------- */
+.flotante {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 20px 12px 16px;
+  border-radius: 999px;
+  background: var(--texto);
+  color: var(--marino);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 16px 40px -14px rgba(10, 16, 32, 0.9);
+}
+.flotante svg { width: 24px; height: 24px; }
+@media (min-width: 700px) { .flotante { display: inline-flex; } }
+
+.barra-movil {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 45;
+  display: flex;
+  gap: 10px;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(91, 110, 150, 0.45);
+  transform: translateY(110%);
+  transition: transform 0.35s ease;
+}
+.barra-movil.visible { transform: translateY(0); }
+.barra-movil .btn { flex: 1; }
+.barra-movil .btn-sec { width: 52px; padding: 0; }
+@media (min-width: 700px) { .barra-movil { display: none; } }
+@media (max-width: 699px) { .pie .contenedor { padding-bottom: 120px; } }
+
+/* ---------- Visor de demo ---------- */
+.visor {
+  width: min(860px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 28px;
+  background: var(--fondo);
+  color: var(--texto);
+  overflow: auto;
+}
+.visor::backdrop { background: rgba(5, 8, 15, 0.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.visor__cuerpo { display: grid; gap: 28px; padding: 28px; align-items: center; }
+@media (min-width: 760px) { .visor__cuerpo { grid-template-columns: auto minmax(0, 1fr); padding: 36px; } }
+.visor .telefono { width: min(280px, 64vw, calc((100dvh - 120px) * 9 / 19)); transform: none; justify-self: center; }
+.visor__info { display: grid; gap: 14px; }
+.visor__info h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.visor__info p { color: var(--texto-suave); }
+.visor__precio { font-family: var(--fuente-titulos); font-weight: 800; font-size: 1.6rem; color: var(--texto); }
+.visor__acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.visor__cerrar {
+  position: absolute; top: 14px; right: 14px; z-index: 5;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--borde);
+  background: rgba(20, 33, 61, 0.8);
+  color: var(--texto);
+  cursor: pointer;
+}
+.visor__cerrar svg { width: 20px; height: 20px; }
+
+/* ---------- Confeti (easter egg) ---------- */
+.confeti { position: fixed; z-index: 70; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; animation: confeti 1s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+
+/* ---------- Animaciones ---------- */
+@keyframes globo-sube { from { transform: translateY(40%) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes globo-baila { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-8deg) translateY(-6%); } }
+@keyframes flotar { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-34px) rotate(5deg); } }
+@keyframes flotar-suave { from { transform: translateY(0); } to { transform: translateY(-2.5cqi); } }
+@keyframes mecer { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes florecer { from { transform: scale(0) rotate(-60deg); } to { transform: scale(1) rotate(0); } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(0.98); } 45% { transform: scale(1.08); } }
+@keyframes latido-punto { to { box-shadow: 0 0 0 10px rgba(255, 122, 92, 0); } }
+@keyframes escapa {
+  0%, 18% { transform: translate(0, 0); }
+  24%, 42% { transform: translate(14cqi, -18cqi) rotate(8deg); }
+  48%, 66% { transform: translate(-38cqi, 14cqi) rotate(-7deg); }
+  72%, 90% { transform: translate(6cqi, 16cqi) rotate(5deg); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes solapa {
+  0%, 10% { transform: rotateX(0); z-index: 4; }
+  25%, 80% { transform: rotateX(180deg); z-index: 1; }
+  95%, 100% { transform: rotateX(0); z-index: 4; }
+}
+@keyframes carta-sube { 0%, 25% { transform: translateY(0); } 45%, 75% { transform: translateY(-58%); } 90%, 100% { transform: translateY(0); } }
+@keyframes sube-corazon { from { transform: translateY(0); opacity: 0; } 15% { opacity: 0.8; } to { transform: translateY(-130cqi); opacity: 0; } }
+@keyframes llama { from { transform: translateX(-50%) scale(1, 1) rotate(-4deg); } to { transform: translateX(-50%) scale(0.85, 1.14) rotate(4deg); } }
+@keyframes brillo { 0%, 40% { transform: translateX(-120%); } 80%, 100% { transform: translateX(120%); } }
+@keyframes parpadeo { 50% { opacity: 0; } }
+@keyframes marco { 0% { opacity: 0; } 3%, 31% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes onda { from { transform: scale(0.9); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes confeti { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+@keyframes aparece { from { opacity: 0.15; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revela { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .marco { opacity: 0; }
+  .marco--3 { opacity: 1; }
+  .enamorada__no { transform: translate(0, 0); }
+}
+</style>
+
+<!-- Símbolos reutilizables: globo del logo, flor, corazón e íconos de trazo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="globo" viewBox="-2 0 44 100">
+      <g transform="rotate(10 20 28)">
+        <ellipse cx="20" cy="26" rx="19" ry="23" style="fill:var(--globo,#FF7A5C)"/>
+        <path d="M10 17Q12 9 19 7" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+        <path d="M16 52h8l-4-4z" style="fill:var(--globo,#FF7A5C)"/>
+      </g>
+      <path d="M16 52C12 60 20 66 16 74C13 80 18 88 17.5 97" fill="none" style="stroke:var(--hilo,#FFF8F3)" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    </symbol>
+    <symbol id="flor" viewBox="-24 -24 48 48">
+      <g style="fill:var(--petalo,#F7C531)">
+        <ellipse rx="6.5" ry="12" cy="-11"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(45)"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(90)"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(135)"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(180)"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(225)"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(270)"/>
+        <ellipse rx="6.5" ry="12" cy="-11" transform="rotate(315)"/>
+      </g>
+      <g style="fill:var(--petalo-claro,#FFDE6B)">
+        <ellipse rx="4" ry="8" cy="-7" transform="rotate(22.5)"/>
+        <ellipse rx="4" ry="8" cy="-7" transform="rotate(112.5)"/>
+        <ellipse rx="4" ry="8" cy="-7" transform="rotate(202.5)"/>
+        <ellipse rx="4" ry="8" cy="-7" transform="rotate(292.5)"/>
+      </g>
+      <circle r="5.5" style="fill:var(--centro,#9A5B13)"/>
+      <circle r="2.2" cx="-1.6" cy="-1.6" fill="#FFFFFF" opacity="0.3"/>
+    </symbol>
+    <symbol id="corazon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 5.9 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-guion" viewBox="0 0 24 24"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.4 6.5L4 20l1.3-3.7A7.9 7.9 0 0 1 4 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5c.4 2 2.1 3.7 4.5 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-billetera" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M16 14.5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-regalo" viewBox="0 0 24 24"><path d="M4 10h16v3.5H4zM5.5 13.5V20h13v-6.5M12 10v10M12 10c-1.6-3.2-5.2-4-5.2-1.6S10 10 12 10zm0 0c1.6-3.2 5.2-4 5.2-1.6S14 10 12 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M20 4L3.5 10.5l6.5 3 3 6.5L20 4zM10 13.5L20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="#inicio" id="logo" aria-label="Ilusia, ir al inicio">
+      <svg viewBox="-6 -4 267.5 160" aria-hidden="true">
+        <g class="logo__globo">
+          <g transform="rotate(10 20 28)"><ellipse cx="20" cy="26" rx="19" ry="23" fill="#FF7A5C"/><path d="M10 17Q12 9 19 7" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/><path d="M16 52h8l-4-4z" fill="#FF7A5C"/></g>
+        </g>
+        <path d="M16 52C12 60 20 66 16 74C13 80 18 88 17.5 97" fill="none" stroke="#FFF8F3" stroke-width="3" stroke-linecap="round"/>
+        <path d="M8.8 150V109.7H2.1V97H26.3V150Z" fill="#FFF8F3"/>
+        <path d="M36.104 150.0V92.592H30.152V79.92H53.576V150.0Z M80.36 151.728Q71.336 151.728 66.392 145.824Q61.448 139.92 61.448 127.728V97.008H78.92V128.208Q78.92 131.76 81.032 133.968Q83.144 136.176 86.696 136.176Q90.248 136.176 92.456 133.968Q94.664 131.76 94.664 128.016V97.008H112.136V150.0H98.312V137.52Q97.832 139.536 97.256 141.168Q95.144 146.544 91.112 149.136Q87.08 151.728 81.128 151.728Z M142.184 151.728Q130.664 151.728 124.04 146.976Q117.416 142.224 116.936 133.584H132.296Q132.68 135.984 135.272 137.712Q137.864 139.44 142.568 139.44Q145.928 139.44 148.376 138.432Q150.824 137.424 150.824 135.12Q150.824 133.104 148.904 131.808Q146.984 130.512 141.896 130.032L138.248 129.648Q128.072 128.592 123.272 124.08Q118.472 119.568 118.472 112.752Q118.472 106.896 121.352 103.104Q124.232 99.312 129.32 97.392Q134.408 95.472 140.936 95.472Q151.592 95.472 158.12 100.128Q164.648 104.784 165.032 113.52H149.672Q149.288 111.12 147.08 109.44Q144.872 107.76 140.744 107.76Q137.768 107.76 135.896 108.816Q134.024 109.872 134.024 111.792Q134.024 113.808 135.8 114.768Q137.576 115.728 141.512 116.208L145.16 116.592Q155.336 117.648 160.856 122.208Q166.376 126.768 166.376 134.16Q166.376 139.632 163.448 143.568Q160.52 147.504 155.096 149.616Q149.672 151.728 142.184 151.728Z M173.768 150.0V109.68H167.048V97.008H191.24V150.0ZM180.968 92.784Q176.168 92.784 173.912 90.336Q171.656 87.888 171.656 84.048Q171.656 80.208 173.912 77.76Q176.168 75.312 180.872 75.312Q185.672 75.312 187.88 77.76Q190.088 80.208 190.088 84.048Q190.088 87.888 187.88 90.336Q185.672 92.784 180.968 92.784Z M232.328 150.0V140.112Q231.752 141.936 230.888 143.472Q228.68 147.312 224.888 149.328Q221.096 151.344 215.528 151.344Q209.96 151.344 205.64 149.328Q201.32 147.312 198.872 143.52Q196.424 139.728 196.424 134.448Q196.424 128.496 199.592 124.8Q202.76 121.104 208.328 119.376Q213.896 117.648 221.096 117.648H229.448Q229.448 114.192 227.816 112.368Q226.088 110.64 222.248 110.64Q220.424 110.64 216.872 110.736Q213.32 110.832 209.384 111.024Q205.448 111.216 202.184 111.408V96.816Q204.488 96.624 207.656 96.432Q210.824 96.24 214.232 96.144Q217.64 96.048 220.52 96.048Q228.68 96.048 234.392 98.448Q240.104 100.848 243.128 105.648Q246.152 110.448 246.152 117.84V150.0ZM229.448 126.672H221.096Q217.544 126.672 215.624 128.448Q213.704 130.224 213.704 133.2Q213.704 136.08 215.624 137.856Q217.544 139.632 221.096 139.632Q223.4 139.632 225.176 138.816Q226.952 138.0 228.104 135.984Q229.256 133.968 229.448 130.416Z" fill="#FFF8F3"/>
+      </svg>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#detalles">Detalles</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a href="#vip">VIP</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn" href="#detalles">Pedir</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- 2. HERO -->
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="cielo" aria-hidden="true">
+      <svg class="globo-flotante" style="--x:4%;--y:62%;--s:0.9;--t:8s;--o:0.9"><use href="#globo"/></svg>
+      <svg class="globo-flotante" style="--x:46%;--y:8%;--s:0.55;--t:10s;--o:0.45;--b:1px;--d:-3s"><use href="#globo"/></svg>
+      <svg class="globo-flotante" style="--x:88%;--y:70%;--s:0.7;--t:9s;--o:0.6;--d:-5s"><use href="#globo"/></svg>
+      <svg class="globo-flotante" style="--x:92%;--y:6%;--s:0.45;--t:11s;--o:0.35;--b:1.5px;--globo:#FFD2C4;--d:-2s"><use href="#globo"/></svg>
+      <svg class="globo-flotante" style="--x:28%;--y:84%;--s:0.4;--t:12s;--o:0.3;--b:2px;--globo:#FFD2C4;--d:-7s"><use href="#globo"/></svg>
+    </div>
+
+    <div class="contenedor">
+      <div class="hero__texto">
+        <p class="etiqueta">Detalles digitales · Hecho en Perú</p>
+        <h1 id="titulo-hero">Regala una <span class="acento">ilusión</span>.</h1>
+        <p class="hero__bajada">Flores, cartas, invitaciones y sorpresas animadas con su nombre. Lo personalizas en minutos y se lo envías por WhatsApp.</p>
+
+        <form class="personalizador" data-form-nombre>
+          <label for="nombre-hero">¿Para quién es?</label>
+          <div class="campo">
+            <svg class="campo__globo" viewBox="-2 0 44 100" aria-hidden="true"><g class="inflable"><use href="#globo"/></g></svg>
+            <input id="nombre-hero" name="nombre" type="text" autocomplete="off" maxlength="20" placeholder="Escribe su nombre" data-personalizador>
+            <button class="btn" type="submit">Ver detalles</button>
+          </div>
+          <small>Escribe su nombre y mira cómo queda cada detalle.</small>
+        </form>
+
+        <ul class="garantias">
+          <li><svg aria-hidden="true"><use href="#i-billetera"/></svg>Yape o Plin</li>
+          <li><svg aria-hidden="true"><use href="#i-reloj"/></svg>Listo en minutos</li>
+          <li><svg aria-hidden="true"><use href="#i-candado"/></svg>Solo lo ve quien tiene el link</li>
+        </ul>
+      </div>
+
+      <figure class="hero__vitrina">
+        <div class="telefono">
+          <div class="pantalla" id="pantalla-hero">
+            <div class="escena escena--flores activa">
+              <svg class="ramo" viewBox="0 0 200 190" aria-hidden="true">
+                <path d="M100 188C100 150 100 110 100 70M100 188C95 150 70 120 58 92M100 188C105 150 130 120 142 92M100 188C92 160 84 140 80 128M100 188C108 160 116 140 120 128" fill="none" stroke="#4E8A4F" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="86" cy="152" rx="11" ry="4" transform="rotate(-30 86 152)" fill="#5E9E5A"/>
+                <ellipse cx="114" cy="152" rx="11" ry="4" transform="rotate(30 114 152)" fill="#5E9E5A"/>
+                <use href="#flor" class="flor" x="60" y="108" width="40" height="40" style="--d:0.5s"/>
+                <use href="#flor" class="flor" x="100" y="108" width="40" height="40" style="--d:0.6s"/>
+                <use href="#flor" class="flor" x="33" y="67" width="50" height="50" style="--d:0.3s"/>
+                <use href="#flor" class="flor" x="117" y="67" width="50" height="50" style="--d:0.4s"/>
+                <use href="#flor" class="flor" x="70" y="32" width="60" height="60" style="--d:0.1s"/>
+              </svg>
+              <p class="escena__script">Para <span data-nombre>Ana</span></p>
+              <p class="escena__nota">Cada día contigo florece algo nuevo</p>
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="punto-vivo" aria-hidden="true"></span>Vista previa en vivo con su nombre</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. BANNER DE TEMPORADA -->
+  <section class="temporada" aria-label="Próxima fecha especial">
+    <div class="contenedor">
+      <div class="temporada__tarjeta">
+        <div class="temporada__texto">
+          <span class="temporada__icono" aria-hidden="true"><svg><use href="#i-calendario"/></svg></span>
+          <div>
+            <strong id="temporada-titulo">Faltan 24 días para Navidad</strong>
+            <span class="temporada__sub">Pide hoy y lo tienes listo en minutos.</span>
+          </div>
+        </div>
+        <a href="#detalles">Ver detalles de temporada <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CATÁLOGO -->
+  <section class="seccion" id="detalles" aria-labelledby="titulo-detalles">
+    <div class="contenedor">
+      <div class="catalogo__cabeza">
+        <div class="encabezado">
+          <p class="etiqueta">Catálogo</p>
+          <h2 id="titulo-detalles">Elige su detalle</h2>
+          <p>Toca cualquiera para verlo en pantalla completa, ya con su nombre.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrar por ocasión">
+          <button class="chip" type="button" data-cat="todos" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-cat="pareja" aria-pressed="false">Pareja</button>
+          <button class="chip" type="button" data-cat="cumpleanos" aria-pressed="false">Cumpleaños</button>
+          <button class="chip" type="button" data-cat="familia" aria-pressed="false">Mamá y papá</button>
+          <button class="chip" type="button" data-cat="invitaciones" aria-pressed="false">Invitaciones</button>
+        </div>
+      </div>
+
+      <div class="rejilla">
+        <!-- Flores amarillas -->
+        <article class="producto revela" data-cat="pareja">
+          <div class="escena escena--flores activa">
+            <svg class="ramo" viewBox="0 0 200 190" aria-hidden="true">
+              <path d="M100 188C100 150 100 110 100 70M100 188C95 150 70 120 58 92M100 188C105 150 130 120 142 92M100 188C92 160 84 140 80 128M100 188C108 160 116 140 120 128" fill="none" stroke="#4E8A4F" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="86" cy="152" rx="11" ry="4" transform="rotate(-30 86 152)" fill="#5E9E5A"/>
+              <ellipse cx="114" cy="152" rx="11" ry="4" transform="rotate(30 114 152)" fill="#5E9E5A"/>
+              <use href="#flor" class="flor" x="60" y="108" width="40" height="40" style="--d:0.5s"/>
+              <use href="#flor" class="flor" x="100" y="108" width="40" height="40" style="--d:0.6s"/>
+              <use href="#flor" class="flor" x="33" y="67" width="50" height="50" style="--d:0.3s"/>
+              <use href="#flor" class="flor" x="117" y="67" width="50" height="50" style="--d:0.4s"/>
+              <use href="#flor" class="flor" x="70" y="32" width="60" height="60" style="--d:0.1s"/>
+            </svg>
+            <p class="escena__script">Para <span data-nombre>Ana</span></p>
+            <p class="escena__nota">Cada día contigo florece algo nuevo</p>
+          </div>
+          <div class="producto__info">
+            <h3>Flores amarillas</h3>
+            <p class="producto__desc">Un ramo que florece con tu mensaje.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 12</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ¿Quieres ser mi enamorada? -->
+        <article class="producto revela" data-cat="pareja">
+          <span class="insignia">Nuevo</span>
+          <div class="escena escena--enamorada activa">
+            <svg class="corazon" aria-hidden="true"><use href="#corazon"/></svg>
+            <p class="enamorada__pregunta">¿Quieres ser mi enamorada,</p>
+            <p class="escena__script"><span data-nombre>Ana</span>?</p>
+            <div class="enamorada__botones" aria-hidden="true">
+              <span class="enamorada__si">Sí</span>
+              <span class="enamorada__no">No</span>
+            </div>
+          </div>
+          <div class="producto__info">
+            <h3>¿Quieres ser mi enamorada?</h3>
+            <p class="producto__desc">El botón “No” se escapa. Solo queda decir que sí.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 12</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carta en sobre -->
+        <article class="producto revela" data-cat="pareja familia">
+          <span class="insignia insignia--temporada">San Valentín</span>
+          <div class="escena escena--carta activa">
+            <div class="sobre" aria-hidden="true">
+              <div class="sobre__fondo"></div>
+              <div class="sobre__carta">
+                <span class="escena__script">Para <span data-nombre>Ana</span></span>
+                <span class="sobre__lineas"></span>
+              </div>
+              <div class="sobre__frente"></div>
+              <div class="sobre__solapa"><span class="sobre__sello"></span></div>
+            </div>
+            <p class="escena__nota">Tu carta se escribe sola</p>
+          </div>
+          <div class="producto__info">
+            <h3>Carta en sobre</h3>
+            <p class="producto__desc">El sobre se abre y tu carta aparece letra por letra.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 12</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mesversario -->
+        <article class="producto revela" data-cat="pareja">
+          <div class="escena escena--mes activa">
+            <div class="burbujas" aria-hidden="true">
+              <svg><use href="#corazon"/></svg><svg><use href="#corazon"/></svg><svg><use href="#corazon"/></svg>
+            </div>
+            <p class="escena__script"><span data-nombre>Ana</span> y yo</p>
+            <p class="mes__numero">334</p>
+            <p class="mes__etiqueta">días juntos</p>
+            <p class="mes__detalle">11 meses · 8,016 horas</p>
+          </div>
+          <div class="producto__info">
+            <h3>Mesversario</h3>
+            <p class="producto__desc">Contador de su tiempo juntos y sus fotos en línea de tiempo.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 15</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cumpleaños -->
+        <article class="producto revela" data-cat="cumpleanos familia">
+          <div class="escena escena--cumple activa">
+            <p class="cumple__titulo">¡Feliz cumpleaños!</p>
+            <p class="escena__script"><span data-nombre>Ana</span></p>
+            <div class="torta" aria-hidden="true">
+              <div class="velas"><span class="vela"></span><span class="vela"></span><span class="vela"></span></div>
+              <div class="torta__piso torta__piso--arriba"></div>
+              <div class="torta__piso"></div>
+              <div class="torta__plato"></div>
+            </div>
+            <p class="escena__nota">Sopla las velas</p>
+          </div>
+          <div class="producto__info">
+            <h3>Cumpleaños</h3>
+            <p class="producto__desc">Una torta con velas que se soplan de verdad.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 12</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Invitación al cine -->
+        <article class="producto revela" data-cat="pareja invitaciones">
+          <div class="escena escena--cine activa">
+            <div class="boleto">
+              <span class="boleto__etiqueta">Entrada · Admite 2</span>
+              <p class="escena__script">¿Vamos al cine, <span data-nombre>Ana</span>?</p>
+              <span class="boleto__datos">Sala 3 · Fila F · 8:30 p. m.</span>
+            </div>
+            <p class="escena__nota">Tú eliges la película</p>
+          </div>
+          <div class="producto__info">
+            <h3>Invitación al cine</h3>
+            <p class="producto__desc">Un boleto animado con botón “Acepto”.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 15</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cofre secreto -->
+        <article class="producto revela" data-cat="pareja">
+          <div class="escena escena--cofre activa">
+            <div class="candado" aria-hidden="true"><svg><use href="#i-candado"/></svg></div>
+            <p class="escena__script">Solo para <span data-nombre>Ana</span></p>
+            <p class="cofre__pregunta">¿Dónde fue nuestra primera cita?</p>
+            <div class="cofre__campo" aria-hidden="true">Tu respuesta<span class="cursor"></span></div>
+          </div>
+          <div class="producto__info">
+            <h3>Cofre secreto</h3>
+            <p class="producto__desc">Se abre solo si responde lo que ustedes saben.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 15</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Para mamá -->
+        <article class="producto revela" data-cat="familia">
+          <div class="escena escena--mama activa">
+            <svg class="ramo" viewBox="0 0 200 170" aria-hidden="true">
+              <path d="M100 168C100 140 100 110 100 76M100 168C94 140 74 116 62 100M100 168C106 140 126 116 138 100" fill="none" stroke="#5E8F5A" stroke-width="3" stroke-linecap="round"/>
+              <use href="#flor" class="flor" x="36" y="74" width="52" height="52" style="--d:0.3s"/>
+              <use href="#flor" class="flor" x="112" y="74" width="52" height="52" style="--d:0.4s"/>
+              <use href="#flor" class="flor" x="68" y="40" width="64" height="64" style="--d:0.1s"/>
+            </svg>
+            <p class="escena__script">Feliz día, <span data-nombre>Ana</span></p>
+            <p class="escena__nota">Gracias por todo, mamá</p>
+          </div>
+          <div class="producto__info">
+            <h3>Para mamá</h3>
+            <p class="producto__desc">Flores y un mensaje para el Día de la Madre.</p>
+            <div class="producto__pie">
+              <span class="precio">desde <strong>S/ 12</strong></span>
+              <button class="producto__abrir" type="button">Ver demo <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CÓMO FUNCIONA -->
+  <section class="seccion" id="como-funciona" aria-labelledby="titulo-como" style="padding-top:0">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="etiqueta">Cómo funciona</p>
+        <h2 id="titulo-como">Listo en tres pasos</h2>
+      </div>
+      <div class="pasos-envoltura">
+      <svg class="pasos__hilo" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20C80 0 160 40 250 20S420 0 500 20 670 40 750 20 920 0 1000 20"/>
+      </svg>
+      <ol class="pasos">
+        <li class="paso revela">
+          <span class="paso__numero" aria-hidden="true"><svg><use href="#i-regalo"/></svg></span>
+          <h3><span>1</span>Elige tu detalle</h3>
+          <p>Mira cada demo con su nombre antes de pagar.</p>
+        </li>
+        <li class="paso revela">
+          <span class="paso__numero" aria-hidden="true"><svg><use href="#i-lapiz"/></svg></span>
+          <h3><span>2</span>Personalízalo</h3>
+          <p>Nombres, mensaje, fotos y música. Lo ves en vivo mientras escribes.</p>
+        </li>
+        <li class="paso revela">
+          <span class="paso__numero" aria-hidden="true"><svg><use href="#i-enviar"/></svg></span>
+          <h3><span>3</span>Envíale el link</h3>
+          <p>Por WhatsApp o donde quieras. Te avisamos cuando lo abra.</p>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ASÍ LO VA A VIVIR -->
+  <section class="seccion vivir" aria-labelledby="titulo-vivir" style="padding-top:0">
+    <div class="contenedor">
+      <div class="revela">
+        <div class="encabezado">
+          <p class="etiqueta">Del otro lado del link</p>
+          <h2 id="titulo-vivir">Así lo va a vivir</h2>
+        </div>
+        <ol class="vivir__lista">
+          <li><b>1</b><div><strong>Le llega tu mensaje</strong><span>Un link con su nombre, sin apps ni descargas.</span></div></li>
+          <li><b>2</b><div><strong>Toca para abrir</strong><span>Sube el volumen: la sorpresa empieza con música.</span></div></li>
+          <li><b>3</b><div><strong>Aparece la magia</strong><span>Su nombre, tu mensaje y la animación que elegiste.</span></div></li>
+        </ol>
+        <p class="vivir__aviso"><svg aria-hidden="true"><use href="#i-ojo"/></svg>Con el plan Plus sabrás cuándo lo abrió por primera vez.</p>
+      </div>
+
+      <div class="telefono" role="img" aria-label="Animación: llega el mensaje, se toca para abrir y aparece el ramo con su nombre">
+        <div class="pantalla">
+          <div class="marco marco--1">
+            <div class="chat__cabeza">
+              <span class="chat__avatar">L</span>
+              <p>Luis<small>en línea</small></p>
+            </div>
+            <div class="chat__cuerpo">
+              <div class="burbuja">Te preparé algo. Ábrelo con volumen<time>9:12 p. m.</time></div>
+              <div class="burbuja burbuja--enlace">
+                <div class="vista">Para <span data-nombre>Ana</span></div>
+                <p>Alguien preparó algo especial para ti</p>
+                <small>ilusia.pe/para/k7x2mq9f</small>
+              </div>
+            </div>
+          </div>
+          <div class="marco marco--2">
+            <svg aria-hidden="true"><use href="#corazon"/></svg>
+            <p class="escena__script">Para <span data-nombre>Ana</span></p>
+            <span class="toque">Toca para abrir</span>
+            <small>Sube el volumen</small>
+          </div>
+          <div class="marco marco--3 escena escena--flores activa">
+            <svg class="ramo" viewBox="0 0 200 190" aria-hidden="true">
+              <path d="M100 188C100 150 100 110 100 70M100 188C95 150 70 120 58 92M100 188C105 150 130 120 142 92" fill="none" stroke="#4E8A4F" stroke-width="3" stroke-linecap="round"/>
+              <use href="#flor" class="flor" x="33" y="67" width="50" height="50" style="--d:0.3s"/>
+              <use href="#flor" class="flor" x="117" y="67" width="50" height="50" style="--d:0.4s"/>
+              <use href="#flor" class="flor" x="70" y="32" width="60" height="60" style="--d:0.1s"/>
+            </svg>
+            <p class="escena__script">Para <span data-nombre>Ana</span></p>
+            <p class="escena__nota">Cada día contigo florece algo nuevo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PLANES -->
+  <section class="seccion" id="planes" aria-labelledby="titulo-planes" style="padding-top:0">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="etiqueta">Planes</p>
+        <h2 id="titulo-planes">Elige cuánto personalizar</h2>
+      </div>
+      <div class="planes">
+        <article class="plan revela">
+          <h3>Básico</h3>
+          <p class="plan__para">Para un detalle rápido y bonito.</p>
+          <p class="plan__precio"><small>desde</small>S/ 12</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nombres, mensaje y fecha</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Link activo por 1 año</li>
+            <li class="no"><svg aria-hidden="true"><use href="#i-guion"/></svg>Fotos y música</li>
+            <li class="no"><svg aria-hidden="true"><use href="#i-guion"/></svg>Pregunta secreta</li>
+            <li class="no"><svg aria-hidden="true"><use href="#i-guion"/></svg>Aviso cuando lo abre</li>
+          </ul>
+          <a class="btn-sec" href="#detalles">Ver detalles</a>
+        </article>
+        <article class="plan plan--destacado revela">
+          <span class="plan__insignia">Recomendado</span>
+          <h3>Plus</h3>
+          <p class="plan__para">Para que se sienta hecho solo para ella o él.</p>
+          <p class="plan__precio"><small>desde</small>S/ 25</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Todo lo del Básico</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sus fotos y su canción</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pregunta secreta para abrirlo</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Aviso cuando lo abre</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Link para siempre</li>
+          </ul>
+          <a class="btn" href="#detalles">Ver detalles</a>
+        </article>
+        <article class="plan revela">
+          <h3>VIP</h3>
+          <p class="plan__para">Para una historia que no cabe en una plantilla.</p>
+          <p class="plan__precio"><small>desde</small>S/ 80</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Diseño 100 % a medida</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Escenas, música y fotos de su historia</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Una ronda de cambios</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Todo lo del Plus</li>
+          </ul>
+          <a class="btn-sec" href="https://wa.me/?text=Hola%20Ilusia%2C%20quiero%20cotizar%20un%20detalle%20VIP." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        </article>
+      </div>
+      <p class="planes__nota">El precio exacto depende del detalle que elijas.</p>
+    </div>
+  </section>
+
+  <!-- 8. VIP -->
+  <section class="seccion vip" id="vip" aria-labelledby="titulo-vip">
+    <div class="contenedor">
+      <div class="vip__cabeza revela">
+        <p class="etiqueta">Servicio VIP</p>
+        <h2 id="titulo-vip">Tu historia, hecha película.</h2>
+        <p class="vip__bajada">¿Tienen una historia que no cabe en una plantilla? La convertimos en una experiencia única: escenas, música, fotos y sorpresas diseñadas solo para ustedes.</p>
+      </div>
+      <div>
+        <div class="pelicula" role="list" aria-label="Ejemplo de escenas de un proyecto VIP">
+          <figure class="cuadro" role="listitem"><figcaption><small>Escena 1</small><strong>Cómo nos conocimos</strong></figcaption></figure>
+          <figure class="cuadro" role="listitem"><figcaption><small>Escena 2</small><strong>Nuestro primer viaje</strong></figcaption></figure>
+          <figure class="cuadro" role="listitem"><figcaption><small>Escena 3</small><strong>La pregunta</strong></figcaption></figure>
+        </div>
+        <p class="vip__nota" style="margin-top:10px">Ejemplo de estructura. Aquí irán proyectos reales, solo con permiso del cliente.</p>
+      </div>
+      <ol class="proceso">
+        <li><strong>Nos cuentas tu historia</strong><span>Fotos, fechas, canciones y recuerdos.</span></li>
+        <li><strong>Te enviamos la propuesta</strong><span>Idea, precio y fecha de entrega.</span></li>
+        <li><strong>Lo creamos</strong><span>Con una ronda de cambios incluida.</span></li>
+        <li><strong>Lo sorprendes</strong><span>Recibes tu link listo para enviar.</span></li>
+      </ol>
+      <div><a class="btn" href="https://wa.me/?text=Hola%20Ilusia%2C%20quiero%20cotizar%20un%20detalle%20VIP." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Cotizar mi VIP</a></div>
+    </div>
+  </section>
+
+  <!-- 9. CONFIANZA -->
+  <section class="seccion" aria-labelledby="titulo-confianza">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="etiqueta">Compra tranquilo</p>
+        <h2 id="titulo-confianza">Simple, seguro y privado</h2>
+      </div>
+      <div class="confianza">
+        <article class="revela">
+          <svg aria-hidden="true"><use href="#i-billetera"/></svg>
+          <h3>Pagas como siempre</h3>
+          <p>Yapeas o plineas, nos envías tu comprobante y listo.</p>
+          <div class="medios"><span>Yape</span><span>Plin</span><span>Transferencia</span></div>
+        </article>
+        <article class="revela">
+          <svg aria-hidden="true"><use href="#i-candado"/></svg>
+          <h3>Solo lo ve quien debe</h3>
+          <p>Cada regalo tiene un link único. Con Plus, además, una pregunta secreta que solo ustedes saben.</p>
+        </article>
+        <article class="revela">
+          <svg aria-hidden="true"><use href="#i-reloj"/></svg>
+          <h3>Listo en minutos</h3>
+          <p>En cuanto confirmamos tu pago recibes tu link para personalizarlo. Puedes corregirlo cuando quieras.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. PREGUNTAS -->
+  <section class="seccion preguntas" id="preguntas" aria-labelledby="titulo-preguntas" style="padding-top:0">
+    <div class="contenedor">
+      <div class="encabezado">
+        <p class="etiqueta">Preguntas frecuentes</p>
+        <h2 id="titulo-preguntas">Lo que todos preguntan</h2>
+        <p>¿Te queda otra duda? Escríbenos por WhatsApp y te respondemos.</p>
+      </div>
+      <div class="acordeon">
+        <details open>
+          <summary>¿Cómo lo recibe la otra persona? <svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <p>Le envías un link por WhatsApp, Instagram o donde quieras. Lo abre desde su celular, sin instalar nada.</p>
+        </details>
+        <details>
+          <summary>¿Funciona en cualquier celular? <svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <p>Sí, en Android y iPhone, desde cualquier navegador.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto demora? <svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <p>En cuanto confirmamos tu pago, recibes tu link para personalizarlo. Lo tienes listo en minutos.</p>
+        </details>
+        <details>
+          <summary>¿Puedo cambiar algo después de enviarlo? <svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <p>Sí. Con tu link de edición puedes corregirlo cuando quieras y los cambios se ven al instante.</p>
+        </details>
+        <details>
+          <summary>¿Alguien más puede verlo? <svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <p>Solo quien tenga el link. Con Plus puedes ponerle una pregunta secreta.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tiempo dura? <svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <p>Básico: 1 año. Plus y VIP: para siempre.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. LLAMADO FINAL -->
+  <section class="seccion final" aria-labelledby="titulo-final">
+    <div class="cielo" aria-hidden="true">
+      <svg class="globo-flotante" style="--x:8%;--y:20%;--s:0.7;--t:9s;--o:0.7"><use href="#globo"/></svg>
+      <svg class="globo-flotante" style="--x:84%;--y:12%;--s:0.9;--t:8s;--o:0.85;--d:-4s"><use href="#globo"/></svg>
+      <svg class="globo-flotante" style="--x:72%;--y:62%;--s:0.45;--t:11s;--o:0.4;--b:1px;--globo:#FFD2C4;--d:-6s"><use href="#globo"/></svg>
+    </div>
+    <div class="contenedor">
+      <h2 id="titulo-final">¿A quién vas a hacer sonreír hoy?</h2>
+      <form class="personalizador" data-form-nombre>
+        <label for="nombre-final" class="oculto">¿Para quién es?</label>
+        <div class="campo">
+          <svg class="campo__globo" viewBox="-2 0 44 100" aria-hidden="true"><g class="inflable"><use href="#globo"/></g></svg>
+          <input id="nombre-final" name="nombre" type="text" autocomplete="off" maxlength="20" placeholder="Escribe su nombre" data-personalizador>
+          <button class="btn" type="submit">Ver detalles</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- 12. PIE -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__marca">
+      <svg id="logo-pie" viewBox="-6 -4 267.5 160" style="height:40px;width:auto" role="img" aria-label="Ilusia"></svg>
+      <p>Detalles que se abren con el corazón. Hecho en Perú.</p>
+    </div>
+    <div>
+      <h3>Ilusia</h3>
+      <ul>
+        <li><a href="#detalles">Detalles</a></li>
+        <li><a href="#vip">VIP</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos y reembolsos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Síguenos</h3>
+      <ul>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="https://wa.me/?text=Hola%20Ilusia" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+    <p class="pie__legal">© 2026 Ilusia. Diseño de referencia: textos, precios y enlaces son provisionales.</p>
+  </div>
+</footer>
+
+<!-- Elementos fijos -->
+<a class="flotante" href="https://wa.me/?text=Hola%20Ilusia%2C%20quiero%20un%20detalle." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Escríbenos</a>
+<div class="barra-movil" id="barra-movil">
+  <a class="btn" href="#detalles">Ver detalles</a>
+  <a class="btn-sec" href="https://wa.me/?text=Hola%20Ilusia%2C%20quiero%20un%20detalle." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-chat"/></svg></a>
+</div>
+
+<!-- Visor de demo -->
+<dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+  <button class="visor__cerrar" type="button" data-cerrar aria-label="Cerrar demo"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <div class="visor__cuerpo">
+    <div class="telefono"><div class="pantalla" id="visor-pantalla"></div></div>
+    <div class="visor__info">
+      <p class="etiqueta">Vista previa</p>
+      <h2 id="visor-titulo">Detalle</h2>
+      <p id="visor-desc"></p>
+      <p class="visor__precio">desde <span id="visor-precio"></span></p>
+      <div class="visor__acciones">
+        <a class="btn" id="visor-pedir" href="https://wa.me/" target="_blank" rel="noopener">Lo quiero</a>
+        <button class="btn-sec" type="button" data-cerrar>Seguir viendo</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var CLAVE = 'ilusia-nombre';
+  var POR_DEFECTO = 'Ana';
+  var nombre = '';
+  try { nombre = sessionStorage.getItem(CLAVE) || ''; } catch (e) {}
+
+  var campos = Array.prototype.slice.call(document.querySelectorAll('[data-personalizador]'));
+
+  function mostrar() { return nombre.trim() || POR_DEFECTO; }
+
+  function pintar(origen) {
+    var texto = mostrar();
+    document.querySelectorAll('[data-nombre]').forEach(function (el) {
+      if (el.textContent !== texto) el.textContent = texto;
+    });
+    campos.forEach(function (c) { if (c !== origen && c.value !== nombre) c.value = nombre; });
+    var inflado = 1 + Math.min(nombre.trim().length, 12) * 0.045;
+    document.documentElement.style.setProperty('--inflado', inflado.toFixed(3));
+  }
+
+  campos.forEach(function (c) {
+    c.addEventListener('input', function () {
+      nombre = c.value.replace(/\s+/g, ' ').replace(/^\s/, '').slice(0, 20);
+      try { sessionStorage.setItem(CLAVE, nombre); } catch (e) {}
+      pintar(c);
+    });
+  });
+
+  document.querySelectorAll('[data-form-nombre]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('detalles').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Teléfono del hero: rota entre tres detalles
+  var pantallaHero = document.getElementById('pantalla-hero');
+  ['enamorada', 'cine'].forEach(function (t) {
+    var original = document.querySelector('#detalles .escena--' + t);
+    if (!original) return;
+    var copia = original.cloneNode(true);
+    copia.classList.remove('activa');
+    pantallaHero.appendChild(copia);
+  });
+  var escenas = Array.prototype.slice.call(pantallaHero.querySelectorAll('.escena'));
+  var indice = 0;
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducir && escenas.length > 1) {
+    setInterval(function () {
+      escenas[indice].classList.remove('activa');
+      indice = (indice + 1) % escenas.length;
+      escenas[indice].classList.add('activa');
+    }, 4500);
+  }
+
+  // Filtros del catálogo
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.dataset.cat;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      document.querySelectorAll('.producto').forEach(function (p) {
+        p.hidden = cat !== 'todos' && p.dataset.cat.split(' ').indexOf(cat) === -1;
+      });
+    });
+  });
+
+  // Visor de demo
+  var visor = document.getElementById('visor');
+  document.querySelectorAll('.producto__abrir').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var tarjeta = boton.closest('.producto');
+      var titulo = tarjeta.querySelector('h3').textContent;
+      document.getElementById('visor-pantalla').replaceChildren(tarjeta.querySelector('.escena').cloneNode(true));
+      document.getElementById('visor-titulo').textContent = titulo;
+      document.getElementById('visor-desc').textContent = tarjeta.querySelector('.producto__desc').textContent;
+      document.getElementById('visor-precio').textContent = tarjeta.querySelector('.precio strong').textContent;
+      document.getElementById('visor-pedir').href = 'https://wa.me/?text=' +
+        encodeURIComponent('Hola Ilusia, quiero el detalle "' + titulo + '" para ' + mostrar() + '.');
+      pintar();
+      if (typeof visor.showModal === 'function') visor.showModal();
+    });
+  });
+  visor.querySelectorAll('[data-cerrar]').forEach(function (b) { b.addEventListener('click', function () { visor.close(); }); });
+  visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+
+  // Banner de temporada: la próxima fecha fuerte del calendario peruano
+  function domingo(anio, mes, n) {
+    var primero = new Date(anio, mes, 1);
+    return new Date(anio, mes, 1 + ((7 - primero.getDay()) % 7) + 7 * (n - 1));
+  }
+  function fechas(a) {
+    return [
+      { nombre: 'San Valentín', fecha: new Date(a, 1, 14) },
+      { nombre: 'el Día de la Madre', fecha: domingo(a, 4, 2) },
+      { nombre: 'el Día del Padre', fecha: domingo(a, 5, 3) },
+      { nombre: 'el día de las flores amarillas', fecha: new Date(a, 8, 21) },
+      { nombre: 'Navidad', fecha: new Date(a, 11, 25) }
+    ];
+  }
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var proxima = fechas(hoy.getFullYear()).concat(fechas(hoy.getFullYear() + 1))
+    .filter(function (f) { return f.fecha >= hoy; })
+    .sort(function (a, b) { return a.fecha - b.fecha; })[0];
+  if (proxima) {
+    var dias = Math.round((proxima.fecha - hoy) / 86400000);
+    document.getElementById('temporada-titulo').textContent =
+      dias === 0 ? '¡Hoy es ' + proxima.nombre + '!' :
+      dias === 1 ? 'Falta 1 día para ' + proxima.nombre :
+      'Faltan ' + dias + ' días para ' + proxima.nombre;
+  }
+
+  // Barra inferior en celular: aparece al pasar el hero
+  var barra = document.getElementById('barra-movil');
+  var hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entradas) {
+      barra.classList.toggle('visible', !entradas[0].isIntersecting);
+    }).observe(hero);
+  }
+
+  // Easter egg: el globo del logo revienta en confeti
+  var colores = ['#FF7A5C', '#FFD2C4', '#FFF8F3', '#F7C531', '#8FE3D6'];
+  document.getElementById('logo').addEventListener('click', function () {
+    if (reducir) return;
+    var r = this.getBoundingClientRect();
+    for (var i = 0; i < 26; i++) {
+      var p = document.createElement('span');
+      p.className = 'confeti';
+      p.style.left = (r.left + 18) + 'px';
+      p.style.top = (r.top + 12) + 'px';
+      p.style.background = colores[i % colores.length];
+      p.style.setProperty('--dx', (Math.random() * 260 - 60) + 'px');
+      p.style.setProperty('--dy', (Math.random() * 220 + 40) + 'px');
+      p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      document.body.appendChild(p);
+      setTimeout(function (el) { el.remove(); }, 1100, p);
+    }
+  });
+
+  // El pie reutiliza el mismo logo de la barra (sin la animación del globo)
+  var logoPie = document.getElementById('logo-pie');
+  var logoBarra = document.querySelector('#logo svg');
+  if (logoPie && logoBarra) {
+    Array.prototype.forEach.call(logoBarra.childNodes, function (n) { logoPie.appendChild(n.cloneNode(true)); });
+    var g = logoPie.querySelector('.logo__globo');
+    if (g) g.removeAttribute('class');
+  }
+
+  pintar();
+})();
+</script>

@@ -1,0 +1,191 @@
+# 9. Panel de administrador
+
+El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: productos, precios, anuncios, campañas, textos, pedidos, pagos, regalos, VIP y métricas.
+
+---
+
+## 9.1 Acceso y seguridad
+
+- **Cloudflare Access** protege `/admin/*`: solo entran los correos de la lista (al inicio, el tuyo). El login es con un código que llega al correo.
+- **Doble verificación:** además de Access, el servidor valida en cada solicitud el token firmado que Access envía (`Cf-Access-Jwt-Assertion`) y que el correo esté en la lista de administradores (`ADMIN_EMAILS`). Si alguien llegara al Worker saltándose Access, no entra.
+- **Roles** (preparado para crecer):
+
+| Rol | Puede |
+|---|---|
+| `dueno` | Todo, incluidos ajustes de pago, administradores y borrados |
+| `editor` | Productos, anuncios, campañas, contenido, preguntas, testimonios |
+| `ventas` | Pedidos, pagos, regalos, clientes, VIP |
+
+  Al inicio solo existe `dueno`. Los roles se definen en la variable `ADMIN_ROLES` (`correo:rol`).
+- **Todo queda registrado** en `auditoria`: quién, qué, cuándo, antes y después.
+- **Confirmación** antes de cualquier acción irreversible (cancelar pedido, despublicar regalo, archivar producto).
+
+## 9.2 Estructura
+
+```
+┌───────────────┬──────────────────────────────────────────────────────────┐
+│ ilusia admin  │  Resumen                               [ + Nuevo ▾ ]     │
+│               │                                                          │
+│ Resumen       │  Hoy: S/ 148 · 9 pedidos · 3 por confirmar  ← tarjetas   │
+│ Pedidos   (3) │                                                          │
+│ Regalos       │  [Pedidos por confirmar]  [Más vendidos 30 días]         │
+│ VIP       (1) │  [Ventas por día — gráfico]  [Regalos abiertos hoy]      │
+│ Clientes      │                                                          │
+│ ───────────── │                                                          │
+│ Productos     │                                                          │
+│ Categorías    │                                                          │
+│ Anuncios      │                                                          │
+│ Campañas      │                                                          │
+│ Contenido     │                                                          │
+│ Preguntas     │                                                          │
+│ Testimonios   │                                                          │
+│ Medios        │                                                          │
+│ ───────────── │                                                          │
+│ Ajustes       │                                                          │
+│ Actividad     │                                                          │
+└───────────────┴──────────────────────────────────────────────────────────┘
+```
+
+- Mismos colores de marca, pero en versión **funcional**: fondo marino liso, tarjetas, tablas densas y legibles. Sin animaciones decorativas.
+- **Funciona en el celular**: el menú lateral se vuelve una barra inferior, porque muchos pagos se confirman desde el teléfono.
+- Contadores en el menú: pedidos por confirmar y VIP que esperan respuesta.
+
+## 9.3 Módulos
+
+### Resumen
+- Tarjetas: ventas de hoy, de la semana y del mes (S/), pedidos por confirmar, regalos abiertos hoy.
+- Lista "Por confirmar" con acceso directo a cada pedido.
+- **Más vendidos (30 días)**: los 5 productos con más ventas.
+- Gráfico de ventas por día (últimos 30 días).
+- Embudo de la tienda: vistas de demo → nombres escritos → pedidos → pagados.
+
+### Pedidos
+- **Lista** con filtros: estado, producto, método de pago, fecha y búsqueda por número, nombre o WhatsApp.
+- **Detalle**: cliente, producto, nivel, total, historial de estados, pagos y comprobante.
+- **Acciones**:
+  - **Confirmar pago**: registra método, monto y n.º de operación (no permite repetir uno ya usado), pasa el pedido a `pagado`, genera el link de edición y muestra el botón **"Enviar link por WhatsApp"** con el mensaje listo.
+  - Reenviar link de edición.
+  - **Regenerar** link de edición (el anterior deja de funcionar).
+  - Cancelar (con motivo) y marcar reembolsado.
+  - Notas internas.
+- **Crear pedido manual**: para ventas que llegan directo por WhatsApp.
+
+### Regalos
+- Lista con estado, código, producto, veces abierto y vencimiento.
+- Ver el regalo como lo ve el destinatario.
+- Despublicar o volver a publicar (por ejemplo, ante un reclamo).
+- Extender la vigencia.
+- Quitar la pregunta secreta (si el cliente lo pide).
+
+### VIP
+- Tablero por estados: **Consulta → Propuesta → Adelanto → Producción → Revisión → Entregado**.
+- Ficha con brief, presupuesto, fecha de entrega, archivos del cliente (R2 privado) y notas.
+- Registrar adelanto y saldo (tabla `pagos`).
+- Al entregar: crear el regalo con `plantilla = vip/<carpeta>` y generar el link.
+
+### Clientes
+- Lista con total gastado, número de pedidos y último pedido.
+- Historial de pedidos de cada cliente.
+- **Borrar datos personales** a pedido del cliente (los pedidos quedan anonimizados para las métricas).
+
+### Productos
+- **Lista** con miniatura de la mini demo, estado, precios, ventas 30 días y orden (arrastrar para reordenar).
+- **Formulario**:
+
+| Sección | Campos |
+|---|---|
+| General | Nombre, slug (se genera solo y se puede editar), descripción corta y larga, categorías |
+| Plantilla | Plantilla (lista de las que existen en el código), mini demo, tipo (ligera/cinematográfica) |
+| Precios | Precio por nivel (activo o no) y precio "antes" opcional |
+| Vitrina | Destacado (sale en el teléfono del inicio), insignia manual, "Nuevo" hasta, orden |
+| Demo | Datos de ejemplo. El formulario se genera desde el `config.ts` de la plantilla, igual que el editor del comprador. |
+| SEO | Título, descripción, imagen para compartir |
+| Estado | Borrador · Activo · Pausado · Archivado |
+
+- **Vista previa** antes de publicar: abre `/demo/[slug]` con los datos guardados.
+- **Validaciones**: la plantilla debe existir; un producto activo necesita al menos un precio, una categoría y la descripción corta.
+- Al guardar se **revalida** la tienda (`revalidateTag`) y el cambio se ve en segundos.
+
+### Insignias automáticas
+El cliente nunca ve un dato inventado. Las insignias se calculan:
+
+| Insignia | Regla |
+|---|---|
+| **Nuevo** | Hoy ≤ `nuevo_hasta` (por defecto, 30 días desde que se activó) |
+| **Más pedido** | Entre los 3 con más `ventas_30d` **y** con al menos `mas_pedido.minimo_ventas` ventas (ajustable) |
+| **Temporada** | El producto está en una campaña visible hoy |
+| Manual | `insignia_manual`, si tiene |
+
+Prioridad si hay varias: Manual > Temporada > Más pedido > Nuevo (solo se muestra una).
+
+### Categorías
+Crear, renombrar, ordenar (son los chips de filtro) y desactivar.
+
+### Anuncios
+- Crear anuncios para cada **ubicación**:
+
+| Ubicación | Dónde aparece |
+|---|---|
+| `barra_superior` | Franja delgada arriba de todo ("Envío inmediato por San Valentín") |
+| `banner_inicio` | La tarjeta bajo el hero (reemplaza al banner de temporada mientras esté activo) |
+| `hero` | Cambia el producto o mensaje destacado del inicio |
+| `ficha_producto` | Mensaje en la ficha de un producto concreto |
+
+- Programación con **fecha de inicio y de fin**: se encienden y apagan solos.
+- Vista previa de cómo se verá.
+- Prioridad cuando hay varios en el mismo lugar.
+
+### Campañas
+- Fechas especiales con su cuenta regresiva (San Valentín, Día de la Madre…).
+- Desde cuándo se muestra el banner, texto y botón.
+- Productos de la campaña (llevan la insignia de temporada y se pueden filtrar).
+- Plantilla rápida: **"Duplicar campaña del año pasado"**.
+
+### Contenido
+- Edita los textos de la tienda sin deploy: título y bajada del hero, garantías, pasos, textos VIP, llamado final, lema del pie y páginas legales.
+- Cada texto tiene **límite de caracteres** para no romper el diseño, y vista previa.
+
+### Preguntas frecuentes
+Crear, editar, ordenar y activar o desactivar.
+
+### Testimonios
+- Subir video o texto, nombre a mostrar y ciudad.
+- **No se puede activar sin marcar el consentimiento** (y queda la fecha registrada).
+- La sección de reacciones de la tienda solo aparece cuando hay al menos 3 testimonios activos.
+
+### Medios
+- Biblioteca de imágenes públicas (portadas, banners).
+- Al subir: se convierte a WebP, se limita a 1600 px y se exige texto alternativo.
+- Muestra dónde se usa cada imagen. No deja borrar una imagen en uso.
+
+### Ajustes
+- WhatsApp del negocio.
+- Datos de pago: Yape, Plin (con su QR) y transferencia.
+- Redes sociales.
+- Reglas: horas para pagar un pedido, vigencia del nivel Básico, mínimo de ventas para "Más pedido".
+- Administradores y roles (solo lectura; se cambian en Cloudflare, ver [infraestructura.md](infraestructura.md)).
+
+### Actividad
+Registro de auditoría con filtros por persona, acción y fecha. Muestra qué cambió.
+
+## 9.4 Patrones del panel
+
+| Patrón | Regla |
+|---|---|
+| Formularios | Server Actions + Zod. Los errores se muestran junto al campo, en lenguaje claro. |
+| Guardado | Botón "Guardar" explícito y aviso "Guardado". Advertencia si sales con cambios sin guardar. |
+| Tablas | Paginación en el servidor (25 por página), búsqueda y filtros guardados en la URL. |
+| Borrados | Siempre lógicos (archivar), con confirmación. |
+| Dinero | Se escribe en soles (`12.50`) y se guarda en céntimos. |
+| Fechas | Se muestran en hora de Lima. |
+| Estados vacíos | Cada lista vacía explica qué va ahí y tiene un botón para crear el primero. |
+| Accesibilidad | Navegable con teclado y con foco visible. |
+
+## 9.5 Por fases
+
+| Fase | Módulos |
+|---|---|
+| 2 | Acceso, Productos, Categorías, Precios y niveles, Medios, Contenido, Preguntas, Anuncios, Campañas, Actividad |
+| 3 | Pedidos, Pagos, Regalos, Clientes, Ajustes de pago, Resumen básico |
+| 4 | Insignias automáticas, métricas diarias, embudo |
+| 6 | VIP completo, Testimonios, Cupones, roles adicionales |

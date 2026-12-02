@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Variables de entorno (nunca subir claves)
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Cloudflare / OpenNext
+.wrangler/
+.open-next/
+
+# Pruebas
+playwright-report/
+test-results/
+coverage/
+
+# Sistema
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# Archivos de marca empaquetados (ya están descomprimidos en public/marca)
+ilusia-marca.zip

@@ -1,0 +1,61 @@
+# Ilusia — Guía para Claude Code
+
+Ilusia es una tienda peruana de **detalles digitales personalizados**: tarjetas, invitaciones y sorpresas animadas que el comprador personaliza con el nombre de alguien y envía por WhatsApp. Incluye un **panel de administrador** para manejar toda la tienda y un servicio **VIP** de páginas a medida.
+
+## Antes de programar, lee
+
+1. `docs/README.md`: índice, la idea y el glosario.
+2. `docs/roadmap.md`: **en qué fase estamos** y qué tareas tiene. Trabaja la fase actual, en orden.
+3. El documento técnico de lo que vas a tocar:
+   - `docs/arquitectura.md`: capas, carpetas, rutas, caché.
+   - `docs/base-de-datos.md`: tablas y reglas.
+   - `docs/panel-admin.md`: el panel.
+   - `docs/plantillas.md`: plantillas de productos.
+   - `docs/infraestructura.md`: Cloudflare, scripts, CI/CD.
+   - `docs/calidad-y-seguridad.md`: reglas de código, pruebas, seguridad y definición de terminado.
+4. Para cualquier cosa visual: `diseno/pagina-de-ventas.html` (maqueta aprobada), `docs/diseno-ui.md` e `ILUSIA-MARCA.md`.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript estricto · Cloudflare Workers vía OpenNext (`@opennextjs/cloudflare`) · D1 + Drizzle ORM · R2 · Cloudflare Access (panel) · Turnstile · Zod · CSS propio con tokens · Biome · Vitest · Playwright · GitHub Actions.
+
+## Reglas que no se rompen
+
+- **Código en español**: rutas, tablas, columnas, componentes y variables (`productos`, `precio_centimos`, `TarjetaProducto`). Sin tildes ni ñ en identificadores (`cumpleanos`, `dueno`). Textos al usuario en español de Perú, con tildes.
+- **Capas**: componente → Server Action / Route Handler (valida con Zod y verifica permisos) → `servidor/<dominio>/` (negocio) → `db/` (Drizzle) → D1. Los componentes nunca consultan la base de datos. `servidor/` importa `"server-only"`.
+- **Dinero en céntimos enteros. Fechas en UTC** (ms), mostradas en `America/Lima`.
+- **Server Components por defecto**; `"use client"` solo donde hace falta y lo más abajo posible.
+- **Estilos**: CSS propio en `estilos/` con los tokens de la maqueta. **No usar Tailwind** ni librerías de UI. Sin colores sueltos fuera de las mini demos y plantillas.
+- **Toda acción del panel** verifica al administrador (`servidor/auth/access.ts`) y escribe en `auditoria`.
+- **Esquema**: cambiar `db/esquema/` → `npm run db:generar` → revisar el SQL → migrar en local. Nunca editar una migración aplicada.
+- **Nada inventado ante el cliente**: ni testimonios, ni cifras, ni insignias "Más pedido" sin datos reales.
+- **Sin marcas ajenas** en plantillas, mini demos ni textos (Marvel, Disney, etc.). Música solo libre de derechos.
+- **Secretos** solo en `.dev.vars` (local) o `wrangler secret`. Nunca en el código, el repo ni los logs.
+- **Privacidad**: datos personales mínimos; nunca en URLs, logs ni eventos de analítica.
+- **Accesibilidad y movimiento**: elementos reales (`button`, `a`, `label`, `dialog`), foco visible, `prefers-reduced-motion`.
+
+## Comandos (ver `docs/infraestructura.md` §10.4)
+
+```bash
+npm run dev               # desarrollo
+npm run preview           # Worker real en local (OpenNext + wrangler)
+npm run revisar           # Biome + TypeScript
+npm run test              # Vitest
+npm run test:e2e          # Playwright
+npm run db:generar        # nueva migración desde el esquema
+npm run db:migrar:local   # aplicar migraciones a D1 local
+npm run deploy:preview    # publicar en preview
+```
+
+> En la fase 0 algunos scripts todavía no existen: créalos según `docs/infraestructura.md`.
+
+## Estado y avisos
+
+- Ver la sección **"Estado actual"** de `docs/roadmap.md`.
+- Instalado: Next.js 16.4, React 19.3 y **TypeScript 7.0**. Si Next.js no es compatible con TypeScript 7, instalar `typescript@5`.
+- Las claves exactas de configuración de OpenNext, Wrangler, rate limiting y Access cambian con el tiempo: **verificarlas en la documentación oficial** antes de escribirlas; lo de `docs/infraestructura.md` es una referencia.
+- Una app Next.js completa probablemente necesite **Workers Paid** (~US$ 5/mes) en producción por tamaño y CPU. Medir el tamaño del Worker en la fase 0.
+
+## Al terminar una tarea
+
+Cumplir la **definición de terminado** (`docs/calidad-y-seguridad.md` §11.8), marcar la tarea en `docs/roadmap.md` y actualizar la documentación que haya cambiado. Si cambia una decisión, agregar una fila al registro de decisiones de `docs/arquitectura.md`.

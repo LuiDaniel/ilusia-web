@@ -1,0 +1,171 @@
+# 10. Infraestructura y despliegue
+
+Todo corre en **Cloudflare**. El código está en **GitHub** y se publica con **GitHub Actions**.
+
+---
+
+## 10.1 Servicios y bindings
+
+| Servicio | Nombre | Binding en el Worker | Para qué |
+|---|---|---|---|
+| Worker | `ilusia` / `ilusia-preview` | — | La web completa (Next.js con OpenNext) |
+| D1 | `ilusia` / `ilusia-preview` | `DB` | Base de datos |
+| R2 | `ilusia-publico` | `R2_PUBLICO` | Portadas, banners |
+| R2 | `ilusia-privado` | `R2_PRIVADO` | Fotos de regalos, comprobantes, VIP |
+| R2 | `ilusia-cache` | `NEXT_INC_CACHE_R2_BUCKET` | Caché incremental de OpenNext |
+| Rate Limiting | `LIMITE_CLAVE`, `LIMITE_FORMULARIOS` | igual | Intentos de pregunta secreta y envíos de formularios |
+| Cron Triggers | — | — | Ver [base-de-datos.md](base-de-datos.md#89-tareas-programadas-cron-triggers) |
+| Access | Aplicación "ilusia admin" | — | Protege `/admin/*` |
+| Turnstile | Widget "ilusia" | — | Anti-spam en formularios públicos |
+| Web Analytics | Sitio `ilusia.pe` | — | Visitas sin cookies |
+
+### `wrangler.jsonc` (referencia)
+
+```jsonc
+{
+  "name": "ilusia",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "<fecha del día en que se crea>",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ilusia", "database_id": "<id>", "migrations_dir": "db/migraciones" }
+  ],
+  "r2_buckets": [
+    { "binding": "R2_PUBLICO", "bucket_name": "ilusia-publico" },
+    { "binding": "R2_PRIVADO", "bucket_name": "ilusia-privado" },
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ilusia-cache" }
+  ],
+  "ratelimits": [
+    { "name": "LIMITE_CLAVE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "LIMITE_FORMULARIOS", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "triggers": { "crons": ["0 * * * *", "0 8 * * *", "10 8 * * *", "20 8 * * *"] },
+  "vars": { "ENTORNO": "produccion", "URL_SITIO": "https://ilusia.pe", "URL_MEDIOS": "https://medios.ilusia.pe" },
+  "observability": { "enabled": true },
+  "env": {
+    "preview": {
+      "name": "ilusia-preview",
+      "vars": { "ENTORNO": "preview", "URL_SITIO": "https://ilusia-preview.<cuenta>.workers.dev" }
+      // + sus propios d1_databases y r2_buckets
+    }
+  }
+}
+```
+
+> Los crons están en **UTC**: `0 8 * * *` = 03:00 en Lima. Las claves exactas de configuración de OpenNext y del rate limiting deben revisarse en su documentación al momento de implementarlo.
+
+## 10.2 Variables y secretos
+
+| Nombre | Tipo | Ejemplo / nota |
+|---|---|---|
+| `ENTORNO` | variable | `local`, `preview`, `produccion` |
+| `URL_SITIO` | variable | Para enlaces absolutos (WhatsApp, Open Graph) |
+| `URL_MEDIOS` | variable | Dominio del bucket público |
+| `ADMIN_EMAILS` | secreto | Lista separada por comas |
+| `ADMIN_ROLES` | secreto | `correo:dueno,correo2:ventas` |
+| `ACCESS_TEAM_DOMAIN` | secreto | `https://<equipo>.cloudflareaccess.com` |
+| `ACCESS_AUD` | secreto | El "Audience tag" de la aplicación de Access |
+| `TURNSTILE_SITE_KEY` | variable | Pública |
+| `TURNSTILE_SECRET_KEY` | secreto | |
+| `HASH_PIMIENTA` | secreto | Valor aleatorio largo que se suma al cifrado de tokens y respuestas |
+| `MERCADOPAGO_*` / `CULQI_*` | secreto | Fase 6 |
+
+- **En local**: un archivo `.dev.vars` (ignorado por git) con los mismos nombres. Se documenta en `.dev.vars.example`.
+- **En Cloudflare**: `npx wrangler secret put NOMBRE` (y `--env preview` para preview).
+- **El número de WhatsApp y los datos de pago NO son variables**: se gestionan en el panel (tabla `ajustes`).
+
+## 10.3 Primera configuración (una sola vez)
+
+1. Crear la cuenta de Cloudflare (y agregar el dominio cuando se compre).
+2. `npm install` en el repositorio y `npx wrangler login`.
+3. Crear recursos:
+   ```bash
+   npx wrangler d1 create ilusia
+   npx wrangler d1 create ilusia-preview
+   npx wrangler r2 bucket create ilusia-publico
+   npx wrangler r2 bucket create ilusia-privado
+   npx wrangler r2 bucket create ilusia-cache
+   ```
+   Copiar los `database_id` a `wrangler.jsonc`.
+4. **Access**: Zero Trust → Access → Applications → *Self-hosted*, dominio `ilusia.pe/admin*` (y el de preview). Política: *Allow* para los correos de administradores. Copiar el *Audience tag* a `ACCESS_AUD`.
+5. **Turnstile**: crear el widget para `ilusia.pe` y el dominio de preview.
+6. **Web Analytics**: activar para el dominio.
+7. **R2 público**: conectar el subdominio `medios.ilusia.pe` al bucket `ilusia-publico`.
+8. Cargar secretos con `wrangler secret put`.
+9. Aplicar migraciones y semilla: `npm run db:migrar:remoto` y `npm run db:semilla:remoto`.
+10. Primer deploy: `npm run deploy`.
+
+## 10.4 Scripts del proyecto
+
+| Script | Qué hace |
+|---|---|
+| `npm run dev` | Next.js en modo desarrollo, con bindings locales (D1 y R2 simulados) |
+| `npm run preview` | Construye con OpenNext y corre el Worker real en local (`wrangler dev`) |
+| `npm run build` | Build de Next.js |
+| `npm run deploy` | Build con OpenNext + `wrangler deploy` |
+| `npm run deploy:preview` | Igual, al entorno preview |
+| `npm run revisar` | Biome (formato y lint) + `tsc --noEmit` |
+| `npm run test` | Vitest |
+| `npm run test:e2e` | Playwright contra `npm run preview` |
+| `npm run db:generar` | `drizzle-kit generate`: crea la migración SQL desde el esquema |
+| `npm run db:migrar:local` / `:preview` / `:remoto` | `wrangler d1 migrations apply` |
+| `npm run db:semilla:local` / `:remoto` | Carga datos iniciales |
+| `npm run cf:tipos` | `wrangler types`: genera los tipos de los bindings |
+
+## 10.5 Flujo de trabajo y CI/CD
+
+```
+ rama de trabajo ──► Pull Request ──► GitHub Actions: revisar + test + build ──► deploy a PREVIEW
+                                                     │
+                                         merge a main ▼
+                              migraciones a producción ──► deploy a PRODUCCIÓN ──► prueba de humo
+```
+
+- `main` siempre está lista para producción. Se trabaja en ramas (`feat/catalogo-d1`, `fix/visor-iphone`).
+- **Cada PR**: Biome, TypeScript, Vitest y build. Si pasa, deploy a **preview** y Playwright contra preview.
+- **Merge a `main`**: migraciones D1 a producción → deploy → prueba de humo (carga `/`, una ficha y `/admin` responde con redirección a Access).
+- Secretos de GitHub: `CLOUDFLARE_API_TOKEN` (permisos mínimos: Workers, D1, R2) y `CLOUDFLARE_ACCOUNT_ID`.
+- **Volver atrás**: `npx wrangler rollback` restaura la versión anterior del Worker. Para la base de datos, D1 Time Travel.
+
+## 10.6 Dominio
+
+- Comprar `ilusia.pe` (o `.com`) y apuntar los DNS a Cloudflare.
+- `ilusia.pe` → Worker `ilusia` (ruta personalizada).
+- `medios.ilusia.pe` → bucket `ilusia-publico`.
+- `www.ilusia.pe` → redirección a `ilusia.pe`.
+- HTTPS automático. Activar HSTS cuando todo esté estable.
+
+## 10.7 Costos y límites
+
+Valores aproximados al momento de escribir esto; **revisar la página de precios de Cloudflare antes de lanzar**.
+
+| Servicio | Gratis | Comentario |
+|---|---|---|
+| Workers Free | ~100 mil solicitudes/día, poco CPU por solicitud, tamaño de Worker limitado (~3 MB comprimido) | Suficiente para desarrollar y para preview |
+| **Workers Paid** | **~US$ 5 al mes**: mucho más CPU por solicitud, Worker de hasta ~10 MB, ~10 millones de solicitudes | **Recomendado para producción**: una app Next.js completa suele superar el tamaño o el CPU del plan gratuito |
+| D1 | ~5 GB y millones de lecturas al día | Sobra para Ilusia por mucho tiempo |
+| R2 | ~10 GB y **descargas gratis** | Las fotos van comprimidas; alcanza para miles de regalos |
+| Access | Gratis hasta 50 usuarios | |
+| Turnstile, Web Analytics, DNS, SSL | Gratis | |
+| Dominio `.pe` / `.com` | Pago anual | |
+
+**Presupuesto realista para producción:** Workers Paid (~US$ 5/mes) + dominio (pago anual). Todo lo demás, gratis.
+
+## 10.8 Monitoreo
+
+- **Workers Observability** (logs y errores) activado.
+- Errores del servidor con contexto (ruta, acción, id de entidad), **nunca** con datos personales ni tokens.
+- Alerta por correo (Cloudflare Notifications) si sube la tasa de errores del Worker.
+- Revisión semanal: errores, pedidos sin confirmar y espacio en D1 y R2.
+
+## 10.9 Copias de seguridad
+
+| Qué | Cómo | Frecuencia |
+|---|---|---|
+| D1 | Time Travel (restaurar a un minuto exacto) | Automático |
+| D1 | `wrangler d1 export` → archivo `.sql` en R2 privado (`respaldos/AAAA-MM-DD.sql`) | Semanal (GitHub Actions) |
+| R2 | Los originales de las plantillas están en el repo; las fotos de clientes son reemplazables por el cliente | — |
+| Código | GitHub | Cada push |
+
+Probar una restauración **antes del lanzamiento** y una vez por trimestre.
