@@ -12,3 +12,9 @@ export function formatearSoles(centimos: number): string {
   const resto = String(absoluto % 100).padStart(2, "0");
   return `${signo}S/ ${soles.toLocaleString("en-US")}.${resto}`;
 }
+
+/** Como `formatearSoles` pero sin decimales cuando son soles exactos: 1200 → "S/ 12", 1250 → "S/ 12.50". */
+export function formatearSolesCorto(centimos: number): string {
+  const completo = formatearSoles(centimos);
+  return centimos % 100 === 0 ? completo.slice(0, -3) : completo;
+}

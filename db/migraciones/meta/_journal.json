@@ -8,6 +8,13 @@
       "when": 1796175434891,
       "tag": "0000_cache_etiquetas",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796175831075,
+      "tag": "0001_esquema_completo",
+      "breakpoints": true
     }
   ]
 }

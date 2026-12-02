@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { formatearSoles } from "./formatos";
+import { formatearSoles, formatearSolesCorto } from "./formatos";
+
+describe("formatearSolesCorto", () => {
+  it("quita los decimales solo cuando son soles exactos", () => {
+    expect(formatearSolesCorto(1200)).toBe("S/ 12");
+    expect(formatearSolesCorto(1250)).toBe("S/ 12.50");
+    expect(formatearSolesCorto(8000)).toBe("S/ 80");
+    expect(formatearSolesCorto(5)).toBe("S/ 0.05");
+  });
+});
 
 describe("formatearSoles", () => {
   it("convierte céntimos a soles con dos decimales", () => {
