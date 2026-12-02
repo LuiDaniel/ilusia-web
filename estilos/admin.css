@@ -24,6 +24,11 @@
   border-right: 1px solid var(--borde);
 }
 
+/* Si el menú es más alto que la pantalla, se desplaza; ningún elemento se aplasta. */
+.admin__menu > * {
+  flex-shrink: 0;
+}
+
 .admin__marca {
   font-family: var(--fuente-titulos);
   font-weight: 800;
@@ -669,4 +674,95 @@ a.resumen__dato:hover {
 
 .lista-simple strong {
   color: var(--texto);
+}
+
+/* ---------- Fase 3: pedidos, regalos y clientes ---------- */
+
+.formulario__nota {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  max-width: 70ch;
+}
+
+/* Estados del pedido y del regalo (lib/pedidos.ts, db/esquema/regalos.ts). */
+.estado--pendiente_pago {
+  background: color-mix(in srgb, var(--enlace) 20%, transparent);
+  color: var(--enlace);
+}
+
+.estado--pagado,
+.estado--publicado {
+  background: color-mix(in srgb, var(--exito) 22%, transparent);
+  color: var(--exito);
+}
+
+.estado--cancelado,
+.estado--reembolsado,
+.estado--despublicado,
+.estado--vencido {
+  background: color-mix(in srgb, var(--texto-suave) 15%, transparent);
+  color: var(--texto-suave);
+}
+
+/* Datos en pares (detalle del pedido). */
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 18px;
+  margin: 0;
+}
+
+.datos dt {
+  color: var(--texto-suave);
+}
+
+.datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Link recién generado: se muestra una sola vez. */
+.enlace-generado {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radio);
+  border: 1px solid var(--exito);
+  background: color-mix(in srgb, var(--exito) 10%, transparent);
+}
+
+.enlace-generado code {
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+
+.enlace-generado__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .datos {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .datos dd {
+    margin-bottom: 10px;
+  }
+}
+
+.admin__contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--acento);
+  color: var(--marino);
+  font-size: 0.78rem;
+  font-weight: 700;
 }

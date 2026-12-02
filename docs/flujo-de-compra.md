@@ -23,7 +23,7 @@ Cuesta S/ 0, no requiere trámites y sirve para validar que el negocio vende.
 1. Entra a `/p/flores-amarillas`, mira la demo y elige **Básico** o **Plus**.
 2. Toca **"Pedir mi detalle"** y llena un mini formulario: su nombre y su WhatsApp. El formulario está protegido con **Turnstile** (anti-spam invisible) y límite de envíos.
 3. Se crea el pedido `ILU-0042` en estado `pendiente_pago` y la web le muestra:
-   - El **monto** y el **QR de Yape/Plin**.
+   - El **monto** y los **números de Yape/Plin con su titular** (Ajustes → Datos de pago). El QR llega cuando haya R2 para guardar su imagen.
    - El botón **"Enviar comprobante por WhatsApp"**, que abre WhatsApp con un mensaje ya escrito:
      > Hola Ilusia 👋 Pagué el pedido **ILU-0042** (Flores amarillas – Plus, S/ 25). Adjunto mi comprobante.
 4. Envía la captura del Yape.

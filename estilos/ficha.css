@@ -273,3 +273,139 @@
 .ficha__anuncio a {
   font-weight: 600;
 }
+
+/* ---------- Pedido (/pedido/[numero]) y formulario «Pedir mi detalle» (fase 3) ---------- */
+
+.pedido {
+  padding-block: clamp(24px, 6vw, 64px) var(--seccion);
+}
+
+.pedido__caja {
+  display: grid;
+  gap: 18px;
+  max-width: 620px;
+}
+
+.pedido__caja h1 {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.pedido__resumen {
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+}
+
+.pedido__pasos {
+  display: grid;
+  gap: 14px;
+  padding-left: 1.3em;
+}
+
+.pedido__metodos {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.pedido__metodo {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+}
+
+.pedido__numero {
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pedido__nota {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+/* Diálogo del formulario de pedido en la ficha. */
+.dialogo-pedido {
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+
+.dialogo-pedido::backdrop {
+  background: color-mix(in srgb, var(--noche) 70%, transparent);
+}
+
+.dialogo-pedido form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 4vw, 28px);
+}
+
+.dialogo-pedido h2 {
+  font-size: 1.35rem;
+}
+
+.dialogo-pedido__cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+.dialogo-pedido__cerrar {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.campo-pedido {
+  display: grid;
+  gap: 6px;
+}
+
+.campo-pedido label {
+  font-weight: 600;
+}
+
+.campo-pedido input {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--borde);
+  background: var(--tarjeta-clara);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo-pedido small {
+  color: var(--texto-suave);
+}
+
+.campo-pedido__error,
+.dialogo-pedido__error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.dialogo-pedido__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1.05rem;
+}

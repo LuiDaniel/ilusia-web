@@ -69,14 +69,23 @@ export default function FloresAmarillas({ datos, modo }: PropsPlantilla) {
 
 ### Registro
 
-Cada plantilla nueva se agrega a `plantillas/index.ts`:
+Cada plantilla nueva se agrega a `plantillas/index.ts` en tres lugares (así quedó en la fase 3):
 
 ```ts
-export const plantillas = {
-  "flores-amarillas": () => import("./flores-amarillas/Plantilla"),
-  "quieres-ser-mi-enamorada": () => import("./quieres-ser-mi-enamorada/Plantilla"),
-};
+// 1. PLANTILLAS: todas las claves planificadas; completa: true cuando existe su carpeta.
+"flores-amarillas": { nombre: "Flores amarillas", tipo: "ligera", completa: true },
+// 2. CONFIGS: su config.ts (liviano; lo usan el editor y el servidor para validar).
+"flores-amarillas": configFlores,
+// 3. CARGADORES: el componente, con import() dinámico.
+"flores-amarillas": () => import("./flores-amarillas/Plantilla"),
 ```
+
+`configDe(clave)` y `cargadorDe(clave)` devuelven `null` para una plantilla que aún no está lista: el regalo muestra «se está preparando» y el editor, «estamos terminando este diseño».
+
+Detalles aprendidos con las dos primeras:
+- **Tamaños con `cqi`** (ancho del contenedor) para que se vea igual en el teléfono del editor y a pantalla completa. Ojo: las unidades `cqi` del propio elemento con `container-type` miden la ventana, por eso el `padding` de `.lienzo` va en `%`.
+- `valorParaMostrar(datos, config, clave, modo)`: en **demo** completa todo con el ejemplo; en el **editor** solo los campos requeridos (un opcional vacío no saldrá en el regalo); en el **regalo**, nunca.
+- `"use client"` solo si la plantilla es interactiva (el «No» que se escapa); Flores amarillas es un Server Component.
 
 Se cargan con `import()` dinámico: quien abre un regalo **solo descarga el código de esa plantilla**, no el de las 50.
 

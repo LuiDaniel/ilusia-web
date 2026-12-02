@@ -40,7 +40,7 @@ test("el panel abre en local con el administrador de desarrollo y muestra el men
   ]) {
     await expect(menu.getByRole("link", { name: enlace })).toBeVisible();
   }
-  await expect(page.getByText("dueno@ilusia.local")).toBeVisible();
+  await expect(page.getByText("dueno@ilusia.local", { exact: true })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
 

@@ -69,11 +69,11 @@ El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: pro
 - **Detalle**: cliente, producto, nivel, total, historial de estados, pagos y comprobante.
 - **Acciones**:
   - **Confirmar pago**: registra método, monto y n.º de operación (no permite repetir uno ya usado), pasa el pedido a `pagado`, genera el link de edición y muestra el botón **"Enviar link por WhatsApp"** con el mensaje listo.
-  - Reenviar link de edición.
-  - **Regenerar** link de edición (el anterior deja de funcionar).
+  - **Generar link nuevo** de edición (el anterior deja de funcionar). No hay «reenviar»: del link solo se guarda su hash (decisión 22 de arquitectura.md).
   - Cancelar (con motivo) y marcar reembolsado.
   - Notas internas.
 - **Crear pedido manual**: para ventas que llegan directo por WhatsApp.
+- **Fase 3 (hecho):** lista con filtro por estado, búsqueda y filtro por cliente; detalle; confirmar pago; link nuevo; cancelar; reembolsar (despublica el regalo); notas; pedido manual. Los pedidos sin pagar los cancela el cron cada hora (actor `sistema` en Actividad). Pendiente: filtros por producto, método y fecha, e historial de estados.
 
 ### Regalos
 - Lista con estado, código, producto, veces abierto y vencimiento.
@@ -91,6 +91,7 @@ El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: pro
 ### Clientes
 - Lista con total gastado, número de pedidos y último pedido.
 - Historial de pedidos de cada cliente.
+- **Fase 3 (hecho):** lista con búsqueda, pedidos, total comprado y último pedido; el nombre lleva a sus pedidos (por id: el WhatsApp no va en la dirección). Pendiente: borrar datos personales.
 - **Borrar datos personales** a pedido del cliente (los pedidos quedan anonimizados para las métricas).
 
 ### Productos

@@ -1,0 +1,230 @@
+/* Editor del comprador (/editar/[token]): formulario a la izquierda, vista previa en un
+   teléfono a la derecha; en celular, la vista previa va arriba y queda fija al desplazarse. */
+
+.pagina-editor {
+  min-height: 100dvh;
+  padding: 24px clamp(16px, 4vw, 48px) 64px;
+  background: var(--fondo);
+}
+
+.pagina-editor__cabecera {
+  display: grid;
+  gap: 6px;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+}
+
+.pagina-editor__marca {
+  font-family: var(--fuente-script);
+  font-size: 1.8rem;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.pagina-editor__cabecera h1 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+
+.pagina-editor__cabecera p:not(.pagina-editor__abierto) {
+  color: var(--texto-suave);
+}
+
+.pagina-editor__abierto {
+  justify-self: start;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--vidrio);
+  color: var(--texto);
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.editor__formulario {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--vidrio);
+}
+
+.editor__campo {
+  display: grid;
+  gap: 6px;
+}
+
+.editor__campo label {
+  font-weight: 600;
+}
+
+.editor__opcional {
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.editor__campo input,
+.editor__campo textarea,
+.editor__campo select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--noche);
+  color: var(--texto);
+  font: inherit;
+}
+
+.editor__campo textarea {
+  resize: vertical;
+}
+
+.editor__campo :is(input, textarea, select):focus-visible {
+  outline: 3px solid var(--enlace);
+  outline-offset: 2px;
+}
+
+.editor__campo [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.editor__bajo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.editor__ayuda,
+.editor__cuenta,
+.editor__estado {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.editor__cuenta {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.editor__error {
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.editor__error--general {
+  padding: 10px 14px;
+  border: 1px solid var(--error);
+  border-radius: 12px;
+}
+
+.editor__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.editor__listo {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--exito);
+  border-radius: var(--radio);
+}
+
+.editor__listo h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+}
+
+.editor__enlace {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--noche);
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.editor__compartir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.editor__aviso {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: var(--radio);
+  background: var(--vidrio);
+  text-align: center;
+}
+
+/* Vista previa en un teléfono. */
+.editor__vista {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.editor__etiqueta {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.editor__telefono {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 18;
+  padding: 10px;
+  border-radius: 36px;
+  background: linear-gradient(160deg, var(--carcasa-clara), var(--carcasa-oscura));
+  box-shadow: 0 20px 50px rgb(5 8 15 / 0.5);
+}
+
+.editor__pantalla {
+  height: 100%;
+  overflow: hidden auto;
+  border-radius: 28px;
+  background: var(--noche);
+}
+
+.editor__pantalla > * {
+  min-height: 100%;
+}
+
+.editor__cargando {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 760px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En celular la vista previa va primero y más chica. */
+  .editor__vista {
+    position: static;
+    order: -1;
+  }
+
+  .editor__telefono {
+    max-width: 240px;
+  }
+}

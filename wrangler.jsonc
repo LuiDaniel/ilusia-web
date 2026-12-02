@@ -6,7 +6,8 @@
   // R2 y Access están preparados más abajo, DESACTIVADOS. Ver docs/roadmap.md ("Pendiente de activar").
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ilusia",
-  "main": ".open-next/worker.js",
+  // Envuelve el Worker de OpenNext para sumar el cron (custom-worker.ts).
+  "main": "custom-worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
@@ -80,8 +81,11 @@
       }
     }
   ],
-  // Sin "triggers.crons" todavía: el Worker aún no tiene manejador "scheduled".
-  // Se agregan en la fase 3 junto con las tareas programadas (docs/base-de-datos.md §8.9).
+  // Cada hora: cancela pedidos sin pagar vencidos y vence regalos Básico (tareas/vencerPedidos.ts).
+  // El plan gratis permite 5 crons por cuenta.
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
   // Cloudflare Access (Zero Trust) no se configura aquí: se crea en el panel de Cloudflare
   // y el Worker lo verifica con los secretos ACCESS_TEAM_DOMAIN y ACCESS_AUD (fase 2).
   "vars": {

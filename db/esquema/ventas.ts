@@ -1,16 +1,12 @@
 import { sql } from "drizzle-orm";
 import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { ESTADOS_PEDIDO } from "../../lib/pedidos";
 import { CLAVES_NIVEL, niveles, productos } from "./catalogo";
 import { booleano, enLista, fechaMs, idTexto, marcasDeTiempo } from "./comunes";
 import { medios } from "./soporte";
 
-export const ESTADOS_PEDIDO = [
-  "pendiente_pago",
-  "pagado",
-  "publicado",
-  "cancelado",
-  "reembolsado",
-] as const;
+// Fuente única de los estados del pedido: lib/pedidos.ts (también la usan las reglas puras).
+export { ESTADOS_PEDIDO };
 export const METODOS_PAGO = ["yape", "plin", "transferencia", "mercadopago", "culqi"] as const;
 export const ESTADOS_PAGO = ["pendiente", "aprobado", "rechazado", "reembolsado"] as const;
 export const TIPOS_CUPON = ["porcentaje", "monto"] as const;

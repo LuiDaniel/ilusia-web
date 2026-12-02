@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { solesACentimos } from "../../lib/dinero";
+import { normalizarWhatsappPeru } from "../../lib/pedidos";
 import { erroresDe } from "../comun/formularios";
 
 const HORAS_PARA_PAGAR_POR_DEFECTO = 48;
@@ -14,6 +15,11 @@ export type AjustesEditables = {
   vipDesdeCentimos: number;
   horasParaPagar: number;
   diasVigenciaBasico: number;
+  /** Celular de 9 dígitos (sin 51) o "" si no se usa ese método. */
+  yapeNumero: string;
+  yapeTitular: string;
+  plinNumero: string;
+  plinTitular: string;
 };
 
 export const AJUSTES_POR_DEFECTO: AjustesEditables = {
@@ -24,7 +30,13 @@ export const AJUSTES_POR_DEFECTO: AjustesEditables = {
   vipDesdeCentimos: 8000,
   horasParaPagar: HORAS_PARA_PAGAR_POR_DEFECTO,
   diasVigenciaBasico: DIAS_VIGENCIA_BASICO_POR_DEFECTO,
+  yapeNumero: "",
+  yapeTitular: "",
+  plinNumero: "",
+  plinTitular: "",
 };
+
+const MAXIMO_TITULAR = 60;
 
 const enlaceSocial = z
   .string()
@@ -43,7 +55,25 @@ const campos = z.object({
   vip_desde: z.string().trim(),
   horas_para_pagar: z.string().trim(),
   dias_vigencia_basico: z.string().trim(),
+  yape_numero: z.string().trim().max(20, "Máximo 20 caracteres.").default(""),
+  yape_titular: z
+    .string()
+    .trim()
+    .max(MAXIMO_TITULAR, `Máximo ${MAXIMO_TITULAR} caracteres.`)
+    .default(""),
+  plin_numero: z.string().trim().max(20, "Máximo 20 caracteres.").default(""),
+  plin_titular: z
+    .string()
+    .trim()
+    .max(MAXIMO_TITULAR, `Máximo ${MAXIMO_TITULAR} caracteres.`)
+    .default(""),
 });
+
+/** Celular de Yape o Plin: 9 dígitos que empiezan con 9 (se acepta con 51 o espacios). */
+function celularDePago(texto: string): string | null {
+  const local = normalizarWhatsappPeru(texto);
+  return local ? local.slice(2) : null;
+}
 
 function entero(texto: string, minimo: number, maximo: number): number | null {
   if (!/^\d{1,6}$/.test(texto)) return null;
@@ -81,6 +111,21 @@ export function interpretarAjustesAdmin(
   const dias = entero(c.dias_vigencia_basico, 1, 3650);
   if (dias === null) errores.dias_vigencia_basico = "Escribe un número entero de 1 a 3650.";
 
+  const pagos = { yape: "", plin: "" };
+  for (const metodo of ["yape", "plin"] as const) {
+    const numero = c[`${metodo}_numero`];
+    const titular = c[`${metodo}_titular`];
+    if (numero === "") {
+      if (titular !== "") errores[`${metodo}_numero`] = "Escribe el número o borra el titular.";
+      continue;
+    }
+    const celular = celularDePago(numero);
+    if (!celular)
+      errores[`${metodo}_numero`] = "Escribe un celular de 9 dígitos, por ejemplo 987654321.";
+    else pagos[metodo] = celular;
+    if (titular === "") errores[`${metodo}_titular`] = "Escribe a nombre de quién está la cuenta.";
+  }
+
   if (
     Object.keys(errores).length > 0 ||
     masPedido === null ||
@@ -101,6 +146,10 @@ export function interpretarAjustesAdmin(
       vipDesdeCentimos: vip,
       horasParaPagar: horas,
       diasVigenciaBasico: dias,
+      yapeNumero: pagos.yape,
+      yapeTitular: pagos.yape ? c.yape_titular : "",
+      plinNumero: pagos.plin,
+      plinTitular: pagos.plin ? c.plin_titular : "",
     },
   };
 }
@@ -116,6 +165,10 @@ export function leerAjustesEditables(
   const redes = por.get("redes");
   const dato = (clave: string) =>
     redes && typeof redes === "object" ? texto((redes as Record<string, unknown>)[clave]) : "";
+  const pago = (metodo: string, campo: "numero" | "titular") => {
+    const v = por.get(`pago.${metodo}`);
+    return v && typeof v === "object" ? texto((v as Record<string, unknown>)[campo]) : "";
+  };
 
   return {
     whatsapp: texto(por.get("whatsapp")).replace(/\D/g, ""),
@@ -131,5 +184,9 @@ export function leerAjustesEditables(
       por.get("regalos.dias_vigencia_basico"),
       AJUSTES_POR_DEFECTO.diasVigenciaBasico,
     ),
+    yapeNumero: pago("yape", "numero"),
+    yapeTitular: pago("yape", "titular"),
+    plinNumero: pago("plin", "numero"),
+    plinTitular: pago("plin", "titular"),
   };
 }

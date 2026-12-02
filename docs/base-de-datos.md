@@ -342,8 +342,7 @@ Un cron resume cada día en `metricas_diarias` (`fecha`, `producto_id`, `vistas_
 
 | Cuándo (hora Lima) | Tarea |
 |---|---|
-| Cada hora | Cancelar pedidos `pendiente_pago` vencidos |
-| Diario 03:00 | Vencer regalos con `vence_en` pasada |
+| Cada hora | Cancelar pedidos `pendiente_pago` vencidos (con su fila de `auditoria`, actor `sistema`) y vencer regalos con `vence_en` pasada. **Hecho en la fase 3** (`tareas/vencerPedidos.ts`, llamado desde `custom-worker.ts`) |
 | Diario 03:10 | Recalcular `ventas_30d` y `ventas_total`; generar `metricas_diarias`; limpiar `eventos` > 90 días |
 | Diario 03:20 | Borrar archivos huérfanos de R2 (sin fila en `medios`, con más de 24 h) |
 

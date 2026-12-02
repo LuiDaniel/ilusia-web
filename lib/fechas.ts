@@ -93,3 +93,14 @@ export function sumarAnios(ms: number, anios: number): number {
   );
   return destino - DESFASE_LIMA_MS;
 }
+
+export type IniciosDePeriodo = { hoy: number; semana: number; mes: number };
+
+/** Inicio (00:00 de Lima, en ms UTC) de hoy, de la semana (lunes) y del mes, para el Resumen. */
+export function iniciosDePeriodoLima(ahoraMs: number): IniciosDePeriodo {
+  const f = enLima(ahoraMs);
+  const hoy = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), f.getUTCDate()) - DESFASE_LIMA_MS;
+  const diasDesdeLunes = (f.getUTCDay() + 6) % 7;
+  const mes = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1) - DESFASE_LIMA_MS;
+  return { hoy, semana: hoy - diasDesdeLunes * MS_DIA, mes };
+}

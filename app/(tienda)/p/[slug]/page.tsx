@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FichaProducto } from "../../../../componentes/ficha/FichaProducto";
 import { TarjetaRelacionada } from "../../../../componentes/ficha/TarjetaRelacionada";
 import { enlaceSeguro } from "../../../../lib/enlaces";
+import { obtenerTurnstile, pedidosEnLineaHabilitados } from "../../../../servidor/comun/secretos";
 import { obtenerProductoActivo } from "../../../../servidor/productos/consultas";
 import { obtenerDatosFicha } from "../../../../servidor/tienda/ficha";
 
@@ -40,6 +41,10 @@ export default async function FichaDeProducto({ params }: Parametros) {
   if (!datos) notFound();
 
   const { producto, niveles, relacionados, ajustes, anuncio } = datos;
+  // Solo se ofrece el pedido en línea si Turnstile y la pimienta están configurados.
+  const sitioTurnstile = (await pedidosEnLineaHabilitados())
+    ? ((await obtenerTurnstile())?.sitio ?? null)
+    : null;
 
   return (
     <main id="contenido" className="ficha">
@@ -58,7 +63,12 @@ export default async function FichaDeProducto({ params }: Parametros) {
           </aside>
         )}
 
-        <FichaProducto producto={producto} niveles={niveles} numeroWhatsapp={ajustes.whatsapp} />
+        <FichaProducto
+          producto={producto}
+          niveles={niveles}
+          numeroWhatsapp={ajustes.whatsapp}
+          sitioTurnstile={sitioTurnstile}
+        />
 
         {relacionados.length > 0 && (
           <section className="ficha__relacionados" aria-labelledby="titulo-relacionados">

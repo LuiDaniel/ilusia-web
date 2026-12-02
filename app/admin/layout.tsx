@@ -4,6 +4,7 @@ import { ELEMENTOS_MENU } from "../../componentes/admin/elementosMenu";
 import { MenuAdmin } from "../../componentes/admin/MenuAdmin";
 import { puede } from "../../lib/permisos";
 import { evaluarAcceso } from "../../servidor/auth/access";
+import { contarPorConfirmar } from "../../servidor/pedidos/consultasAdmin";
 import "../../estilos/admin.css";
 
 // El panel nunca se guarda en caché ni se indexa.
@@ -22,7 +23,10 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
   const acceso = await evaluarAcceso();
   if (!acceso.permitido) return <AccesoDenegado motivo={acceso.motivo} />;
 
-  const elementos = ELEMENTOS_MENU.filter((e) => puede(acceso.rol, e.modulo));
+  const porConfirmar = puede(acceso.rol, "pedidos") ? await contarPorConfirmar() : 0;
+  const elementos = ELEMENTOS_MENU.filter((e) => puede(acceso.rol, e.modulo)).map((e) =>
+    e.modulo === "pedidos" ? { ...e, contador: porConfirmar } : e,
+  );
 
   return (
     <div className="admin">

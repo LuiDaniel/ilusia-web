@@ -31,6 +31,8 @@ export async function guardarAjustes(
       { clave: "vip.desde_centimos", valor: nuevo.vipDesdeCentimos },
       { clave: "pedidos.horas_para_pagar", valor: nuevo.horasParaPagar },
       { clave: "regalos.dias_vigencia_basico", valor: nuevo.diasVigenciaBasico },
+      { clave: "pago.yape", valor: { numero: nuevo.yapeNumero, titular: nuevo.yapeTitular } },
+      { clave: "pago.plin", valor: { numero: nuevo.plinNumero, titular: nuevo.plinTitular } },
     ];
 
     const bd = baseDeDatos();

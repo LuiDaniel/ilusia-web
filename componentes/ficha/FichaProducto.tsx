@@ -8,17 +8,24 @@ import { Icono } from "../comunes/Icono";
 import { useNombre } from "../comunes/NombreProvider";
 import { Personalizador } from "../inicio/Personalizador";
 import { VistaPrevia } from "../vistas-previas/VistaPrevia";
+import { FormularioPedido } from "./FormularioPedido";
 
 /**
  * Ficha del producto: la demo grande con el nombre, el selector de plan con su precio y el
- * botón para pedirlo. El pedido en línea llega en la fase 3; mientras tanto se pide por WhatsApp.
+ * botón para pedirlo. Con Turnstile configurado se pide en línea («Pedir mi detalle», fase 3);
+ * si no, por WhatsApp.
  */
 export function FichaProducto({
   producto,
   niveles,
   numeroWhatsapp,
-}: Pick<DatosFicha, "producto" | "niveles"> & { numeroWhatsapp: string | null }) {
-  const { nombreMostrado } = useNombre();
+  sitioTurnstile,
+}: Pick<DatosFicha, "producto" | "niveles"> & {
+  numeroWhatsapp: string | null;
+  /** Clave pública de Turnstile, o null si los pedidos en línea no están habilitados. */
+  sitioTurnstile: string | null;
+}) {
+  const { nombre, nombreMostrado } = useNombre();
   const predeterminado = niveles.find((n) => n.recomendado) ?? niveles[0];
   const [claveElegida, setClaveElegida] = useState(predeterminado?.clave);
   const elegido = niveles.find((n) => n.clave === claveElegida) ?? predeterminado;
@@ -78,8 +85,21 @@ export function FichaProducto({
         )}
 
         <div className="ficha__acciones">
+          {sitioTurnstile && elegido && (
+            <FormularioPedido
+              slug={producto.slug}
+              producto={producto.nombre}
+              plan={{
+                clave: elegido.clave,
+                nombre: elegido.nombre,
+                precioCentimos: elegido.precioCentimos,
+              }}
+              nombrePara={nombre}
+              sitioTurnstile={sitioTurnstile}
+            />
+          )}
           <a
-            className="btn"
+            className={sitioTurnstile ? "btn-sec" : "btn"}
             href={enlaceWhatsapp(
               numeroWhatsapp,
               mensajeLoQuiero(producto.nombre, nombreMostrado, elegido?.nombre),
@@ -88,7 +108,7 @@ export function FichaProducto({
             rel="noopener"
           >
             <Icono nombre="chat" />
-            Pedir por WhatsApp
+            {sitioTurnstile ? "Prefiero pedir por WhatsApp" : "Pedir por WhatsApp"}
           </a>
           <a className="btn-sec" href={`/demo/${producto.slug}`}>
             Ver demo a pantalla completa

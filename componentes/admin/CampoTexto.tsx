@@ -20,7 +20,7 @@ export function CampoTexto({
   etiqueta: string;
   inicial?: string;
   ayuda?: string;
-  tipo?: "text" | "number" | "date" | "datetime-local" | "url";
+  tipo?: "text" | "number" | "date" | "datetime-local" | "url" | "tel";
   maximo?: number;
   placeholder?: string;
   requerido?: boolean;

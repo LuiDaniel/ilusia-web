@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   fechaHoraLimaAMs,
   fechaLimaAMs,
+  iniciosDePeriodoLima,
   msAFechaHoraLima,
   msAFechaLima,
   sumarAnios,
@@ -46,5 +47,17 @@ describe("fechas en hora de Lima", () => {
     expect(msAFechaLima(sumarDias(sanValentin, -30))).toBe("2027-01-15");
     expect(msAFechaLima(sumarAnios(sanValentin, 1))).toBe("2028-02-14");
     expect(msAFechaLima(sumarAnios(sanValentin, -1))).toBe("2026-02-14");
+  });
+
+  it("calcula el inicio de hoy, la semana (lunes) y el mes en hora de Lima", () => {
+    // Miércoles 3 de febrero de 2027, 23:30 en Lima = jueves 4, 04:30 UTC.
+    const ahora = fechaHoraLimaAMs("2027-02-03T23:30") as number;
+    const { hoy, semana, mes } = iniciosDePeriodoLima(ahora);
+    expect(msAFechaHoraLima(hoy)).toBe("2027-02-03T00:00");
+    expect(msAFechaHoraLima(semana)).toBe("2027-02-01T00:00");
+    expect(msAFechaHoraLima(mes)).toBe("2027-02-01T00:00");
+    // Un domingo pertenece a la semana que empezó el lunes anterior.
+    const domingo = fechaHoraLimaAMs("2027-02-07T10:00") as number;
+    expect(msAFechaHoraLima(iniciosDePeriodoLima(domingo).semana)).toBe("2027-02-01T00:00");
   });
 });

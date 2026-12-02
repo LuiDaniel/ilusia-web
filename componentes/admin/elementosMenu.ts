@@ -3,10 +3,12 @@ import type { ElementoMenu } from "./MenuAdmin";
 
 /**
  * Todas las pantallas del panel y el módulo (permiso) que cada una necesita.
- * Pedidos, regalos, clientes y VIP se agregan en las fases 3 y 6.
+ * Regalos y VIP se agregan en las fases 4 y 6.
  */
 export const ELEMENTOS_MENU: (ElementoMenu & { modulo: Modulo })[] = [
   { ruta: "/admin", texto: "Resumen", grupo: "ventas", modulo: "resumen" },
+  { ruta: "/admin/pedidos", texto: "Pedidos", grupo: "ventas", modulo: "pedidos" },
+  { ruta: "/admin/clientes", texto: "Clientes", grupo: "ventas", modulo: "clientes" },
   { ruta: "/admin/productos", texto: "Productos", grupo: "tienda", modulo: "productos" },
   { ruta: "/admin/categorias", texto: "Categorías", grupo: "tienda", modulo: "categorias" },
   { ruta: "/admin/anuncios", texto: "Anuncios", grupo: "tienda", modulo: "anuncios" },

@@ -8,7 +8,7 @@ type TipoEvento = "vio_demo" | "escribio_nombre";
 
 const CLAVE_SESION = "ilusia-sesion";
 
-function obtenerSesion(): string {
+export function obtenerSesion(): string {
   try {
     const guardada = sessionStorage.getItem(CLAVE_SESION);
     if (guardada) return guardada;

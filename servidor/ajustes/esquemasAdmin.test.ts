@@ -31,7 +31,23 @@ describe("interpretarAjustesAdmin", () => {
       vipDesdeCentimos: 8000,
       horasParaPagar: 48,
       diasVigenciaBasico: 365,
+      yapeNumero: "",
+      yapeTitular: "",
+      plinNumero: "",
+      plinTitular: "",
     });
+  });
+
+  it("Yape y Plin son opcionales, pero si hay número piden celular de 9 dígitos y titular", () => {
+    const r = interpretarAjustesAdmin(
+      con({ yape_numero: "+51 987 654 321", yape_titular: "Luis D." }),
+    );
+    expect(r.ok && [r.datos.yapeNumero, r.datos.yapeTitular]).toEqual(["987654321", "Luis D."]);
+    expect(errores(con({ yape_numero: "014567890", yape_titular: "X" }))?.yape_numero).toMatch(
+      /9 dígitos/,
+    );
+    expect(errores(con({ plin_numero: "987654321" }))?.plin_titular).toBeDefined();
+    expect(errores(con({ plin_titular: "Alguien" }))?.plin_numero).toBeDefined();
   });
 
   it("el WhatsApp puede quedar vacío, pero si se escribe debe parecer un número", () => {

@@ -9,7 +9,18 @@ describe("interpretarAjustes", () => {
       instagram: null,
       vipDesdeCentimos: 8000,
       masPedidoMinimoVentas: 10,
+      pagos: [],
+      horasParaPagar: 48,
+      diasVigenciaBasico: 365,
     });
+  });
+
+  it("solo ofrece los métodos de pago con número válido y titular", () => {
+    const { pagos } = interpretarAjustes([
+      { clave: "pago.yape", valor: { numero: "987654321", titular: "Luis D." } },
+      { clave: "pago.plin", valor: { numero: "", titular: "" } },
+    ]);
+    expect(pagos).toEqual([{ metodo: "yape", numero: "987654321", titular: "Luis D." }]);
   });
 
   it("normaliza el WhatsApp a dígitos y descarta lo que no parece un número", () => {

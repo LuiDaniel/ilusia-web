@@ -1,0 +1,174 @@
+/* ¿Quieres ser mi enamorada?: paleta propia de San Valentín (docs/plantillas.md, «Marca»). */
+
+.lienzo {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  /* En % (del ancho del contenedor): las unidades cqi del propio .lienzo medirían la ventana. */
+  padding: 7% 6%;
+  background:
+    radial-gradient(90% 60% at 50% 0%, #ff8fab 0%, transparent 70%),
+    linear-gradient(180deg, #4a1033 0%, #8c1c4a 55%, #d64570 100%);
+  color: #fff4f7;
+  text-align: center;
+  overflow: hidden;
+}
+
+.completo {
+  min-height: 100dvh;
+}
+
+.pregunta,
+.festejo {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5cqi;
+  width: min(100%, 560px);
+}
+
+.corazon {
+  width: clamp(64px, 26cqi, 130px);
+  fill: #ff4d6d;
+  filter: drop-shadow(0 6px 18px rgb(255 77 109 / 0.45));
+  animation: latir 1.2s ease-in-out infinite;
+}
+
+.texto {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.6rem, 8.5cqi, 2.8rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* Zona donde el «No» puede escaparse sin salir de la pantalla. */
+.zona {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 62cqi, 300px);
+}
+
+.botonSi,
+.botonNo {
+  position: absolute;
+  top: 50%;
+  min-width: 96px;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 1.1rem / 1 var(--fuente-titulos);
+  cursor: pointer;
+  translate: -50% -50%;
+  touch-action: none;
+}
+
+.botonSi {
+  left: 32%;
+  background: #fff4f7;
+  color: #a0154a;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+.botonSi:hover {
+  transform: scale(1.06);
+}
+
+.botonNo {
+  left: 68%;
+  background: transparent;
+  color: #fff4f7;
+  border: 2px solid rgb(255 244 247 / 0.7);
+  transition:
+    left 0.25s ease,
+    top 0.25s ease,
+    scale 0.25s ease;
+}
+
+.suelto {
+  left: var(--x);
+  top: var(--y);
+}
+
+.chico {
+  scale: 0.7;
+}
+
+.botonSi:focus-visible,
+.botonNo:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.festejo .late {
+  width: clamp(90px, 38cqi, 180px);
+  animation: latir 0.8s ease-in-out infinite;
+}
+
+.si {
+  font-family: var(--fuente-script);
+  font-size: clamp(2.6rem, 15cqi, 4.6rem);
+  line-height: 1;
+  color: #ffe08a;
+}
+
+.mensaje {
+  max-width: 32ch;
+  font-size: clamp(1rem, 4.8cqi, 1.3rem);
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.firma {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.lluvia {
+  position: absolute;
+  inset: -20cqi -10cqi;
+  pointer-events: none;
+}
+
+.mini {
+  position: absolute;
+  top: -10%;
+  left: calc(var(--i) * 7%);
+  color: #ffb3c6;
+  font-size: calc(14px + (var(--i) * 1px));
+  animation: caer calc(3s + var(--i) * 0.2s) linear calc(var(--i) * -0.35s) infinite;
+}
+
+@keyframes latir {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(150cqi) rotate(30deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corazon,
+  .festejo .late,
+  .mini {
+    animation: none;
+  }
+
+  .mini {
+    display: none;
+  }
+
+  .botonNo {
+    transition: none;
+  }
+}

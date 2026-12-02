@@ -1,13 +1,17 @@
 /**
  * Registro de plantillas (docs/plantillas.md, "Registro").
  *
- * Fase 2: por ahora solo se registran las CLAVES planificadas, para que el panel pueda validar
- * que un producto apunte a una plantilla conocida. `completa: false` significa que todavía no
- * existe la carpeta con su `config.ts` y su `Plantilla.tsx` (llegan en las fases 3 y 5); el panel
- * lo avisa y la tienda sigue mostrando la mini demo.
- *
- * Fase 3: cada entrada pasa a cargar su componente con `import()` dinámico.
+ * - `PLANTILLAS`: todas las claves planificadas, para que el panel valide que un producto apunte
+ *   a una plantilla conocida. `completa: false` = todavía no existe su carpeta; el panel lo avisa
+ *   y el editor del comprador muestra «estamos terminando este diseño».
+ * - `CONFIGS`: el `config.ts` de cada plantilla terminada (campos, límites y demo). Es liviano.
+ * - `CARGADORES`: el componente animado, con `import()` dinámico: quien abre un regalo solo
+ *   descarga el código de esa plantilla, no el de todas.
  */
+import type { ComponentType } from "react";
+import type { ConfigPlantilla, PropsPlantilla } from "../lib/plantillas";
+import { config as configFlores } from "./flores-amarillas/config";
+import { config as configEnamorada } from "./quieres-ser-mi-enamorada/config";
 
 export type InfoPlantilla = {
   nombre: string;
@@ -17,11 +21,11 @@ export type InfoPlantilla = {
 };
 
 export const PLANTILLAS = {
-  "flores-amarillas": { nombre: "Flores amarillas", tipo: "ligera", completa: false },
+  "flores-amarillas": { nombre: "Flores amarillas", tipo: "ligera", completa: true },
   "quieres-ser-mi-enamorada": {
     nombre: "¿Quieres ser mi enamorada?",
     tipo: "ligera",
-    completa: false,
+    completa: true,
   },
   "carta-en-sobre": { nombre: "Carta en sobre", tipo: "ligera", completa: false },
   mesversario: { nombre: "Mesversario", tipo: "ligera", completa: false },
@@ -37,4 +41,26 @@ export const CLAVES_PLANTILLA = Object.keys(PLANTILLAS) as ClavePlantilla[];
 
 export function esPlantilla(clave: string): clave is ClavePlantilla {
   return Object.hasOwn(PLANTILLAS, clave);
+}
+
+type CargadorPlantilla = () => Promise<{ default: ComponentType<PropsPlantilla> }>;
+
+export const CONFIGS: Partial<Record<ClavePlantilla, ConfigPlantilla>> = {
+  "flores-amarillas": configFlores,
+  "quieres-ser-mi-enamorada": configEnamorada,
+};
+
+export const CARGADORES: Partial<Record<ClavePlantilla, CargadorPlantilla>> = {
+  "flores-amarillas": () => import("./flores-amarillas/Plantilla"),
+  "quieres-ser-mi-enamorada": () => import("./quieres-ser-mi-enamorada/Plantilla"),
+};
+
+/** La config de una plantilla terminada, o null si la clave no existe o aún no está lista. */
+export function configDe(clave: string): ConfigPlantilla | null {
+  return esPlantilla(clave) ? (CONFIGS[clave] ?? null) : null;
+}
+
+/** El cargador del componente de una plantilla terminada, o null. */
+export function cargadorDe(clave: string): CargadorPlantilla | null {
+  return esPlantilla(clave) ? (CARGADORES[clave] ?? null) : null;
 }

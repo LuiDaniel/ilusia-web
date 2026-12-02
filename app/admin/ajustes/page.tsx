@@ -8,7 +8,7 @@ import { exigirModuloEnPagina } from "../../../servidor/auth/pagina";
 
 export const metadata = { title: "Ajustes" };
 
-/** Ajustes del negocio. Los datos de pago (Yape, Plin, transferencia) llegan en la fase 3. */
+/** Ajustes del negocio: contacto, datos de pago (Yape y Plin) y reglas. */
 export default async function AjustesAdmin() {
   await exigirModuloEnPagina("ajustes");
   const a = await leerAjustesAdmin();
@@ -53,6 +53,45 @@ export default async function AjustesAdmin() {
           </div>
         </section>
 
+        <section className="formulario__seccion" aria-labelledby="sec-pagos">
+          <h2 id="sec-pagos">Datos de pago</h2>
+          <p className="formulario__nota">
+            Se muestran en la página del pedido para que el cliente pague. Deja vacío el método que
+            no uses. Sin ninguno, el cliente ve «te escribimos por WhatsApp para el pago».
+          </p>
+          <div className="formulario__rejilla formulario__rejilla--2">
+            <CampoTexto
+              nombre="yape_numero"
+              etiqueta="Yape: celular"
+              tipo="tel"
+              inicial={a.yapeNumero}
+              maximo={20}
+              placeholder="987654321"
+            />
+            <CampoTexto
+              nombre="yape_titular"
+              etiqueta="Yape: a nombre de"
+              inicial={a.yapeTitular}
+              maximo={60}
+              ayuda="Como aparece en Yape, para que el cliente confirme que paga a la persona correcta."
+            />
+            <CampoTexto
+              nombre="plin_numero"
+              etiqueta="Plin: celular"
+              tipo="tel"
+              inicial={a.plinNumero}
+              maximo={20}
+              placeholder="987654321"
+            />
+            <CampoTexto
+              nombre="plin_titular"
+              etiqueta="Plin: a nombre de"
+              inicial={a.plinTitular}
+              maximo={60}
+            />
+          </div>
+        </section>
+
         <section className="formulario__seccion" aria-labelledby="sec-reglas">
           <h2 id="sec-reglas">Reglas</h2>
           <div className="formulario__rejilla formulario__rejilla--2">
@@ -79,7 +118,7 @@ export default async function AjustesAdmin() {
               minimo="1"
               paso="1"
               inicial={String(a.horasParaPagar)}
-              ayuda="Pasado ese tiempo, un pedido sin pago se cancela solo (fase 3)."
+              ayuda="Pasado ese tiempo, un pedido sin pago se cancela solo."
             />
             <CampoTexto
               nombre="dias_vigencia_basico"
@@ -88,7 +127,7 @@ export default async function AjustesAdmin() {
               minimo="1"
               paso="1"
               inicial={String(a.diasVigenciaBasico)}
-              ayuda="Cuánto dura el link de un regalo Básico (fase 3)."
+              ayuda="Cuánto dura el link de un regalo Básico desde que se publica."
             />
           </div>
         </section>

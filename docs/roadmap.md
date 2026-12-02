@@ -6,7 +6,7 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 
 ---
 
-## Estado actual (1 de diciembre de 2026)
+## Estado actual (2 de diciembre de 2026)
 
 - ✅ Documentación completa (esta carpeta) y manual de marca.
 - ✅ Maqueta aprobada de la página de ventas: [../diseno/pagina-de-ventas.html](../diseno/pagina-de-ventas.html).
@@ -22,6 +22,8 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ **Lighthouse en preview (2 dic)**, inicio: celular 95 / 96 / 100 / 100 y escritorio 99 / 96 / 100 / 100 (rendimiento / accesibilidad / buenas prácticas / SEO). En celular: LCP 2.7 s, TBT 60 ms, CLS 0. Accesibilidad pierde puntos por el contraste de textos decorativos dentro de las mini demos (`enamorada__si`, `enamorada__no`, `escena__script`) a mitad de su animación.
 - ✅ **CPU por solicitud (2 dic, `wrangler tail`)**: con las páginas dinámicas gastaba **23–69 ms** (límite gratis: 10 ms). Se pasó la tienda a **ISR bajo demanda + intercepción de caché** (decisión 21 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)): ahora **3–6 ms** por visita; solo la primera visita de cada página tras vencer (una vez por hora) cuesta 40–330 ms. Los cambios del panel se ven al instante.
 - ⏳ **Falta para cerrar la Fase 1**: la imagen Open Graph de 1200 × 630.
+- ✅ **Fase 3, parte de código, terminada** (2 dic): pedido en línea con Turnstile, página de pago, panel de **Pedidos** (confirmar pago, links, cancelar, reembolsar, pedido manual), **Clientes**, **Resumen** con ventas, datos de pago en Ajustes, sistema de plantillas con **Flores amarillas** y **¿Quieres ser mi enamorada?**, regalo `/para/[codigo]` con «Toca para abrir» y contador, editor `/editar/[token]` y cron horario de vencimientos. Probado en local (unitarias + E2E del flujo 2).
+- ⏳ **Falta para vender en producción**: cargar con `wrangler secret put` `HASH_PIMIENTA`, `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (sin ellos el pedido en línea queda apagado y la ficha ofrece solo WhatsApp), el login del panel y los datos de Yape/Plin en Ajustes.
 
 ---
 
@@ -102,18 +104,18 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 
 **Objetivo:** vender de punta a punta con Yape/Plin. Ver [flujo-de-compra.md](flujo-de-compra.md).
 
-- [ ] Formulario de pedido con Turnstile → `/pedido/[numero]` con QR y monto
-- [ ] Admin: pedidos, confirmar pago (con n.º de operación único), generar y enviar links por WhatsApp, cancelar, crear pedido manual
-- [ ] Ajustes: WhatsApp y datos de pago
-- [ ] Sistema de plantillas (`plantillas/index.ts`, tipos, carga dinámica)
-- [ ] **Plantilla 1: Flores amarillas** y **Plantilla 2: ¿Quieres ser mi enamorada?** completas
-- [ ] Regalo `/para/[codigo]`: "Toca para abrir", estados (no existe, en preparación, vencido), contador de aperturas
-- [ ] Editor mínimo (`/editar/[token]`) para campos de texto, con vista previa y "Publicar"
-- [ ] Crons: vencer pedidos sin pago
-- [ ] Clientes y Resumen básico en el panel
-- [ ] E2E: flujo 2 (sin fotos)
+- [x] Formulario de pedido con Turnstile → `/pedido/[numero]` con monto y números de Yape/Plin (el **QR** espera a R2)
+- [x] Admin: pedidos, confirmar pago (con n.º de operación único), generar y enviar links por WhatsApp, cancelar, crear pedido manual (además: reembolsar, notas y «generar link nuevo»)
+- [x] Ajustes: WhatsApp y datos de pago
+- [x] Sistema de plantillas (`plantillas/index.ts`, tipos, carga dinámica)
+- [x] **Plantilla 1: Flores amarillas** y **Plantilla 2: ¿Quieres ser mi enamorada?** completas
+- [x] Regalo `/para/[codigo]`: "Toca para abrir", estados (no existe, en preparación, vencido), contador de aperturas
+- [x] Editor mínimo (`/editar/[token]`) para campos de texto, con vista previa, guardado automático del borrador y "Publicar"
+- [x] Crons: vencer pedidos sin pago (y, de paso, vencer regalos Básico)
+- [x] Clientes y Resumen básico en el panel (ventas de hoy, semana y mes; lo más vendido)
+- [x] E2E: flujo 2 (sin fotos)
 
-**Sale cuando:** una persona real compra, paga con Yape, personaliza y su pareja abre el regalo en el celular.
+**Sale cuando:** una persona real compra, paga con Yape, personaliza y su pareja abre el regalo en el celular. **Verificado en local** (E2E del flujo 2 contra el Worker real); falta la compra real en producción, que necesita Turnstile, `HASH_PIMIENTA` y el login del panel configurados.
 
 ## Fase 4: Editor completo y plan Plus · 13–22 ene
 
@@ -122,9 +124,9 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 - [ ] Subida de fotos (compresión en el navegador, R2 privado, `/api/medios`)
 - [ ] Música: biblioteca libre de derechos + enlace de YouTube/Spotify
 - [ ] Pregunta secreta (PBKDF2, verificación en el servidor, rate limiting)
-- [ ] Aviso "Tu regalo fue abierto" en el editor
+- [x] Aviso "Tu regalo fue abierto" en el editor (adelantado a la fase 3)
 - [ ] Límites por nivel leídos de `niveles.limites`
-- [ ] Crons: vencer regalos, `ventas_30d`, métricas diarias, limpieza de R2
+- [ ] Crons: ~~vencer regalos~~ (hecho en la fase 3), `ventas_30d`, métricas diarias, limpieza de R2
 - [ ] Insignias automáticas (Nuevo, Más pedido, Temporada)
 - [ ] E2E: flujo 3
 

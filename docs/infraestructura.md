@@ -27,7 +27,8 @@ El archivo real está en la raíz del repositorio y sus claves fueron verificada
 
 - Se agrega `services` con `WORKER_SELF_REFERENCE` (obligatorio en OpenNext).
 - `compatibility_date` es `2026-12-01`.
-- Todavía **no hay `triggers.crons`**: el Worker aún no tiene manejador `scheduled` (se agregan en la fase 3).
+- `"main"` apunta a **`custom-worker.ts`** (fase 3): reutiliza el `fetch` que genera OpenNext (`.open-next/worker.js`) y agrega el manejador `scheduled` ([patrón oficial](https://opennext.js.org/cloudflare/howtos/custom-worker)). Hay **un cron, cada hora** (`0 * * * *`); las tareas diarias se agregan en la fase 4. Las tareas viven en `tareas/` y no pueden importar `servidor/` ni `db/cliente.ts` (llevan `"server-only"`, que falla fuera de Next.js).
+- Probar el cron en local: `npx opennextjs-cloudflare build`, luego `npx wrangler dev --test-scheduled` y abrir `http://localhost:8787/__scheduled?cron=0+*+*+*+*`.
 - Wrangler **no hereda** `vars`, `d1_databases`, `r2_buckets` ni `services` dentro de `env.preview`, por eso se repiten ahí.
 - El `database_id` de D1 es un marcador (`0000…`) hasta que se cree la base ([guia-cloudflare.md](guia-cloudflare.md)).
 - `ratelimits`: el periodo solo puede ser 10 o 60 segundos y `namespace_id` es único por cuenta (preview usa 2001 y 2002).

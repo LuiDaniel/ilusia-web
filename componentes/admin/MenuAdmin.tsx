@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export type ElementoMenu = { ruta: string; texto: string; grupo: "tienda" | "ventas" | "sistema" };
+export type ElementoMenu = {
+  ruta: string;
+  texto: string;
+  grupo: "tienda" | "ventas" | "sistema";
+  /** Contador junto al texto (por ejemplo, pedidos por confirmar). */
+  contador?: number;
+};
 
 const TITULOS_GRUPO: Record<ElementoMenu["grupo"], string> = {
   ventas: "Ventas",
@@ -46,6 +52,12 @@ export function MenuAdmin({
                 <li key={e.ruta}>
                   <Link href={e.ruta} aria-current={activo ? "page" : undefined}>
                     {e.texto}
+                    {e.contador ? (
+                      <span className="admin__contador">
+                        {e.contador}
+                        <span className="oculto"> por atender</span>
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               );
