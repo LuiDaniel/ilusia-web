@@ -6,6 +6,8 @@ import type { CampoPlantilla, DatosPlantilla } from "../../lib/plantillas";
 import { enlaceWhatsapp } from "../../lib/whatsapp";
 import { cargadorDe, configDe } from "../../plantillas";
 import { guardarRegalo, type ResultadoEditor } from "../../servidor/regalos/accionesEditor";
+import { ExtrasPlus } from "./ExtrasPlus";
+import { type FotoEditor, FotosPlus } from "./FotosPlus";
 
 /** Espera desde la última tecla hasta el guardado automático del borrador. */
 const ESPERA_AUTOGUARDADO_MS = 3000;
@@ -17,6 +19,16 @@ type Props = {
   publicado: boolean;
   /** Link del regalo si ya está publicado. */
   enlaceInicial: string | null;
+  /** Extras que permite el nivel (`niveles.limites`); null en Básico. */
+  plus: {
+    maximoFotos: number;
+    permitePregunta: boolean;
+    permiteMusica: boolean;
+    fotos: FotoEditor[];
+    pregunta: string;
+    tieneRespuesta: boolean;
+    musica: string;
+  } | null;
 };
 
 function Campo({
@@ -124,7 +136,14 @@ function Campo({
  * `config.ts` de la plantilla y la vista previa muestra cada letra al instante.
  * El borrador se guarda solo; «Publicar» deja el regalo en línea y muestra su link.
  */
-export function Editor({ token, plantilla, datosIniciales, publicado, enlaceInicial }: Props) {
+export function Editor({
+  token,
+  plantilla,
+  datosIniciales,
+  publicado,
+  enlaceInicial,
+  plus,
+}: Props) {
   const config = configDe(plantilla);
   const Plantilla = useMemo(() => {
     const cargar = cargadorDe(plantilla);
@@ -132,6 +151,7 @@ export function Editor({ token, plantilla, datosIniciales, publicado, enlaceInic
   }, [plantilla]);
 
   const [datos, setDatos] = useState(datosIniciales);
+  const [fotos, setFotos] = useState<FotoEditor[]>(plus?.fotos ?? []);
   const [estaPublicado, setEstaPublicado] = useState(publicado);
   const [enlace, setEnlace] = useState(enlaceInicial);
   const [resultado, setResultado] = useState<ResultadoEditor | null>(null);
@@ -203,57 +223,87 @@ export function Editor({ token, plantilla, datosIniciales, publicado, enlaceInic
 
   return (
     <div className="editor">
-      <form className="editor__formulario" onSubmit={publicar} noValidate>
-        {config.campos.map((campo) => (
-          <Campo
-            key={campo.clave}
-            campo={campo}
-            valor={datos[campo.clave] ?? ""}
-            error={errores[campo.clave]}
-            alCambiar={(v) => cambiar(campo.clave, v)}
-          />
-        ))}
+      <div className="editor__columna">
+        <form className="editor__formulario" onSubmit={publicar} noValidate>
+          {config.campos.map((campo) => (
+            <Campo
+              key={campo.clave}
+              campo={campo}
+              valor={datos[campo.clave] ?? ""}
+              error={errores[campo.clave]}
+              alCambiar={(v) => cambiar(campo.clave, v)}
+            />
+          ))}
 
-        <div className="editor__acciones">
-          <button className="btn" type="submit" disabled={guardando}>
-            {estaPublicado ? "Publicar cambios" : "Publicar"}
-          </button>
-          <p className="editor__estado" aria-live="polite">
-            {estadoGuardado}
-          </p>
-        </div>
-        {resultado && !resultado.ok && resultado.mensaje && (
-          <p className="editor__error editor__error--general" role="alert">
-            {resultado.mensaje}
-          </p>
-        )}
-
-        {enlace && (
-          <section className="editor__listo" aria-labelledby="titulo-listo">
-            <h2 id="titulo-listo">
-              {resultado?.ok && resultado.mensaje ? resultado.mensaje : "Tu regalo está en línea"}
-            </h2>
-            <p className="editor__enlace">{enlace}</p>
-            <div className="editor__compartir">
-              <a
-                className="btn"
-                href={enlaceWhatsapp(null, mensajeRegalo(enlace))}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Compartir por WhatsApp
-              </a>
-              <button className="btn-sec" type="button" onClick={() => copiar(enlace)}>
-                {copiado ? "¡Copiado!" : "Copiar link"}
-              </button>
-            </div>
-            <p className="editor__ayuda">
-              Puedes volver a este link para cambiar el texto cuando quieras: los cambios se ven al
-              publicarlos.
+          <div className="editor__acciones">
+            <button className="btn" type="submit" disabled={guardando}>
+              {estaPublicado ? "Publicar cambios" : "Publicar"}
+            </button>
+            <p className="editor__estado" aria-live="polite">
+              {estadoGuardado}
             </p>
-          </section>
+          </div>
+          {resultado && !resultado.ok && resultado.mensaje && (
+            <p className="editor__error editor__error--general" role="alert">
+              {resultado.mensaje}
+            </p>
+          )}
+
+          {enlace && (
+            <section className="editor__listo" aria-labelledby="titulo-listo">
+              <h2 id="titulo-listo">
+                {resultado?.ok && resultado.mensaje ? resultado.mensaje : "Tu regalo está en línea"}
+              </h2>
+              <p className="editor__enlace">{enlace}</p>
+              <div className="editor__compartir">
+                <a
+                  className="btn"
+                  href={enlaceWhatsapp(null, mensajeRegalo(enlace))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Compartir por WhatsApp
+                </a>
+                <button className="btn-sec" type="button" onClick={() => copiar(enlace)}>
+                  {copiado ? "¡Copiado!" : "Copiar link"}
+                </button>
+              </div>
+              <p className="editor__ayuda">
+                Puedes volver a este link para cambiar el texto cuando quieras: los cambios se ven
+                al publicarlos.
+              </p>
+            </section>
+          )}
+        </form>
+
+        {plus ? (
+          <div className="editor__formulario editor__plus">
+            <h2 className="editor__subtitulo">Extras del plan Plus</h2>
+            {plus.maximoFotos > 0 && (
+              <FotosPlus
+                token={token}
+                maximo={plus.maximoFotos}
+                fotos={fotos}
+                alCambiar={setFotos}
+              />
+            )}
+            {(plus.permitePregunta || plus.permiteMusica) && (
+              <ExtrasPlus
+                token={token}
+                permitePregunta={plus.permitePregunta}
+                permiteMusica={plus.permiteMusica}
+                preguntaInicial={plus.pregunta}
+                tieneRespuesta={plus.tieneRespuesta}
+                musicaInicial={plus.musica}
+              />
+            )}
+          </div>
+        ) : (
+          <p className="editor__aviso-plus">
+            Fotos, música y pregunta secreta vienen con el plan <strong>Plus</strong>.
+          </p>
         )}
-      </form>
+      </div>
 
       <section className="editor__vista" aria-label="Vista previa">
         <p className="editor__etiqueta" aria-hidden="true">
@@ -262,7 +312,7 @@ export function Editor({ token, plantilla, datosIniciales, publicado, enlaceInic
         <div className="editor__telefono">
           <div className="editor__pantalla">
             <Suspense fallback={<p className="editor__cargando">Cargando diseño…</p>}>
-              <Plantilla datos={datos} modo="editor" />
+              <Plantilla datos={datos} modo="editor" fotos={fotos.map((f) => f.url)} />
             </Suspense>
           </div>
         </div>

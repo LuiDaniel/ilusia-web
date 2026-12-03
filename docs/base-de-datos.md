@@ -262,7 +262,8 @@ Un pedido puede tener varios pagos (VIP: adelanto 50 % + saldo; reintentos de pa
 | `nivel` | texto | Copiado del pedido |
 | `datos` | JSON | Validado con el esquema de la plantilla |
 | `pregunta` | texto, opcional | |
-| `respuesta_hash` | texto, opcional | PBKDF2 (Web Crypto) de la respuesta normalizada |
+| `respuesta_hash` | texto, opcional | PBKDF2-SHA256 (Web Crypto) de la respuesta normalizada + `HASH_PIMIENTA`: `pbkdf2-sha256$<iteraciones>$<sal>$<hash>` (`lib/clave.ts`) |
+| `musica` | JSON, opcional | `{ servicio: "youtube", id }` o `{ servicio: "spotify", tipo, id }` (`lib/musica.ts`); nunca la URL pegada |
 | `estado` | `borrador` \| `publicado` \| `despublicado` \| `vencido` | |
 | `publicado_en` | fecha, opcional | |
 | `vence_en` | fecha, opcional | Vacío = permanente |
@@ -343,8 +344,7 @@ Un cron resume cada día en `metricas_diarias` (`fecha`, `producto_id`, `vistas_
 | Cuándo (hora Lima) | Tarea |
 |---|---|
 | Cada hora | Cancelar pedidos `pendiente_pago` vencidos (con su fila de `auditoria`, actor `sistema`) y vencer regalos con `vence_en` pasada. **Hecho en la fase 3** (`tareas/vencerPedidos.ts`, llamado desde `custom-worker.ts`) |
-| Diario 03:10 | Recalcular `ventas_30d` y `ventas_total`; generar `metricas_diarias`; limpiar `eventos` > 90 días |
-| Diario 03:20 | Borrar archivos huérfanos de R2 (sin fila en `medios`, con más de 24 h) |
+| Diario 03:00 | Recalcular `ventas_30d` y `ventas_total`; generar `metricas_diarias` del día anterior; limpiar `eventos` > 90 días; borrar fotos huérfanas de KV (sin fila en `medios`, con más de 24 h). **Hecho en la fase 4** (`tareas/diarias.ts`) |
 
 ## 8.10 Migraciones, semilla y copias
 

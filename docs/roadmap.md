@@ -23,6 +23,7 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ **CPU por solicitud (2 dic, `wrangler tail`)**: con las páginas dinámicas gastaba **23–69 ms** (límite gratis: 10 ms). Se pasó la tienda a **ISR bajo demanda + intercepción de caché** (decisión 21 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)): ahora **3–6 ms** por visita; solo la primera visita de cada página tras vencer (una vez por hora) cuesta 40–330 ms. Los cambios del panel se ven al instante.
 - ⏳ **Falta para cerrar la Fase 1**: la imagen Open Graph de 1200 × 630.
 - ✅ **Fase 3, parte de código, terminada** (2 dic): pedido en línea con Turnstile, página de pago, panel de **Pedidos** (confirmar pago, links, cancelar, reembolsar, pedido manual), **Clientes**, **Resumen** con ventas, datos de pago en Ajustes, sistema de plantillas con **Flores amarillas** y **¿Quieres ser mi enamorada?**, regalo `/para/[codigo]` con «Toca para abrir» y contador, editor `/editar/[token]` y cron horario de vencimientos. Probado en local (unitarias + E2E del flujo 2).
+- ✅ **Fase 4, parte de código, terminada** (2 dic): fotos del plan Plus (en KV), música por enlace, pregunta secreta, límites por nivel, crons diarios y E2E del flujo 3. La biblioteca de música propia espera archivos libres de derechos.
 - ⏳ **Falta para vender en producción**: cargar con `wrangler secret put` `HASH_PIMIENTA`, `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (sin ellos el pedido en línea queda apagado y la ficha ofrece solo WhatsApp), el login del panel y los datos de Yape/Plin en Ajustes.
 
 ---
@@ -121,16 +122,16 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 
 **Objetivo:** que el plan Plus valga lo que cuesta.
 
-- [ ] Subida de fotos (compresión en el navegador, R2 privado, `/api/medios`)
-- [ ] Música: biblioteca libre de derechos + enlace de YouTube/Spotify
-- [ ] Pregunta secreta (PBKDF2, verificación en el servidor, rate limiting)
+- [x] Subida de fotos (compresión en el navegador; **en KV mientras no haya R2**, decisión 26; `/api/subidas` y `/api/fotos/[id]` con firma)
+- [x] Música: enlace de YouTube/Spotify (la **biblioteca libre de derechos** espera los archivos de audio con su licencia)
+- [x] Pregunta secreta (PBKDF2 + pimienta, verificación en el servidor, límite por regalo e IP y por regalo, cookie firmada)
 - [x] Aviso "Tu regalo fue abierto" en el editor (adelantado a la fase 3)
-- [ ] Límites por nivel leídos de `niveles.limites`
-- [ ] Crons: ~~vencer regalos~~ (hecho en la fase 3), `ventas_30d`, métricas diarias, limpieza de R2
-- [ ] Insignias automáticas (Nuevo, Más pedido, Temporada)
-- [ ] E2E: flujo 3
+- [x] Límites por nivel leídos de `niveles.limites` (fotos, música, pregunta, aviso de apertura y si vence)
+- [x] Crons: ~~vencer regalos~~ (hecho en la fase 3), `ventas_30d`, métricas diarias, borrar eventos > 90 días y limpieza de fotos huérfanas (en KV)
+- [x] Insignias automáticas (Nuevo, Más pedido, Temporada): la lógica ya existía; ahora el cron diario llena `ventas_30d`
+- [x] E2E: flujo 3
 
-**Sale cuando:** un regalo Plus con fotos, música y pregunta secreta funciona en Android y iPhone.
+**Sale cuando:** un regalo Plus con fotos, música y pregunta secreta funciona en Android y iPhone. **Verificado en local** en Chrome de escritorio (E2E del flujo 3 contra el Worker real); falta probarlo en un Android y un iPhone reales.
 
 ## Fase 5: Lanzamiento de San Valentín · 23 ene – 14 feb
 

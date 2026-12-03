@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   type ConfigPlantilla,
   datosGuardados,
+  datosIniciales,
   esquemaDatosPlantilla,
   fechaLarga,
   valorParaMostrar,
@@ -93,5 +94,19 @@ describe("fechaLarga", () => {
     expect(fechaLarga("2027-02-01")).toBe("1 de febrero de 2027");
     expect(fechaLarga("2024-13-01")).toBe("");
     expect(fechaLarga("")).toBe("");
+  });
+});
+
+describe("datosIniciales", () => {
+  it("una opción obligatoria vacía arranca en la primera; lo escrito se respeta", () => {
+    const conOpcion: ConfigPlantilla = {
+      ...config,
+      campos: [
+        { clave: "pregunta", tipo: "opcion", etiqueta: "P", opciones: ["a", "b"], requerido: true },
+      ],
+    };
+    expect(datosIniciales(conOpcion, { pregunta: "" }).pregunta).toBe("a");
+    expect(datosIniciales(conOpcion, { pregunta: "b" }).pregunta).toBe("b");
+    expect(datosIniciales(config, { color: "" }).color).toBe("");
   });
 });

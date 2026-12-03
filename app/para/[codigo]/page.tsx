@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AbrirRegalo } from "../../../componentes/regalo/AbrirRegalo";
+import { PreguntaSecreta } from "../../../componentes/regalo/PreguntaSecreta";
 import { enlaceWhatsapp } from "../../../lib/whatsapp";
 import { cargadorDe } from "../../../plantillas";
 import { obtenerAjustes } from "../../../servidor/ajustes/consultas";
 import { obtenerRegaloPublico } from "../../../servidor/regalos/consultas";
+import { listarFotos } from "../../../servidor/regalos/fotos";
 import "../../../estilos/regalo.css";
 
 // Cada visita lee el estado real (publicado, vencido, editado hace un momento): sin caché.
@@ -83,14 +85,25 @@ export default async function PaginaRegalo({ params }: Parametros) {
     );
   }
 
+  if (regalo.estado === "pregunta") {
+    return (
+      <main id="contenido" className="regalo">
+        <PreguntaSecreta codigo={codigo} pregunta={regalo.pregunta} />
+      </main>
+    );
+  }
+
   const cargar = cargadorDe(regalo.plantilla);
   if (!cargar) return <Aviso {...PREPARANDO} />;
-  const { default: Plantilla } = await cargar();
+  const [{ default: Plantilla }, fotos] = await Promise.all([
+    cargar(),
+    listarFotos(regalo.regaloId),
+  ]);
 
   return (
     <main id="contenido" className="regalo">
-      <AbrirRegalo codigo={codigo} para={regalo.datos.para ?? ""}>
-        <Plantilla datos={regalo.datos} modo="regalo" />
+      <AbrirRegalo codigo={codigo} para={regalo.datos.para ?? ""} musica={regalo.musica}>
+        <Plantilla datos={regalo.datos} modo="regalo" fotos={fotos.map((f) => f.url)} />
         <footer className="regalo__pie">
           Hecho con 🎈 ilusia · <Link href="/">Crea el tuyo</Link>
         </footer>

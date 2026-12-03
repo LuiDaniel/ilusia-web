@@ -62,6 +62,7 @@
   cursor: pointer;
   translate: -50% -50%;
   touch-action: none;
+  white-space: nowrap;
 }
 
 .botonSi {
@@ -124,6 +125,27 @@
 .firma {
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+/* Fotos (plan Plus): aparecen con el «sí». */
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28cqi), 1fr));
+  gap: 3cqi;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid #fff4f7;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
 }
 
 .lluvia {

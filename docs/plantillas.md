@@ -85,6 +85,7 @@ Cada plantilla nueva se agrega a `plantillas/index.ts` en tres lugares (así que
 Detalles aprendidos con las dos primeras:
 - **Tamaños con `cqi`** (ancho del contenedor) para que se vea igual en el teléfono del editor y a pantalla completa. Ojo: las unidades `cqi` del propio elemento con `container-type` miden la ventana, por eso el `padding` de `.lienzo` va en `%`.
 - `valorParaMostrar(datos, config, clave, modo)`: en **demo** completa todo con el ejemplo; en el **editor** solo los campos requeridos (un opcional vacío no saldrá en el regalo); en el **regalo**, nunca.
+- **Fotos (Plus):** la plantilla recibe `fotos` (direcciones firmadas, en orden) y decide cómo mostrarlas (polaroids en Flores amarillas, cuadrícula tras el «sí»). La música y la pregunta secreta las maneja la página del regalo, no la plantilla.
 - `"use client"` solo si la plantilla es interactiva (el «No» que se escapa); Flores amarillas es un Server Component.
 
 Se cargan con `import()` dinámico: quien abre un regalo **solo descarga el código de esa plantilla**, no el de las 50.

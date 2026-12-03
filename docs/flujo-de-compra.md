@@ -65,9 +65,9 @@ Cuando las ventas crezcan (por ejemplo, antes de un San Valentín o un Día de l
 - **Arriba o a la izquierda:** el formulario con los campos que define la plantilla (nombres, mensaje, fecha…).
 - **Abajo o a la derecha:** **vista previa en vivo**: cada letra que escribe se ve en la animación.
 - **Guardado automático** mientras escribe (borrador).
-- **Solo en el nivel Plus:**
-  - Subir fotos (se comprimen antes de subir; la plantilla define cuántas).
-  - Elegir música de la biblioteca o pegar un link de YouTube/Spotify.
+- **Solo en el nivel Plus** (lo que permite cada nivel sale de `niveles.limites`):
+  - Subir fotos (se achican y comprimen en el celular antes de subir; hasta `limites.fotos`).
+  - Pegar un link de YouTube/Spotify (la biblioteca propia llega cuando haya canciones libres de derechos).
   - Poner una **pregunta secreta** con su respuesta.
 - Botón **"Publicar"**, que muestra:
   - El link del regalo: `ilusia…/para/k7x2mq9f`.

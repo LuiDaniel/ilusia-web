@@ -51,6 +51,12 @@
     {
       "binding": "NEXT_INC_CACHE_KV",
       "id": "eeb77333b3bf44e88cfb47a624d6894d"
+    },
+    // Fotos de los regalos Plus mientras no haya R2 (decisión 26). Comparte con la caché el
+    // límite gratis de 1 000 escrituras al día.
+    {
+      "binding": "MEDIOS_KV",
+      "id": "90c44596f5a14f50b604759fa575d1ef"
     }
   ],
   // ─── R2: PREPARADO, DESACTIVADO (requiere activar R2 en Cloudflare) ───
@@ -81,10 +87,11 @@
       }
     }
   ],
-  // Cada hora: cancela pedidos sin pagar vencidos y vence regalos Básico (tareas/vencerPedidos.ts).
-  // El plan gratis permite 5 crons por cuenta.
+  // En UTC. Cada hora: vence pedidos sin pagar y regalos (tareas/vencerPedidos.ts).
+  // 08:00 UTC (03:00 Lima): ventas, métricas y limpieza (tareas/diarias.ts).
+  // custom-worker.ts elige la tarea según el cron. El plan gratis permite 5 crons por cuenta.
   "triggers": {
-    "crons": ["0 * * * *"]
+    "crons": ["0 * * * *", "0 8 * * *"]
   },
   // Cloudflare Access (Zero Trust) no se configura aquí: se crea en el panel de Cloudflare
   // y el Worker lo verifica con los secretos ACCESS_TEAM_DOMAIN y ACCESS_AUD (fase 2).
@@ -124,6 +131,10 @@
         {
           "binding": "NEXT_INC_CACHE_KV",
           "id": "e3f59805d2a74ec8b2aa5c3c0a2222a4"
+        },
+        {
+          "binding": "MEDIOS_KV",
+          "id": "be0e5a4473824a2aa00cdbdf12aee81a"
         }
       ],
       // "r2_buckets": [ ...mismos buckets de arriba (R2 PREPARADO, DESACTIVADO)... ],

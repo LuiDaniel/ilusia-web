@@ -51,7 +51,7 @@ function Flor({
 }
 
 /** Ramo de flores amarillas que florece y revela el mensaje (docs/plantillas.md). */
-export default function FloresAmarillas({ datos, modo }: PropsPlantilla) {
+export default function FloresAmarillas({ datos, modo, fotos = [] }: PropsPlantilla) {
   const ver = (clave: string) => valorParaMostrar(datos, config, clave, modo);
   const para = ver("para");
   const de = ver("de");
@@ -98,6 +98,18 @@ export default function FloresAmarillas({ datos, modo }: PropsPlantilla) {
             {de && <>Con cariño, {de}</>}
             {fecha && <span className={e.fecha}>{fecha}</span>}
           </p>
+        )}
+        {fotos.length > 0 && (
+          <ul className={e.fotos} aria-label="Fotos">
+            {fotos.map((url, i) => {
+              const estilo: ConRetraso = { "--d": `${3.8 + i * 0.25}s` };
+              return (
+                <li key={url} className={e.polaroid} style={estilo}>
+                  <img src={url} alt={`Foto ${i + 1}`} loading="lazy" decoding="async" />
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
     </div>

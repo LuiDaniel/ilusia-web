@@ -34,7 +34,12 @@ export type ConfigPlantilla = {
 
 export type ModoPlantilla = "demo" | "editor" | "regalo";
 
-export type PropsPlantilla = { datos: DatosPlantilla; modo: ModoPlantilla };
+export type PropsPlantilla = {
+  datos: DatosPlantilla;
+  modo: ModoPlantilla;
+  /** Plan Plus: direcciones de las fotos, en orden (vacío si no hay). */
+  fotos?: readonly string[];
+};
 
 const MAXIMO_TEXTO_POR_DEFECTO = 60;
 const MAXIMO_TEXTO_LARGO_POR_DEFECTO = 400;
@@ -112,6 +117,20 @@ export function datosGuardados(config: ConfigPlantilla, guardado: unknown): Dato
     datos[campo.clave] = typeof valor === "string" ? valor : "";
   }
   return datos;
+}
+
+/**
+ * Datos con los que arranca el editor: una lista desplegable obligatoria sin valor toma su primera
+ * opción (es lo que la pantalla muestra elegido; sin esto se guardaría vacía).
+ */
+export function datosIniciales(config: ConfigPlantilla, datos: DatosPlantilla): DatosPlantilla {
+  const resultado = { ...datos };
+  for (const campo of config.campos) {
+    if (campo.tipo === "opcion" && campo.requerido && !resultado[campo.clave]) {
+      resultado[campo.clave] = campo.opciones?.[0] ?? "";
+    }
+  }
+  return resultado;
 }
 
 /**

@@ -1,16 +1,18 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { Musica } from "../../lib/musica";
 import { registrarApertura } from "../../servidor/regalos/accionesPublicas";
+import { Reproductor } from "./Reproductor";
 
-type Props = { codigo: string; para: string; children: ReactNode };
+type Props = { codigo: string; para: string; musica: Musica | null; children: ReactNode };
 
 /**
  * Pantalla «Toca para abrir» (docs/flujo-de-compra.md §3.5): un sobre que se abre al tocarlo.
  * La plantilla recién se monta al abrir, así su animación empieza en ese momento.
  * Cuenta la apertura una sola vez por pestaña.
  */
-export function AbrirRegalo({ codigo, para, children }: Props) {
+export function AbrirRegalo({ codigo, para, musica, children }: Props) {
   const [abierto, setAbierto] = useState(false);
   const regalo = useRef<HTMLDivElement>(null);
 
@@ -34,6 +36,7 @@ export function AbrirRegalo({ codigo, para, children }: Props) {
     return (
       <div ref={regalo} tabIndex={-1} className="regalo__contenido">
         {children}
+        {musica && <Reproductor musica={musica} />}
       </div>
     );
   }

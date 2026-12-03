@@ -39,7 +39,7 @@ const LINK_INVALIDO =
  * Guarda el regalo desde el editor del comprador (docs/flujo-de-compra.md §3.4).
  * - Borrador: acepta campos a medias (guardado automático).
  * - Publicar: exige los campos requeridos, deja el regalo en línea y el pedido en «publicado».
- *   La vigencia del nivel Básico empieza a contar en la PRIMERA publicación; Plus no vence.
+ *   La vigencia (si el nivel vence) empieza a contar en la PRIMERA publicación.
  * Quien edita no es un administrador: no se escribe en `auditoria`.
  */
 export async function guardarRegalo(entrada: unknown): Promise<ResultadoEditor> {
@@ -104,7 +104,9 @@ export async function guardarRegalo(entrada: unknown): Promise<ResultadoEditor> 
     }
 
     let venceEn = regalo.venceEn;
-    if (!regalo.publicadoEn && regalo.nivel === "basico") {
+    // Si vence lo dice el nivel (`limites.dias_vigencia`: null = permanente); cuántos días,
+    // Ajustes (editable en el panel).
+    if (!regalo.publicadoEn && regalo.limites.dias_vigencia !== null) {
       const { diasVigenciaBasico } = await obtenerAjustes();
       venceEn = new Date(sumarDias(ahora.getTime(), diasVigenciaBasico));
     }

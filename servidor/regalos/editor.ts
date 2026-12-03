@@ -1,6 +1,6 @@
 import "server-only";
 import { and, eq, inArray } from "drizzle-orm";
-import { pedidos, productos, regalos } from "../../db/esquema";
+import { type LimitesNivel, niveles, pedidos, productos, regalos } from "../../db/esquema";
 import { esTokenValido } from "../../lib/codigos";
 import { hashToken } from "../../lib/hash";
 import type { EstadoPedido } from "../../lib/pedidos";
@@ -24,6 +24,12 @@ export type RegaloDelEditor = {
   venceEn: Date | null;
   vecesAbierto: number;
   abiertoPrimeraVezEn: Date | null;
+  musica: Record<string, string> | null;
+  pregunta: string | null;
+  /** Hay una respuesta guardada (la respuesta en sí nunca sale de la base). */
+  tieneRespuesta: boolean;
+  /** Lo que permite su nivel (`niveles.limites`). */
+  limites: LimitesNivel;
 };
 
 /**
@@ -50,11 +56,18 @@ export async function regaloPorToken(token: string): Promise<RegaloDelEditor | n
       venceEn: regalos.venceEn,
       vecesAbierto: regalos.vecesAbierto,
       abiertoPrimeraVezEn: regalos.abiertoPrimeraVezEn,
+      musica: regalos.musica,
+      pregunta: regalos.pregunta,
+      respuestaHash: regalos.respuestaHash,
+      limites: niveles.limites,
     })
     .from(pedidos)
     .innerJoin(regalos, eq(regalos.pedidoId, pedidos.id))
     .innerJoin(productos, eq(productos.id, pedidos.productoId))
+    .innerJoin(niveles, eq(niveles.clave, pedidos.nivel))
     .where(and(eq(pedidos.tokenEdicionHash, hash), inArray(pedidos.estado, EDITABLES)))
     .limit(1);
-  return fila ?? null;
+  if (!fila) return null;
+  const { respuestaHash, ...resto } = fila;
+  return { ...resto, tieneRespuesta: respuestaHash !== null };
 }

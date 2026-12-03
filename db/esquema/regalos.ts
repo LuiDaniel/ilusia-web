@@ -37,6 +37,8 @@ export const regalos = sqliteTable(
     /** Copiado del pedido. */
     nivel: text("nivel").notNull(),
     datos: text("datos", { mode: "json" }).$type<Record<string, unknown>>().notNull().default({}),
+    /** Plus: `{ servicio, id }` de YouTube o Spotify (lib/musica.ts). Nunca la URL pegada. */
+    musica: text("musica", { mode: "json" }).$type<Record<string, string>>(),
     pregunta: text("pregunta"),
     /** PBKDF2 (Web Crypto) de la respuesta normalizada. */
     respuestaHash: text("respuesta_hash"),

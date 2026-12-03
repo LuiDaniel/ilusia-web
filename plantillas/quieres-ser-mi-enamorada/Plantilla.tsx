@@ -6,15 +6,16 @@ import { config } from "./config";
 import e from "./Plantilla.module.css";
 
 /** Lugares a donde salta el «No» (en % de la zona de botones). */
+// x entre 22 y 78 %: así el botón (centrado en ese punto) nunca se sale de la zona.
 const LUGARES = [
-  { x: 78, y: 18 },
-  { x: 12, y: 80 },
-  { x: 82, y: 78 },
-  { x: 18, y: 14 },
-  { x: 50, y: 92 },
-  { x: 88, y: 48 },
-  { x: 8, y: 46 },
-  { x: 62, y: 8 },
+  { x: 74, y: 16 },
+  { x: 26, y: 82 },
+  { x: 76, y: 80 },
+  { x: 24, y: 14 },
+  { x: 50, y: 90 },
+  { x: 78, y: 48 },
+  { x: 22, y: 46 },
+  { x: 56, y: 10 },
 ];
 
 const TEXTOS_NO = [
@@ -32,7 +33,7 @@ type Posicion = CSSProperties & { "--x": string; "--y": string };
 type Corazon = CSSProperties & { "--i": number };
 
 /** La pregunta con el botón «No» que se escapa. Solo queda decir que sí. */
-export default function QuieresSerMiEnamorada({ datos, modo }: PropsPlantilla) {
+export default function QuieresSerMiEnamorada({ datos, modo, fotos = [] }: PropsPlantilla) {
   const ver = (clave: string) => valorParaMostrar(datos, config, clave, modo);
   const [escapes, setEscapes] = useState(0);
   const [dijoQueSi, setDijoQueSi] = useState(false);
@@ -69,6 +70,15 @@ export default function QuieresSerMiEnamorada({ datos, modo }: PropsPlantilla) {
           <p className={e.si}>¡Sí! 💖</p>
           <p className={e.mensaje}>{mensaje}</p>
           {de && <p className={e.firma}>— {de}</p>}
+          {fotos.length > 0 && (
+            <ul className={e.fotos} aria-label="Fotos">
+              {fotos.map((url, i) => (
+                <li key={url}>
+                  <img src={url} alt={`Foto ${i + 1}`} loading="lazy" decoding="async" />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ) : (
         <div className={e.pregunta}>
@@ -84,14 +94,20 @@ export default function QuieresSerMiEnamorada({ datos, modo }: PropsPlantilla) {
               className={`${e.botonNo} ${escapes > 0 ? e.suelto : ""} ${escapes >= 6 ? e.chico : ""}`}
               type="button"
               style={posicion}
+              // Una sola huida por intento: con mouse al acercarse; con el dedo al tocar;
+              // con teclado (Enter/Espacio llegan como click sin puntero, detail = 0).
               onPointerEnter={(ev) => {
                 if (ev.pointerType === "mouse") escapar();
               }}
               onPointerDown={(ev) => {
-                ev.preventDefault();
-                escapar();
+                if (ev.pointerType !== "mouse") {
+                  ev.preventDefault();
+                  escapar();
+                }
               }}
-              onClick={escapar}
+              onClick={(ev) => {
+                if (ev.detail === 0) escapar();
+              }}
             >
               {TEXTOS_NO[Math.min(escapes, TEXTOS_NO.length - 1)]}
             </button>

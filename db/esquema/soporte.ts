@@ -9,7 +9,8 @@ import {
 } from "drizzle-orm/sqlite-core";
 import { enLista, fechaMs, idTexto } from "./comunes";
 
-export const BUCKETS_MEDIO = ["publico", "privado"] as const;
+/** Dónde vive el archivo. `kv`: fotos de regalos mientras no haya R2 (decisión 26). */
+export const BUCKETS_MEDIO = ["publico", "privado", "kv"] as const;
 export const TIPOS_MIME_MEDIO = [
   "image/webp",
   "image/jpeg",
@@ -26,7 +27,7 @@ export const TIPOS_EVENTO = [
   "compartio",
 ] as const;
 
-/** Un archivo guardado en R2 (R2 se activa antes de la fase 2). */
+/** Un archivo guardado en R2 o, mientras no haya R2, en KV (fotos de regalos). */
 export const medios = sqliteTable(
   "medios",
   {

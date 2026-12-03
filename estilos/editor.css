@@ -228,3 +228,123 @@
     max-width: 240px;
   }
 }
+
+/* Columna izquierda: textos y, debajo, los extras del plan Plus. */
+.editor__columna {
+  display: grid;
+  gap: 20px;
+}
+
+.editor__subtitulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+}
+
+.editor__extras {
+  display: grid;
+  gap: 18px;
+}
+
+.editor__grupo {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.editor__grupo legend {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.editor__grupo:disabled {
+  opacity: 0.5;
+}
+
+.editor__casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.editor__casilla input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--acento);
+}
+
+.editor__musica {
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.editor__aviso-plus {
+  padding: 14px 18px;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+}
+
+/* Fotos. */
+.editor__fotos {
+  display: grid;
+  gap: 12px;
+}
+
+.editor__etiqueta-campo {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.editor__miniaturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.editor__miniaturas li {
+  display: grid;
+  gap: 6px;
+}
+
+.editor__miniaturas img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.editor__quitar-foto {
+  min-height: 36px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: none;
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.editor__quitar-foto:hover,
+.editor__quitar-foto:focus-visible {
+  color: var(--texto);
+  border-color: var(--texto-suave);
+}
+
+.editor__subir {
+  justify-self: start;
+  cursor: pointer;
+}
+
+/* El campo de archivo está oculto: el foco se ve en su botón. */
+.editor__fotos:has(#subir-fotos:focus-visible) .editor__subir {
+  outline: 3px solid var(--enlace);
+  outline-offset: 3px;
+}
