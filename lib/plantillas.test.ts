@@ -5,6 +5,7 @@ import {
   datosIniciales,
   esquemaDatosPlantilla,
   fechaLarga,
+  horaLegible,
   valorParaMostrar,
 } from "./plantillas";
 
@@ -108,5 +109,16 @@ describe("datosIniciales", () => {
     expect(datosIniciales(conOpcion, { pregunta: "" }).pregunta).toBe("a");
     expect(datosIniciales(conOpcion, { pregunta: "b" }).pregunta).toBe("b");
     expect(datosIniciales(config, { color: "" }).color).toBe("");
+  });
+});
+
+describe("horaLegible", () => {
+  it("escribe la hora con a. m. y p. m.", () => {
+    expect(horaLegible("20:30")).toBe("8:30 p. m.");
+    expect(horaLegible("00:05")).toBe("12:05 a. m.");
+    expect(horaLegible("12:00")).toBe("12:00 p. m.");
+    expect(horaLegible("09:15")).toBe("9:15 a. m.");
+    expect(horaLegible("")).toBe("");
+    expect(horaLegible("25:00")).toBe("");
   });
 });

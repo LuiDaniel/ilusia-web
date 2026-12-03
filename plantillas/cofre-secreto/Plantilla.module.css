@@ -1,0 +1,273 @@
+/* Cofre secreto: verde azulado oscuro (docs/diseno-ui.md, escenas). Tamaños con cqi. */
+
+.lienzo {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  /* En %: las unidades cqi del propio .lienzo medirían la ventana. */
+  padding: 9% 6%;
+  background:
+    radial-gradient(80% 50% at 50% 35%, #1f6f6a 0%, transparent 70%),
+    linear-gradient(180deg, #0a2426 0%, #0f3a3b 60%, #134847 100%);
+  color: #effaf7;
+  text-align: center;
+  overflow: hidden;
+}
+
+.completo {
+  min-height: 100dvh;
+}
+
+.contenido {
+  display: grid;
+  justify-items: center;
+  gap: 5cqi;
+  width: min(100%, 520px);
+}
+
+.para {
+  font-family: var(--fuente-script);
+  font-size: clamp(2.2rem, 13cqi, 4rem);
+  line-height: 1.05;
+  color: #ffd166;
+  overflow-wrap: anywhere;
+}
+
+/* El cofre: caja + tapa que gira hacia atrás al abrirse. */
+.cofre {
+  position: relative;
+  width: min(52cqi, 240px);
+  aspect-ratio: 5 / 4;
+  perspective: 600px;
+}
+
+.caja {
+  position: absolute;
+  inset: 38% 0 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px 6px 14px 14px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 12%,
+      #c98b2e 12% 18%,
+      transparent 18% 82%,
+      #c98b2e 82% 88%,
+      transparent 88%
+    ),
+    linear-gradient(180deg, #8a4b1f 0%, #6b3712 100%);
+  box-shadow: 0 16px 34px rgb(0 0 0 / 0.5);
+}
+
+.tapa {
+  position: absolute;
+  inset: 0 0 60%;
+  z-index: 2;
+  border-radius: 50% 50% 6px 6px / 70% 70% 6px 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 12%,
+      #c98b2e 12% 18%,
+      transparent 18% 82%,
+      #c98b2e 82% 88%,
+      transparent 88%
+    ),
+    linear-gradient(180deg, #a35d28 0%, #8a4b1f 100%);
+  transform-origin: bottom;
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.candado {
+  width: 22%;
+  color: #ffd166;
+  filter: drop-shadow(0 0 8px rgb(255 209 102 / 0.6));
+  animation: latir 1.4s ease-in-out infinite;
+}
+
+/* Luz que sale del cofre al abrirse. */
+.luz {
+  position: absolute;
+  inset: -40% -20% 40%;
+  background: radial-gradient(45% 60% at 50% 100%, rgb(255 225 140 / 0.85) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease-out 0.2s;
+}
+
+.abierto .tapa {
+  transform: rotateX(-110deg);
+}
+
+.abierto .luz {
+  opacity: 1;
+}
+
+.abierto .candado {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sacude {
+  animation: sacudir 0.45s ease-in-out;
+}
+
+.preguntaGrupo {
+  display: grid;
+  justify-items: center;
+  gap: 3cqi;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pregunta {
+  padding: 0;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.3rem, 6.5cqi, 2rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ayuda {
+  font-size: clamp(0.85rem, 3.6cqi, 1rem);
+  color: #a9d6cf;
+}
+
+.opciones {
+  display: grid;
+  gap: 2.5cqi;
+  width: 100%;
+}
+
+.opcion {
+  min-height: 50px;
+  padding: 10px 18px;
+  border: 2px solid rgb(239 250 247 / 0.5);
+  border-radius: 14px;
+  background: rgb(10 36 38 / 0.6);
+  color: inherit;
+  font: 600 clamp(1rem, 4.4cqi, 1.15rem) / 1.3 var(--fuente-texto);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.opcion:hover:not(:disabled) {
+  border-color: #ffd166;
+  background: rgb(255 209 102 / 0.12);
+}
+
+.opcion:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+.fallo {
+  border-style: dashed;
+  opacity: 0.55;
+  cursor: default;
+  text-decoration: line-through;
+}
+
+.no {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.aviso {
+  min-height: 1.4em;
+  font-weight: 700;
+  color: #ffd166;
+}
+
+.tesoro {
+  display: grid;
+  justify-items: center;
+  gap: 3cqi;
+  animation: aparecer 0.8s ease-out 0.4s both;
+}
+
+.exito {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.5rem, 8cqi, 2.4rem);
+  color: #ffd166;
+}
+
+.mensaje {
+  max-width: 32ch;
+  font-size: clamp(1rem, 4.6cqi, 1.25rem);
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.firma {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28cqi), 1fr));
+  gap: 3cqi;
+  width: 100%;
+  margin: 2cqi 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid #ffd166;
+  border-radius: 12px;
+}
+
+@keyframes latir {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sacudir {
+  20%,
+  60% {
+    transform: translateX(-8px) rotate(-3deg);
+  }
+  40%,
+  80% {
+    transform: translateX(8px) rotate(3deg);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candado,
+  .sacude,
+  .tesoro {
+    animation: none;
+  }
+
+  .tapa,
+  .luz {
+    transition: none;
+  }
+}

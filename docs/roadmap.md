@@ -23,6 +23,7 @@ Cada fase tiene un **objetivo**, sus **tareas** y un **criterio de salida**: no 
 - ✅ **CPU por solicitud (2 dic, `wrangler tail`)**: con las páginas dinámicas gastaba **23–69 ms** (límite gratis: 10 ms). Se pasó la tienda a **ISR bajo demanda + intercepción de caché** (decisión 21 de [arquitectura.md](arquitectura.md#211-registro-de-decisiones)): ahora **3–6 ms** por visita; solo la primera visita de cada página tras vencer (una vez por hora) cuesta 40–330 ms. Los cambios del panel se ven al instante.
 - ⏳ **Falta para cerrar la Fase 1**: la imagen Open Graph de 1200 × 630.
 - ✅ **Fase 3, parte de código, terminada** (2 dic): pedido en línea con Turnstile, página de pago, panel de **Pedidos** (confirmar pago, links, cancelar, reembolsar, pedido manual), **Clientes**, **Resumen** con ventas, datos de pago en Ajustes, sistema de plantillas con **Flores amarillas** y **¿Quieres ser mi enamorada?**, regalo `/para/[codigo]` con «Toca para abrir» y contador, editor `/editar/[token]` y cron horario de vencimientos. Probado en local (unitarias + E2E del flujo 2).
+- ✅ **Fase 5, en curso** (2 dic): las cuatro plantillas de San Valentín (**Carta en sobre**, **Mesversario**, **Invitación al cine**, **Cofre secreto**) las páginas legales (privacidad, términos y reembolsos, editables en el panel) y el borrado de datos personales de un cliente desde **Clientes**. De paso se arregló la búsqueda de Clientes, que fallaba en el Worker (`ESCAPE` mal escrito). Faltan las tareas que no son de código (dominio, campaña, restauración, celulares reales).
 - ✅ **Fase 4, parte de código, terminada** (2 dic): fotos del plan Plus (en KV), música por enlace, pregunta secreta, límites por nivel, crons diarios y E2E del flujo 3. La biblioteca de música propia espera archivos libres de derechos.
 - ⏳ **Falta para vender en producción**: cargar con `wrangler secret put` `HASH_PIMIENTA`, `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY` (sin ellos el pedido en línea queda apagado y la ficha ofrece solo WhatsApp), el login del panel y los datos de Yape/Plin en Ajustes.
 
@@ -137,9 +138,10 @@ Preparado en la configuración pero **desactivado**. Activar **antes de la Fase 
 
 **Objetivo:** vender.
 
-- [ ] Plantillas: **Carta en sobre**, **Mesversario**, **Invitación al cine**, **Cofre secreto**
-- [ ] Campaña "San Valentín 2027" cargada en el panel
-- [ ] Páginas legales: privacidad, términos y reembolsos
+- [x] Plantillas: **Carta en sobre**, **Mesversario**, **Invitación al cine**, **Cofre secreto** (con E2E de punta a punta; falta probarlas en celulares reales)
+- [ ] Campaña "San Valentín 2027" cargada en el panel (lo haces tú en /admin/campanas; la semilla ya trae una de ejemplo)
+- [x] Panel: **borrar los datos personales** de un cliente a su pedido (lo promete la política de privacidad)
+- [x] Páginas legales: privacidad, términos y reembolsos (`/legal/...`, editables en **Contenido**; conviene que las revise un abogado o contador)
 - [ ] Dominio `ilusia.pe` + `medios.ilusia.pe` + Access en el dominio final
 - [ ] Workers Paid activado si el tamaño o el CPU lo requieren (ver [infraestructura.md](infraestructura.md#107-costos-y-límites))
 - [ ] Prueba de restauración de la base de datos

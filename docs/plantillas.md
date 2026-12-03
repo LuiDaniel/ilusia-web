@@ -88,6 +88,15 @@ Detalles aprendidos con las dos primeras:
 - **Fotos (Plus):** la plantilla recibe `fotos` (direcciones firmadas, en orden) y decide cómo mostrarlas (polaroids en Flores amarillas, cuadrícula tras el «sí»). La música y la pregunta secreta las maneja la página del regalo, no la plantilla.
 - `"use client"` solo si la plantilla es interactiva (el «No» que se escapa); Flores amarillas es un Server Component.
 
+Plantillas de la fase 5 (San Valentín):
+
+| Plantilla | Qué hace | Detalles |
+|---|---|---|
+| **Carta en sobre** | El sobre se abre, la carta sale y se escribe sola | Máx. ~9 s de escritura; botón «Ver la carta completa». En el editor la vista previa no se «escribe»: sigue lo que se teclea. Los lectores de pantalla reciben la carta entera. |
+| **Mesversario** | Contador en vivo de días, meses y horas juntos; fotos en línea de tiempo | Cuenta en hora de Lima con `lib/juntos.ts` (del 31 de enero al 28 de febrero es un mes). La hora se toma en el navegador para no desajustar la hidratación. El día que se cumple dice «¡Feliz mesversario número N!» (cada 12, aniversario). |
+| **Invitación al cine** | Boleto con «Acepto»; al aceptar, sello y resumen de la cita | Película como texto libre (si está vacía: «Tú eliges la película»). Sin pósters ni marcas. |
+| **Cofre secreto** | Pregunta con 2–3 opciones; la equivocada sacude el cofre, la correcta lo abre | Orden fijo calculado de los textos (`opciones.ts`), igual en servidor y navegador. Es un **juego**: la respuesta viaja al navegador (decisión 30). |
+
 Se cargan con `import()` dinámico: quien abre un regalo **solo descarga el código de esa plantilla**, no el de las 50.
 
 ## 4.2 Reglas que toda plantilla debe cumplir

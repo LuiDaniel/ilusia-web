@@ -113,7 +113,7 @@ export async function quitarFoto(regaloId: string, medioId: string): Promise<voi
       .where(and(eq(regaloMedios.regaloId, regaloId), eq(regaloMedios.medioId, medioId))),
     bd.delete(medios).where(eq(medios.id, medioId)),
   ]);
-  // Si esto falla, la limpieza diaria la borra (tareas/limpieza.ts).
+  // Si esto falla, la limpieza diaria la borra (tareas/diarias.ts).
   await (await kv()).delete(fila.clave).catch(() => undefined);
 }
 

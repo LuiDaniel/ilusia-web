@@ -20,7 +20,7 @@ export default async function ContenidoAdmin() {
     <>
       <EncabezadoAdmin
         titulo="Contenido"
-        descripcion="Los textos de la página de ventas. El límite de caracteres evita que un texto largo rompa el diseño. Las páginas legales llegan en la fase 5."
+        descripcion="Los textos de la página de ventas y de las páginas legales. El límite de caracteres evita que un texto largo rompa el diseño."
       />
 
       {CLAVES_CONTENIDO.map((clave: ClaveContenido) => {
@@ -45,7 +45,7 @@ export default async function ContenidoAdmin() {
                     etiqueta={`${campo.etiqueta} (máx. ${campo.maximo})`}
                     inicial={iniciales[campo.ruta]}
                     maximo={campo.maximo}
-                    filas={3}
+                    filas={campo.filas ?? 3}
                   />
                 ) : (
                   <CampoTexto

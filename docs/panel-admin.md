@@ -91,8 +91,8 @@ El panel (`/admin`) es **donde se maneja toda la tienda sin tocar código**: pro
 ### Clientes
 - Lista con total gastado, número de pedidos y último pedido.
 - Historial de pedidos de cada cliente.
-- **Fase 3 (hecho):** lista con búsqueda, pedidos, total comprado y último pedido; el nombre lleva a sus pedidos (por id: el WhatsApp no va en la dirección). Pendiente: borrar datos personales.
-- **Borrar datos personales** a pedido del cliente (los pedidos quedan anonimizados para las métricas).
+- **Fase 3 (hecho):** lista con búsqueda, pedidos, total comprado y último pedido; el nombre lleva a sus pedidos (por id: el WhatsApp no va en la dirección).
+- **Borrar datos personales** a pedido del cliente (fase 5, hecho; **solo el dueño**, con confirmación): botón «Borrar datos» en la lista (`servidor/clientes/borrar.ts`). Se **anonimiza**, no se borran ventas: el cliente queda como «Cliente borrado» sin WhatsApp, correo ni notas; sus pedidos pierden «para quién», notas y links (uno sin pagar se cancela); sus regalos quedan vacíos y despublicados, y sus fotos se borran de D1 y KV. Se conservan montos, fechas y el n.º de operación del pago. La auditoría guarda solo cantidades. Ojo: el **motivo** de una cancelación o reembolso queda en la auditoría tal como se escribió; no anotar datos personales ahí.
 
 ### Productos
 - **Lista** con miniatura de la mini demo, estado, precios, ventas 30 días y orden (arrastrar para reordenar).

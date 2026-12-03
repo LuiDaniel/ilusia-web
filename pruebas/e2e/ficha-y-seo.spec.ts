@@ -53,6 +53,7 @@ test.describe("SEO", () => {
     const xml = await respuesta.text();
     expect(xml).toContain("/p/flores-amarillas");
     expect(xml).toContain("/p/cofre-secreto");
+    expect(xml).toContain("/legal/privacidad");
   });
 
   test("robots.txt oculta lo privado", async ({ request }) => {
@@ -96,6 +97,27 @@ test.describe("API de eventos", () => {
 
   test("no permite GET", async ({ request }) => {
     expect((await request.get("/api/eventos")).status()).toBe(405);
+  });
+});
+
+test.describe("Páginas legales", () => {
+  test("el pie enlaza privacidad, términos y reembolsos, y cada una se lee", async ({ page }) => {
+    await page.goto("/");
+    const pie = page.getByRole("contentinfo");
+    for (const [enlace, titulo] of [
+      ["Privacidad", "Política de privacidad"],
+      ["Términos", "Términos y condiciones"],
+      ["Reembolsos", "Política de reembolsos"],
+    ] as const) {
+      await pie.getByRole("link", { name: enlace, exact: true }).click();
+      await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeVisible();
+      await expect(page.getByText(/Última actualización:/)).toBeVisible();
+      await expect(page.getByRole("link", { name: "Escríbenos por WhatsApp" })).toBeVisible();
+    }
+  });
+
+  test("una página legal que no existe da 404", async ({ request }) => {
+    expect((await request.get("/legal/otra-cosa")).status()).toBe(404);
   });
 });
 

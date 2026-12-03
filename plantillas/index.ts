@@ -10,7 +10,11 @@
  */
 import type { ComponentType } from "react";
 import type { ConfigPlantilla, PropsPlantilla } from "../lib/plantillas";
+import { config as configCarta } from "./carta-en-sobre/config";
+import { config as configCofre } from "./cofre-secreto/config";
 import { config as configFlores } from "./flores-amarillas/config";
+import { config as configCine } from "./invitacion-al-cine/config";
+import { config as configMesversario } from "./mesversario/config";
 import { config as configEnamorada } from "./quieres-ser-mi-enamorada/config";
 
 export type InfoPlantilla = {
@@ -27,11 +31,11 @@ export const PLANTILLAS = {
     tipo: "ligera",
     completa: true,
   },
-  "carta-en-sobre": { nombre: "Carta en sobre", tipo: "ligera", completa: false },
-  mesversario: { nombre: "Mesversario", tipo: "ligera", completa: false },
+  "carta-en-sobre": { nombre: "Carta en sobre", tipo: "ligera", completa: true },
+  mesversario: { nombre: "Mesversario", tipo: "ligera", completa: true },
   cumpleanos: { nombre: "Cumpleaños", tipo: "ligera", completa: false },
-  "invitacion-al-cine": { nombre: "Invitación al cine", tipo: "ligera", completa: false },
-  "cofre-secreto": { nombre: "Cofre secreto", tipo: "ligera", completa: false },
+  "invitacion-al-cine": { nombre: "Invitación al cine", tipo: "ligera", completa: true },
+  "cofre-secreto": { nombre: "Cofre secreto", tipo: "ligera", completa: true },
   "para-mama": { nombre: "Para mamá", tipo: "ligera", completa: false },
 } as const satisfies Record<string, InfoPlantilla>;
 
@@ -48,11 +52,19 @@ type CargadorPlantilla = () => Promise<{ default: ComponentType<PropsPlantilla> 
 export const CONFIGS: Partial<Record<ClavePlantilla, ConfigPlantilla>> = {
   "flores-amarillas": configFlores,
   "quieres-ser-mi-enamorada": configEnamorada,
+  "carta-en-sobre": configCarta,
+  mesversario: configMesversario,
+  "invitacion-al-cine": configCine,
+  "cofre-secreto": configCofre,
 };
 
 export const CARGADORES: Partial<Record<ClavePlantilla, CargadorPlantilla>> = {
   "flores-amarillas": () => import("./flores-amarillas/Plantilla"),
   "quieres-ser-mi-enamorada": () => import("./quieres-ser-mi-enamorada/Plantilla"),
+  "carta-en-sobre": () => import("./carta-en-sobre/Plantilla"),
+  mesversario: () => import("./mesversario/Plantilla"),
+  "invitacion-al-cine": () => import("./invitacion-al-cine/Plantilla"),
+  "cofre-secreto": () => import("./cofre-secreto/Plantilla"),
 };
 
 /** La config de una plantilla terminada, o null si la clave no existe o aún no está lista. */

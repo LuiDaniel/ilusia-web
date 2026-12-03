@@ -16,5 +16,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...["privacidad", "terminos", "reembolsos"].map((pagina) => ({
+      url: `${base}/legal/${pagina}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+    })),
   ];
 }

@@ -17,6 +17,15 @@ const texto = (max: number) =>
     .min(1, "Este texto no puede quedar vacío.")
     .max(max, `Máximo ${max} caracteres.`);
 
+export const MAXIMO_TEXTO_LEGAL = 12_000;
+
+/** Página legal: título, fecha de actualización y el texto (formato de lib/textoLegal.ts). */
+const paginaLegal = z.object({
+  titulo: texto(60),
+  actualizado: texto(40),
+  texto: texto(MAXIMO_TEXTO_LEGAL),
+});
+
 export const ESQUEMAS_CONTENIDO = {
   "inicio.hero.etiqueta": z.object({ texto: texto(60) }),
   "inicio.hero.titulo": z.object({
@@ -40,6 +49,9 @@ export const ESQUEMAS_CONTENIDO = {
   "inicio.vip.bajada": z.object({ texto: texto(260) }),
   "inicio.final.titulo": z.object({ texto: texto(70) }),
   "pie.lema": z.object({ texto: texto(100) }),
+  "legal.privacidad": paginaLegal,
+  "legal.terminos": paginaLegal,
+  "legal.reembolsos": paginaLegal,
 } satisfies { [K in ClaveContenido]: z.ZodType<ContenidoTienda[K]> };
 
 export const CLAVES_CONTENIDO = Object.keys(ESQUEMAS_CONTENIDO) as ClaveContenido[];

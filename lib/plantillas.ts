@@ -175,3 +175,12 @@ export function fechaLarga(fecha: string): string {
   if (!mes || dia < 1 || dia > 31) return "";
   return `${dia} de ${mes} de ${m[1]}`;
 }
+
+/** "20:30" → "8:30 p. m." (como se escribe en Perú). Vacío si no es una hora válida. */
+export function horaLegible(hora: string): string {
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(hora);
+  if (!m) return "";
+  const h = Number(m[1]);
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${m[2]} ${h < 12 ? "a. m." : "p. m."}`;
+}

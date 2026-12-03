@@ -1,0 +1,57 @@
+/* Páginas legales (/legal/[pagina]): texto largo, fácil de leer en el celular. */
+
+.legal {
+  padding-block: clamp(40px, 8vw, 80px) var(--seccion);
+}
+
+.legal__cuerpo {
+  display: grid;
+  gap: 16px;
+  max-width: 72ch;
+}
+
+.legal h1 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.legal__fecha {
+  margin-top: -8px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.legal h2 {
+  margin-top: 16px;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.15rem, 4vw, 1.35rem);
+}
+
+.legal p,
+.legal li {
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
+.legal ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+}
+
+.legal__contacto {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--vidrio);
+}
+
+.legal__contacto p {
+  color: var(--texto);
+  font-weight: 600;
+}

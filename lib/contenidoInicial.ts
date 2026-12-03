@@ -4,6 +4,8 @@
  * o no pasa la validación (así la tienda nunca queda con un hueco).
  */
 
+import { type PaginaLegal, PRIVACIDAD, REEMBOLSOS, TERMINOS } from "./textosLegales";
+
 export const ICONOS_CONTENIDO = [
   "billetera",
   "reloj",
@@ -24,6 +26,9 @@ export type ContenidoTienda = {
   "inicio.vip.bajada": { texto: string };
   "inicio.final.titulo": { texto: string };
   "pie.lema": { texto: string };
+  "legal.privacidad": PaginaLegal;
+  "legal.terminos": PaginaLegal;
+  "legal.reembolsos": PaginaLegal;
 };
 
 export type ClaveContenido = keyof ContenidoTienda;
@@ -68,4 +73,7 @@ export const CONTENIDO_INICIAL: ContenidoTienda = {
   },
   "inicio.final.titulo": { texto: "¿A quién vas a hacer sonreír hoy?" },
   "pie.lema": { texto: "Detalles que se abren con el corazón. Hecho en Perú." },
+  "legal.privacidad": PRIVACIDAD,
+  "legal.terminos": TERMINOS,
+  "legal.reembolsos": REEMBOLSOS,
 };

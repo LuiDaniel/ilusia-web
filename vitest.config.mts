@@ -7,6 +7,11 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["lib/**/*.test.ts", "servidor/**/*.test.ts", "db/**/*.test.ts"],
+    include: [
+      "lib/**/*.test.ts",
+      "servidor/**/*.test.ts",
+      "db/**/*.test.ts",
+      "plantillas/**/*.test.ts",
+    ],
   },
 });

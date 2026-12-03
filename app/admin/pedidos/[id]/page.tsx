@@ -7,6 +7,7 @@ import { CampoTexto } from "../../../../componentes/admin/CampoTexto";
 import { EncabezadoAdmin } from "../../../../componentes/admin/EncabezadoAdmin";
 import { FormularioAdmin } from "../../../../componentes/admin/FormularioAdmin";
 import { FormularioConEnlace } from "../../../../componentes/admin/pedidos/FormularioConEnlace";
+import { esClienteBorrado } from "../../../../lib/clientes";
 import { centimosASolesCampo } from "../../../../lib/dinero";
 import { formatearFechaHoraLima, formatearFechaLima } from "../../../../lib/fechas";
 import { formatearSolesCorto } from "../../../../lib/formatos";
@@ -80,17 +81,24 @@ export default async function PedidoAdmin({ params, searchParams }: Parametros) 
           </dd>
           <dt>Cliente</dt>
           <dd>
-            {p.cliente} ·{" "}
-            <a
-              href={enlaceWhatsapp(
-                p.whatsapp,
-                `Hola ${p.cliente}, te escribe Ilusia sobre tu pedido ${titulo}.`,
-              )}
-              target="_blank"
-              rel="noopener"
-            >
-              WhatsApp {formatearWhatsapp(p.whatsapp)}
-            </a>
+            {esClienteBorrado(p.whatsapp) ? (
+              // Datos borrados a pedido del cliente: no hay a quién escribir.
+              p.cliente
+            ) : (
+              <>
+                {p.cliente} ·{" "}
+                <a
+                  href={enlaceWhatsapp(
+                    p.whatsapp,
+                    `Hola ${p.cliente}, te escribe Ilusia sobre tu pedido ${titulo}.`,
+                  )}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  WhatsApp {formatearWhatsapp(p.whatsapp)}
+                </a>
+              </>
+            )}
           </dd>
           <dt>Para</dt>
           <dd>{p.nombrePara ?? "—"}</dd>

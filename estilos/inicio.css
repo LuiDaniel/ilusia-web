@@ -993,7 +993,7 @@
 }
 @media (min-width: 800px) {
   .pie .contenedor {
-    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
   }
 }
 .pie__marca {

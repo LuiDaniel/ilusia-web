@@ -11,7 +11,12 @@ export type CampoContenido = {
   etiqueta: string;
   maximo: number;
   area?: boolean;
+  /** Alto del área de texto, en líneas. */
+  filas?: number;
 };
+
+const AYUDA_LEGAL =
+  "Una línea que empieza con «## » es un subtítulo; con «- », un punto de lista. Deja una línea vacía entre párrafos. Al cambiar algo importante, actualiza la fecha.";
 
 export const TITULOS_CONTENIDO: Record<ClaveContenido, { titulo: string; ayuda: string }> = {
   "inicio.hero.etiqueta": {
@@ -35,6 +40,9 @@ export const TITULOS_CONTENIDO: Record<ClaveContenido, { titulo: string; ayuda: 
     ayuda: "La pregunta antes del campo de nombre final.",
   },
   "pie.lema": { titulo: "Pie de página · Lema", ayuda: "La frase bajo el logo del pie." },
+  "legal.privacidad": { titulo: "Legal · Privacidad", ayuda: AYUDA_LEGAL },
+  "legal.terminos": { titulo: "Legal · Términos y condiciones", ayuda: AYUDA_LEGAL },
+  "legal.reembolsos": { titulo: "Legal · Reembolsos", ayuda: AYUDA_LEGAL },
 };
 
 export function camposDe<K extends ClaveContenido>(
@@ -74,6 +82,14 @@ export function camposDe<K extends ClaveContenido>(
       return [{ ruta: "texto", etiqueta: "Texto", maximo: 70 }];
     case "pie.lema":
       return [{ ruta: "texto", etiqueta: "Texto", maximo: 100 }];
+    case "legal.privacidad":
+    case "legal.terminos":
+    case "legal.reembolsos":
+      return [
+        { ruta: "titulo", etiqueta: "Título", maximo: 60 },
+        { ruta: "actualizado", etiqueta: "Última actualización", maximo: 40 },
+        { ruta: "texto", etiqueta: "Texto", maximo: 12_000, area: true, filas: 18 },
+      ];
     default:
       return [];
   }

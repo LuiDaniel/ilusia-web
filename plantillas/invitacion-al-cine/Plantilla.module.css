@@ -1,0 +1,300 @@
+/* Invitación al cine: negro con foco dorado (docs/diseno-ui.md, escenas). Tamaños con cqi. */
+
+.lienzo {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  /* En %: las unidades cqi del propio .lienzo medirían la ventana. */
+  padding: 9% 6%;
+  background: linear-gradient(180deg, #0b0b0f 0%, #16131c 100%);
+  color: #fbf4e4;
+  text-align: center;
+  overflow: hidden;
+}
+
+.completo {
+  min-height: 100dvh;
+}
+
+/* Haz de luz del proyector, desde arriba. */
+.foco {
+  position: absolute;
+  inset: -10% 10% 30%;
+  background: radial-gradient(50% 70% at 50% 0%, rgb(255 205 110 / 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: titilar 4s ease-in-out infinite;
+}
+
+.contenido {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5cqi;
+  width: min(100%, 520px);
+}
+
+.para {
+  font-family: var(--fuente-script);
+  font-size: clamp(2.2rem, 13cqi, 4rem);
+  line-height: 1.05;
+  color: #ffcd6e;
+  overflow-wrap: anywhere;
+}
+
+.invita {
+  margin-top: -2cqi;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.4rem, 7.5cqi, 2.4rem);
+  line-height: 1.15;
+}
+
+/* El boleto: cuerpo + talón, con muescas a los lados y un brillo que lo cruza. */
+.boleto {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffcd6e 0%, #f2a93b 100%);
+  color: #2a1a05;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+  /* Muescas redondas a la mitad de cada lado. */
+  mask:
+    radial-gradient(circle 12px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  animation: flotar 3.2s ease-in-out infinite;
+}
+
+.boleto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+  animation: brillo 3.6s ease-in-out 0.8s infinite;
+  pointer-events: none;
+}
+
+.cuerpo {
+  display: grid;
+  gap: 2.5cqi;
+  padding: 6cqi 5cqi 6cqi 7cqi;
+  text-align: left;
+}
+
+.etiqueta {
+  font-size: clamp(0.7rem, 3cqi, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.pelicula {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.25rem, 6.5cqi, 1.9rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.datos {
+  display: grid;
+  gap: 1.5cqi;
+  margin: 0;
+  font-size: clamp(0.85rem, 3.8cqi, 1rem);
+}
+
+.datos div {
+  display: flex;
+  gap: 2cqi;
+}
+
+.datos dt {
+  min-width: 4.5em;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.datos dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.talon {
+  display: grid;
+  place-items: center;
+  padding: 0 4cqi;
+  border-left: 2px dashed rgb(42 26 5 / 0.45);
+}
+
+.talon span {
+  writing-mode: vertical-rl;
+  font-size: clamp(0.75rem, 3.2cqi, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sello {
+  position: absolute;
+  top: 50%;
+  left: 46%;
+  padding: 1cqi 4cqi;
+  border: 3px solid #b3261e;
+  border-radius: 8px;
+  color: #b3261e;
+  font: 800 clamp(1.2rem, 7cqi, 2rem) / 1 var(--fuente-titulos);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  translate: -50% -50%;
+  rotate: -14deg;
+  animation: sellar 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sellado {
+  animation: none;
+}
+
+.acepto {
+  min-width: 180px;
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffcd6e;
+  color: #2a1a05;
+  font: 800 1.2rem / 1 var(--fuente-titulos);
+  box-shadow: 0 10px 30px rgb(255 205 110 / 0.35);
+  cursor: pointer;
+  animation: pulso 1.8s ease-in-out infinite;
+}
+
+.acepto:focus-visible {
+  outline: 3px solid #fbf4e4;
+  outline-offset: 4px;
+}
+
+.de {
+  font-weight: 600;
+  color: #e6d9bd;
+  overflow-wrap: anywhere;
+}
+
+.respuesta {
+  display: grid;
+  justify-items: center;
+  gap: 3cqi;
+  animation: aparecer 0.7s ease-out both;
+}
+
+.cita {
+  max-width: 30ch;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.3rem, 6.5cqi, 2rem);
+  line-height: 1.25;
+  color: #ffcd6e;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.cuando {
+  font-size: clamp(0.95rem, 4.2cqi, 1.15rem);
+}
+
+.firma {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28cqi), 1fr));
+  gap: 3cqi;
+  width: 100%;
+  margin: 2cqi 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid #ffcd6e;
+  border-radius: 12px;
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes brillo {
+  60%,
+  100% {
+    translate: 120% 0;
+  }
+}
+
+@keyframes titilar {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes pulso {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes sellar {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foco,
+  .boleto,
+  .boleto::after,
+  .acepto,
+  .sello,
+  .respuesta {
+    animation: none;
+  }
+
+  .boleto::after {
+    display: none;
+  }
+}

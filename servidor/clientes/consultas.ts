@@ -25,7 +25,7 @@ export async function listarClientes(filtros: {
   const texto = filtros.busqueda?.trim();
   if (texto) {
     const digitos = texto.replace(/\D/g, "");
-    donde = sql`(${clientes.nombre} LIKE ${patronLike(texto)} ESCAPE '\'${
+    donde = sql`(${clientes.nombre} LIKE ${patronLike(texto)} ESCAPE '\\'${
       digitos.length >= 6 ? sql` OR ${clientes.whatsapp} LIKE ${`%${digitos}%`}` : sql``
     })`;
   }

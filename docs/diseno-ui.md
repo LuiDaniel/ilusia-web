@@ -167,7 +167,7 @@ Cada producto del catálogo tiene una **mini demo hecha solo con HTML + CSS** (s
 |---|---|---|
 | Insignia «San Valentín» siempre visible en la carta | Solo mientras la campaña esté visible (desde 30 días antes) | Es una regla automática de datos reales: antes del 15 de enero no es San Valentín |
 | Banner de temporada calculado en el navegador | Calculado en el servidor desde la tabla `campanas` | Se edita desde el panel; se oculta si no hay campaña visible |
-| Enlaces a Privacidad y Términos (`#`) | No se muestran todavía | Esas páginas son de la fase 5; no se enlaza a páginas que no existen |
+| Enlaces a Privacidad y Términos (`#`) | Columna «Legal» en el pie: Privacidad, Términos y Reembolsos (`/legal/...`) | Hechas en la fase 5; el Libro de Reclamaciones llega con la formalización |
 | Pie: «Diseño de referencia: textos, precios y enlaces son provisionales» | «© año Ilusia. Hecho en Perú.» | Texto de producción |
 | TikTok e Instagram con `#` | Solo aparecen si están configurados en el panel (`ajustes.redes`) | Nada de enlaces vacíos |
 | WhatsApp con `wa.me/` sin número | Igual hasta que se configure el número en el panel | El número es dato del negocio, no del código |
@@ -179,7 +179,7 @@ Cada producto del catálogo tiene una **mini demo hecha solo con HTML + CSS** (s
 ## 7.8 Pendientes antes de lanzar
 
 - [ ] Número real de WhatsApp en todos los enlaces (`wa.me/51…`).
-- [ ] Enlaces reales de TikTok, Instagram, Política de privacidad y Términos.
+- [ ] Enlaces reales de TikTok e Instagram (Privacidad, Términos y Reembolsos ya están, fase 5).
 - [ ] Precios finales (hoy son los referenciales).
 - [ ] Proyectos VIP reales (con permiso) en la tira de película.
 - [ ] Imagen para compartir en redes (Open Graph).

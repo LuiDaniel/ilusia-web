@@ -2,8 +2,8 @@ import { enlaceWhatsapp, MENSAJE_GENERAL } from "../../lib/whatsapp";
 import { LogoSvg } from "./LogoSvg";
 
 /**
- * Pie de página. Los enlaces legales (privacidad, términos, reembolsos) y el Libro de
- * Reclamaciones se agregan cuando existan sus páginas (fase 5 y fase 6).
+ * Pie de página, con los enlaces legales. El Libro de Reclamaciones se agrega con la
+ * formalización (fase 6).
  */
 export function PiePagina({
   lema,
@@ -62,6 +62,20 @@ export function PiePagina({
               >
                 WhatsApp
               </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li>
+              <a href="/legal/privacidad">Privacidad</a>
+            </li>
+            <li>
+              <a href="/legal/terminos">Términos</a>
+            </li>
+            <li>
+              <a href="/legal/reembolsos">Reembolsos</a>
             </li>
           </ul>
         </div>
