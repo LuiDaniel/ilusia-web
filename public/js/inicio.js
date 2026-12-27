@@ -2,6 +2,7 @@ import { $, api, escapar, mostrarError, whatsapp } from "./comun.js";
 import { NEGOCIO } from "./config.js";
 import { carta } from "./cartas.js";
 import { categoriasDe, iconoDe, tonoDe } from "./categorias.js";
+import "./tarjeta.js";
 
 /* Animación del celular: notificación, chat, link, regalo y respuesta. */
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");

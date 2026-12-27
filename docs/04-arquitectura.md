@@ -38,6 +38,7 @@ CREATE TABLE productos (
                  CHECK (estado IN ('borrador','publicado','oculto','archivado')),
   version_actual INTEGER,                      -- vacío hasta la primera subida
   orientacion    TEXT NOT NULL DEFAULT 'vertical',  -- o 'horizontal': celular acostado y en grande
+  solo_link      INTEGER NOT NULL DEFAULT 0,  -- 1: no sale en el catálogo ni en Google
   creado_en      TEXT NOT NULL,
   actualizado_en TEXT NOT NULL
 );

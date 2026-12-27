@@ -83,6 +83,23 @@ it("el mapa del sitio lista solo lo que está a la venta", async () => {
   expect(texto).not.toContain(oculto.slug);
 });
 
+it("un producto solo con link se puede comprar, pero no sale en el catálogo ni en Google", async () => {
+  const enCatalogo = async () => JSON.parse((await ver("/api/tienda/productos")).texto).productos.some((p: any) => p.slug === "regalo");
+  expect((await api("GET", `/${producto}`)).datos.solo_link).toBe(false);
+  expect((await ver("/p/regalo")).cabeceras.get("X-Robots-Tag")).toBeNull();
+  expect((await api("PATCH", `/${producto}`, { solo_link: "si" })).estado).toBe(400);
+  expect((await api("PATCH", `/${producto}`, { solo_link: true })).datos.solo_link).toBe(true);
+  await api("PATCH", `/${producto}`, { precio: 2500 }); // otro cambio no lo toca
+  expect(await enCatalogo()).toBe(false);
+  expect((await ver("/sitemap.xml")).texto).not.toContain("/p/regalo");
+  const pagina = await ver("/p/regalo");
+  expect([pagina.estado, pagina.cabeceras.get("X-Robots-Tag")]).toEqual([200, "noindex"]);
+  await comprar();
+  await api("PATCH", `/${producto}`, { solo_link: false });
+  expect(await enCatalogo()).toBe(true);
+  expect((await api("POST", "", { nombre: "Privado", solo_link: true })).datos.solo_link).toBe(true);
+});
+
 it("el link de un regalo lleva imagen al compartirlo y no sale en Google", async () => {
   const { id, codigo } = await comprar();
   await api("POST", `pedidos/${id}/confirmar`);

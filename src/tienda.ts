@@ -9,7 +9,7 @@ import { leerVersion, mostrarVersion, type Version } from "./versiones";
 
 type EnVenta = {
   id: string; slug: string; nombre: string; descripcion: string; categorias: string;
-  precio: number; portada: string; version_actual: number; orientacion: string;
+  precio: number; portada: string; version_actual: number; orientacion: string; solo_link: number;
 };
 
 const esquemaContacto = z.object({
@@ -27,12 +27,12 @@ const tarjeta = (p: EnVenta) => ({
 /** Lo que se ve al compartir el link de un producto. */
 export async function resumenEnVenta(env: Env, slug: string) {
   const p = await env.DB.prepare("SELECT * FROM productos WHERE slug = ? AND estado = 'publicado'").bind(slug).first<EnVenta>();
-  return p && tarjeta(p);
+  return p && { ...tarjeta(p), soloLink: p.solo_link === 1 };
 }
 
-/** Todos los productos a la venta, para el mapa del sitio. */
+/** Los productos del catálogo, para el mapa del sitio. */
 export const enVentaParaMapa = async (env: Env) =>
-  (await env.DB.prepare("SELECT slug, actualizado_en FROM productos WHERE estado = 'publicado' ORDER BY creado_en DESC").all<{ slug: string; actualizado_en: string }>()).results;
+  (await env.DB.prepare("SELECT slug, actualizado_en FROM productos WHERE estado = 'publicado' AND solo_link = 0 ORDER BY creado_en DESC").all<{ slug: string; actualizado_en: string }>()).results;
 
 async function enVenta(env: Env, slug: string): Promise<{ p: EnVenta; v: Version }> {
   const p = await env.DB.prepare("SELECT * FROM productos WHERE slug = ? AND estado = 'publicado'").bind(slug).first<EnVenta>();
@@ -51,7 +51,7 @@ function codigoDePagina(v: Version, datos: Record<string, string>, slug: string)
 export const tienda = new Hono<{ Bindings: Env }>();
 
 tienda.get("/productos", async (c) => {
-  const { results } = await c.env.DB.prepare("SELECT * FROM productos WHERE estado = 'publicado' ORDER BY creado_en DESC").all<EnVenta>();
+  const { results } = await c.env.DB.prepare("SELECT * FROM productos WHERE estado = 'publicado' AND solo_link = 0 ORDER BY creado_en DESC").all<EnVenta>();
   return c.json({ productos: results.map(tarjeta) });
 });
 

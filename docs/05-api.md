@@ -17,7 +17,7 @@ Base: `/api/admin`. Envía y recibe JSON, salvo donde se indica. Todo lo de `/pr
 | `GET /productos?estado=&buscar=` | Lista. Sin `estado`, omite los archivados |
 | `POST /productos` | Crea un borrador. Solo `nombre` es obligatorio |
 | `GET /productos/:id` | Detalle con campos, archivos y `faltantes` para publicar |
-| `PATCH /productos/:id` | Cambia `nombre`, `slug`, `descripcion`, `categorias` (nombres de la lista fija de `categorias.js`, hasta 8), `precio` (en centavos) u `orientacion` (`vertical` u `horizontal`) |
+| `PATCH /productos/:id` | Cambia `nombre`, `slug`, `descripcion`, `categorias` (nombres de la lista fija de `categorias.js`, hasta 8), `precio` (en centavos), `orientacion` (`vertical` u `horizontal`) o `solo_link` (`true` o `false`) |
 | `DELETE /productos/:id` | Borra el producto y sus archivos. No se puede deshacer |
 | `POST /productos/:id/estado` `{ "estado": "publicado" }` | Publica, oculta, archiva o restaura |
 | `PUT /productos/:id/portada` | El cuerpo es la imagen: JPG, PNG o WebP, hasta 2 MB |

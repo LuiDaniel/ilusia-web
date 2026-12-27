@@ -52,6 +52,12 @@ cualquiera ──archivar──▶ archivado ──restaurar──▶ borrador
 4. **No se borra un producto con pedidos pendientes o pagados**, solo se archiva. Los demás sí se pueden borrar, con confirmación.
 5. **Si una versión nueva quita o agrega campos**, el panel muestra las diferencias antes de guardar.
 
+## Solo con link
+
+Un producto con esta casilla marcada se publica como los demás, pero no sale en el catálogo ni en Google: se abre con su link `/p/...`.
+
+Sirve para el servicio VIP: se sube la página del cliente, se pone como precio lo que falta pagar, se marca **Solo con link**, se publica y se le envía el link. No es una clave: quien reciba el link también puede abrirlo.
+
 ## Configuración de cada campo
 
 | Opción | Ejemplo |

@@ -6,7 +6,7 @@
   "send_metrics": false,
   "secrets": { "required": ["CLAVE_PANEL", "SECRETO_SESION"] },
   // Las pantallas: HTML, CSS y JavaScript.
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/regalos"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/regalos", "/vip"] },
   // Solo la dirección principal: las copias de cada versión confundirían a Google.
   "workers_dev": true,
   "preview_urls": false,

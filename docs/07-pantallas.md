@@ -6,6 +6,7 @@ Las pantallas están en `public/`: HTML, CSS y JavaScript sin compilar.
 |---|---|---|
 | `/` | `index.html` | Inicio: celular con la animación (notificación, chat, link, regalo y respuesta), los 3 regalos más nuevos y cómo funciona |
 | `/regalos`, `/regalos?categoria=X` | `regalos.html` | Catálogo completo, con filtro por categoría |
+| `/vip` | `vip.html` | Servicio VIP: páginas hechas desde cero. El formulario arma el mensaje y lo abre en WhatsApp; no guarda nada |
 | `/p/:slug` | `producto.html` | Detalle y demo |
 | `/crear/:slug` | `crear.html` | Personalizar con vista en vivo y enviar el pedido |
 | `/editar/:codigo#clave` | `editar.html` | Estado del pedido, pago, link para compartir y cambios |
@@ -19,7 +20,7 @@ Las pantallas están en `public/`: HTML, CSS y JavaScript sin compilar.
 
 ## Datos del negocio
 
-En `public/js/config.js` van la moneda, tu WhatsApp, tu RUC, dirección y correo, tus números de Yape y Plin, el titular y el QR. Lo que esté vacío no se muestra. Todo ese archivo es público: no pongas nada secreto.
+En `public/js/config.js` van la moneda, tu WhatsApp, tu RUC, dirección y correo, tus números de Yape y Plin, el titular y el QR. Lo que esté vacío no se muestra. En `vipDesde` va desde cuánto cuesta el servicio VIP; vacío, dice "Precio según tu idea". Todo ese archivo es público: no pongas nada secreto.
 
 ## Compartir y Google
 
@@ -32,10 +33,11 @@ En `public/js/config.js` van la moneda, tu WhatsApp, tu RUC, dirección y correo
 
 - **Tienda:** `public/css/tienda.css`. Los colores están al inicio, en `:root`: lila de base (`--c1` a `--c3`) y turquesa (`--a1`) solo para los botones.
 - **Animación del celular:** está en `public/js/inicio.js`. Los tiempos y el orden se cambian en `grupos`; los textos y las fotos de cada ocasión, en `OCASIONES`; los demás mensajes del chat, en `public/index.html`. No usa el nombre ni el logo de WhatsApp.
+- **Tarjeta de oro:** `public/css/vip.css` y `public/js/tarjeta.js`. Grande solo en `/vip`, donde lleva grabado el nombre que se escribe. En el inicio (debajo de los productos) y al final del catálogo va en una franja baja (`.vip.corta`), para no alejar los productos. Se inclina con el mouse o al bajar por la página. El dorado se usa solo ahí.
 - **Panel:** usa `tienda.css` y encima `public/css/panel.css`, con lo que solo tiene el panel.
 - **Logo:** una caja que se abre y un corazón que sale, en morado y coral. El dibujo está en `piezas.js` (`LOGO`) y toma el color del texto; el del corazón es `--corazon`. En `public/img/` están el icono de la pestaña, el de iPhone y la imagen que sale al compartir. La animación del inicio usa las mismas formas, en `index.html`.
 - **Piezas compartidas:** `public/js/piezas.js` tiene los iconos, la luz de la barra y el gesto con resorte. Se carga antes que la página.
-- La barra debe ser idéntica en todas las páginas de la tienda. Si cambia una, cambian todas: `index`, `regalos`, `producto`, `crear`, `editar`, `mis-pedidos`, `libro-de-reclamaciones`, `privacidad`, `condiciones` y `404`. Todas llevan abajo el link al Libro de Reclamaciones, que la ley pide siempre visible. Lo mismo con la del panel: `productos`, `producto`, `pedidos`, `pedido`, `reclamos` y `reclamo`.
+- La barra debe ser idéntica en todas las páginas de la tienda. Tiene Inicio, Regalos, VIP y Cómo funciona; en el celular VIP es una tarjetita de oro. Si cambia una, cambian todas: `index`, `regalos`, `vip`, `producto`, `crear`, `editar`, `mis-pedidos`, `libro-de-reclamaciones`, `privacidad`, `condiciones` y `404`. Todas llevan abajo el link al Libro de Reclamaciones, que la ley pide siempre visible. Lo mismo con la del panel: `productos`, `producto`, `pedidos`, `pedido`, `reclamos` y `reclamo`.
 - Las categorías son una lista fija en `public/js/categorias.js`, cada una con su icono de `piezas.js`. En el panel solo se marcan. La tienda muestra las que tienen al menos un regalo publicado.
 - Cada producto es vertical u horizontal (se elige en el panel). El horizontal se muestra en un celular acostado y en grande, con la información debajo. Los estilos están al final de `tienda.css`.
 - Los archivos JavaScript usan los `id` y los `data-` del HTML: se pueden mover, pero no quitar.

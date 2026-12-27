@@ -37,7 +37,7 @@ const pantalla = (archivo: string) => async (c: Context<{ Bindings: Env }>) => {
   const r = await c.env.ASSETS.fetch(new URL(archivo, c.req.url));
   return new Response(r.body, r);
 };
-// Estas dos pasan por aquí gracias a "run_worker_first" en wrangler.jsonc; el resto de public/ se sirve directo.
+// Estas, menos /p, pasan por aquí gracias a "run_worker_first" en wrangler.jsonc; el resto de public/ se sirve directo.
 app.get("/", async (c) => {
   const { origin } = new URL(c.req.url);
   return conTarjeta(c, await pantalla("/")(c), {
@@ -53,9 +53,14 @@ app.get("/regalos", async (c) => conTarjeta(c, await pantalla("/regalos")(c), {
   titulo: "Regalos digitales e invitaciones personalizadas · Ilusia",
   descripcion: "Elige un regalo digital, ponle su nombre, sus fotos y tus palabras, y envíalo por WhatsApp con su propio link.",
 }));
+app.get("/vip", async (c) => conTarjeta(c, await pantalla("/vip")(c), {
+  titulo: "Servicio VIP: una página web hecha solo para esa persona · Ilusia", nombre: "Una página que nadie más tendrá",
+  descripcion: "Cuéntanos tu idea y la diseñamos desde cero: un regalo digital o una invitación única, con su propio link.",
+}));
 app.get("/p/:slug", async (c) => {
   const [r, p] = await Promise.all([pantalla("/producto")(c), resumenEnVenta(c.env, c.req.param("slug"))]);
-  if (!p) { r.headers.set("X-Robots-Tag", "noindex"); return r; }
+  if (!p || p.soloLink) r.headers.set("X-Robots-Tag", "noindex");
+  if (!p) return r;
   const { origin, pathname } = new URL(c.req.url);
   const descripcion = p.descripcion || `${p.nombre}: personalízalo con tus datos y envíalo por WhatsApp con su propio link.`;
   return conTarjeta(c, r, {

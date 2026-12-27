@@ -8,6 +8,8 @@ export const NEGOCIO = {
   direccion: "",      // tu dirección para reclamos: la verá todo el mundo
   correo: "",         // el correo donde atiendes a tus clientes
 
+  vipDesde: "",       // servicio VIP: desde cuánto, por ejemplo "150". Vacío: "Precio según tu idea"
+
   // Pago: lo ve cada cliente después de hacer su pedido.
   yape: "974624763",           // tu número de Yape, 9 cifras
   plin: "",           // tu número de Plin, 9 cifras. Si es el mismo, repítelo

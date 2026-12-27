@@ -67,7 +67,7 @@ buscadores.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\n\nSitemap:
 buscadores.get("/sitemap.xml", async (c) => {
   const { origin } = new URL(c.req.url);
   const paginas = [
-    { ruta: "/" }, { ruta: "/regalos" },
+    { ruta: "/" }, { ruta: "/regalos" }, { ruta: "/vip" },
     ...(await enVentaParaMapa(c.env)).map((p) => ({ ruta: `/p/${encodeURIComponent(p.slug)}`, fecha: p.actualizado_en.slice(0, 10) })),
   ] as { ruta: string; fecha?: string }[];
   const urls = paginas.map((p) => `<url><loc>${escapar(origin + p.ruta)}</loc>${p.fecha ? `<lastmod>${p.fecha}</lastmod>` : ""}</url>`);

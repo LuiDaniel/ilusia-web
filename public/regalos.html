@@ -8,6 +8,7 @@
   <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/icono-180.png">
   <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/vip.css">
   <link rel="expect" href="#barra" blocking="render">
 </head>
 <body>
@@ -17,6 +18,7 @@
     <nav aria-label="Principal">
       <a href="/"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
       <a href="/regalos" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a class="opcion-vip" href="/vip"><svg class="ico" aria-hidden="true"><use href="#i-corona"/></svg><span>VIP</span></a>
       <a href="/#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
       <i class="luz" aria-hidden="true"></i>
     </nav>
@@ -31,6 +33,13 @@
     <div class="filtros vidrio cuadros" id="filtros" role="group" aria-label="Categorías" hidden></div>
     <ul class="rejilla" id="lista"></ul>
     <div class="vacio" id="vacio" hidden><h2 style="font-size:1.5rem;letter-spacing:-.02em">Estamos preparando los primeros regalos</h2><p>Vuelve pronto para verlos.</p></div>
+    <section class="vip corta" aria-labelledby="vip-titulo">
+      <div class="vip-texto"><h2 id="vip-titulo">¿Imaginas algo distinto?</h2><p>Servicio VIP: la creamos desde cero con tu idea.</p>
+        <div class="vip-accion"><a class="boton oro todo" href="/vip">Quiero la mía<svg class="ico" aria-hidden="true"><use href="#i-sigue"/></svg></a><span data-vip-precio>Precio según tu idea</span></div></div>
+      <div class="vip-escena" aria-hidden="true"><div class="tarjeta-oro">
+        <span class="marca"><svg class="emblema"><use href="#i-logo"/></svg>Ilusia</span><span class="rango">VIP</span>
+        <span class="duena">Página hecha solo para<b>Alguien único</b></span></div></div>
+    </section>
   </main>
   <footer><nav class="legales" aria-label="Información legal"><a href="/libro-de-reclamaciones"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones</a><a href="/condiciones">Condiciones</a><a href="/privacidad">Privacidad</a></nav></footer>
   <script type="module" src="/js/regalos.js"></script>

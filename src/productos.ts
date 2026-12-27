@@ -23,7 +23,7 @@ type Producto = {
   id: string; slug: string; nombre: string; descripcion: string;
   categorias: string; // JSON
   precio: number | null; portada: string | null; estado: Estado; version_actual: number | null;
-  orientacion: "vertical" | "horizontal"; creado_en: string; actualizado_en: string;
+  orientacion: "vertical" | "horizontal"; solo_link: 0 | 1; creado_en: string; actualizado_en: string;
 };
 
 /* ---------- Validación ---------- */
@@ -37,6 +37,7 @@ const esquemaDatos = z.object({
     .transform((lista) => [...new Set(lista)]).refine((lista) => lista.length <= 8, "Un producto admite hasta 8 categorías."),
   precio: z.int("El precio va en centavos, sin decimales.").min(0, "El precio no puede ser negativo.").max(99_999_999, "El precio es demasiado alto.").nullable(),
   orientacion: z.enum(["vertical", "horizontal"], "Elige vertical u horizontal."),
+  solo_link: z.boolean("Indica si se ve solo con el link."),
 });
 const esquemaCrear = esquemaDatos.partial().required({ nombre: true });
 const esquemaEditar = esquemaDatos.partial();
@@ -63,7 +64,7 @@ function faltantes(p: Producto): string[] {
   return f;
 }
 
-const resumen = ({ portada, categorias, ...p }: Producto) => ({ ...p, categorias: JSON.parse(categorias) as string[], portada: portada && `/portadas/${p.id}/${portada}` });
+const resumen = ({ portada, categorias, solo_link, ...p }: Producto) => ({ ...p, solo_link: solo_link === 1, categorias: JSON.parse(categorias) as string[], portada: portada && `/portadas/${p.id}/${portada}` });
 
 async function detalle(env: Env, id: string) {
   const p = await buscar(env, id);
@@ -99,9 +100,9 @@ productos.post("/", async (c) => {
   // Si el slug salió del nombre y ya existe, se prueba con -2, -3...
   for (let n = 1; ; n++) {
     try {
-      await c.env.DB.prepare(`INSERT INTO productos (id, slug, nombre, descripcion, categorias, precio, creado_en, actualizado_en, orientacion)
-        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7, ?8)`)
-        .bind(id, n === 1 ? base : `${base}-${n}`, datos.nombre, datos.descripcion ?? "", JSON.stringify(datos.categorias ?? []), datos.precio ?? null, ahora, datos.orientacion ?? "vertical").run();
+      await c.env.DB.prepare(`INSERT INTO productos (id, slug, nombre, descripcion, categorias, precio, creado_en, actualizado_en, orientacion, solo_link)
+        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7, ?8, ?9)`)
+        .bind(id, n === 1 ? base : `${base}-${n}`, datos.nombre, datos.descripcion ?? "", JSON.stringify(datos.categorias ?? []), datos.precio ?? null, ahora, datos.orientacion ?? "vertical", Number(datos.solo_link ?? false)).run();
       break;
     } catch (e) {
       if (!esRepetido(e)) throw e;
@@ -114,14 +115,14 @@ productos.post("/", async (c) => {
 productos.get("/:id", async (c) => c.json(await detalle(c.env, c.req.param("id"))));
 
 productos.patch("/:id", async (c) => {
-  const { categorias, ...cambios } = validar(esquemaEditar, await leerJson(c.req));
-  const p = { ...(await buscar(c.env, c.req.param("id"))), ...cambios, ...(categorias && { categorias: JSON.stringify(categorias) }) };
+  const { categorias, solo_link, ...cambios } = validar(esquemaEditar, await leerJson(c.req));
+  const p = { ...(await buscar(c.env, c.req.param("id"))), ...cambios, ...(categorias && { categorias: JSON.stringify(categorias) }), ...(solo_link !== undefined && { solo_link: Number(solo_link) }) };
   if (p.estado === "publicado" && p.precio === null) {
     throw new ErrorPanel(409, "incompleto", "Un producto publicado necesita precio. Ocúltalo primero.");
   }
   try {
-    await c.env.DB.prepare(`UPDATE productos SET slug = ?, nombre = ?, descripcion = ?, categorias = ?, precio = ?, orientacion = ?, actualizado_en = ? WHERE id = ?`)
-      .bind(p.slug, p.nombre, p.descripcion, p.categorias, p.precio, p.orientacion, new Date().toISOString(), p.id).run();
+    await c.env.DB.prepare(`UPDATE productos SET slug = ?, nombre = ?, descripcion = ?, categorias = ?, precio = ?, orientacion = ?, solo_link = ?, actualizado_en = ? WHERE id = ?`)
+      .bind(p.slug, p.nombre, p.descripcion, p.categorias, p.precio, p.orientacion, p.solo_link, new Date().toISOString(), p.id).run();
   } catch (e) {
     throw esRepetido(e) ? slugRepetido() : e;
   }

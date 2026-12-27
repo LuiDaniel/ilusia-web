@@ -5,7 +5,7 @@ const ficha = (p) => `<li class="ficha">
   <div class="foto-ficha">${p.portada ? `<img src="${escapar(p.portada)}" alt="" loading="lazy">` : `<span class="sin-portada">${icono("foto")}Sin portada</span>`}</div>
   <span class="estado ${p.estado}">${NOMBRE_ESTADO[p.estado]}</span>
   <div class="texto"><h2><a href="/admin/productos/${p.id}">${escapar(p.nombre)}</a></h2><p>${precio(p.precio)}</p></div>
-  <p class="pie">${escapar(p.categorias.join(", ") || "Sin categoría")}</p></li>`;
+  <p class="pie">${p.solo_link ? "Solo con link" : escapar(p.categorias.join(", ") || "Sin categoría")}</p></li>`;
 
 let ultima = 0;
 async function cargar() {

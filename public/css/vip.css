@@ -1,0 +1,112 @@
+/* Servicio VIP: la tarjeta de oro y lo que la rodea. El dorado es solo de aquí. */
+/* --gx y --gy van de -1 a 1 y los mueve tarjeta.js: inclinan la tarjeta y corren el brillo a la vez. */
+@property --gx { syntax: "<number>"; inherits: true; initial-value: -.35; }
+@property --gy { syntax: "<number>"; inherits: true; initial-value: .1; }
+
+.vip { --tinta: #f7f1e3; --suave: #d6cddd; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: 8px; padding: clamp(40px, 5vw, 64px) clamp(28px, 5vw, 68px); border-radius: 44px; color: var(--tinta);
+  background: radial-gradient(60% 130% at 84% 40%, rgb(146 116 222 / .6), transparent 72%), linear-gradient(140deg, #3d3163, #241c3d 70%);
+  box-shadow: inset 0 0 0 1px rgb(240 214 150 / .34), 0 34px 70px -30px rgb(33 26 52 / .75); }
+.vip :is(h1, h2) { font-size: clamp(2.125rem, 4.2vw, 3.375rem); line-height: 1.05; letter-spacing: -.035em; }
+.vip-texto > p { max-width: 38ch; margin-top: 16px; font-size: 1.1875rem; color: var(--suave); }
+.vip-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; color: var(--suave); }
+.boton.oro { background: linear-gradient(#ffe88f, #fcc02e); color: #2b1e05; box-shadow: inset 0 1px 0 rgb(255 255 255 / .7); transition: transform .25s cubic-bezier(.2, .9, .3, 1), filter .15s; }
+.boton.oro:hover { filter: brightness(1.06); }
+.vip :focus-visible { outline-color: #f6e6b8; }
+
+.vip-escena { position: relative; z-index: -1; perspective: 1100px; transition: --gx .5s cubic-bezier(.2, .8, .3, 1), --gy .5s cubic-bezier(.2, .8, .3, 1); }
+.tarjeta-oro { container-type: inline-size; position: relative; aspect-ratio: 1.586; overflow: hidden; border-radius: 22px; color: #3a2806;
+  background:
+    radial-gradient(90% 120% at 12% 0, rgb(255 250 214 / .75), transparent 60%),
+    linear-gradient(118deg, #f0ad1c, #ffdc62 24%, #f9bd2b 42%, #fff0a8 58%, #fcc433 74%, #e79a10);
+  box-shadow: inset 0 0 0 1px rgb(255 246 214 / .65), 0 1px 0 #c98309, 0 2px 0 #b47206, 0 3px 0 #9c6104, calc(var(--gx) * -22px) calc(34px + var(--gy) * 10px) 54px -14px rgb(0 0 0 / .62);
+  transform: rotateY(calc(var(--gx) * 15deg)) rotateX(calc(var(--gy) * -11deg)) rotateZ(-4deg); }
+/* El reflejo: cruza la tarjeta según cómo se incline. */
+.tarjeta-oro::before { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(112deg, transparent 38%, rgb(255 253 240 / .3) 45%, rgb(255 253 240 / .85) 50%, rgb(255 253 240 / .3) 55%, transparent 62%); transform: translateX(calc(var(--gx) * 44%)); }
+.tarjeta-oro::after { content: ""; position: absolute; inset: 3.2cqi; border-radius: 13px; box-shadow: inset 0 0 0 1px rgb(92 64 14 / .38); }
+.tarjeta-oro > * { position: absolute; z-index: 1; text-shadow: 0 1px 0 rgb(255 248 220 / .6); }
+.tarjeta-oro .marca { --corazon: currentColor; top: 8.2cqi; left: 8.2cqi; display: flex; align-items: center; gap: .32em; font-size: 6cqi; font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+.tarjeta-oro .rango { top: 4.6cqi; right: 7.6cqi; font-size: 17cqi; font-weight: 750; line-height: 1; letter-spacing: -.05em; }
+.tarjeta-oro .duena { left: 8.2cqi; right: 8.2cqi; bottom: 6.6cqi; font-size: 4.3cqi; font-weight: 550; line-height: 1.25; }
+.tarjeta-oro .duena b { display: block; overflow: hidden; font-size: 9cqi; font-weight: 700; letter-spacing: -.03em; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .vip-escena { --gx: -.35 !important; --gy: .1 !important; } }
+
+/* En el inicio y el catálogo toda la tarjeta lleva al servicio. */
+.vip .boton.oro.todo::after { content: ""; position: absolute; inset: 0; border-radius: 44px; }
+.vip .boton.oro.todo:focus-visible { outline: none; }
+.vip:has(.todo:focus-visible) { outline: 3px solid var(--c1); outline-offset: 4px; }
+.pagina-catalogo > .vip { margin-top: 88px; }
+
+/* ---------- La página del servicio ---------- */
+.pagina-vip { padding-block: 40px 104px; }
+.pasos.cuatro { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.pedir { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(32px, 6vw, 80px); align-items: start; scroll-margin-top: 110px; }
+.pedir .formulario { margin-top: 0; }
+.pedir .opciones { grid-template-columns: repeat(3, 1fr); }
+.pedir fieldset { min-width: 0; }
+.pedir legend { padding: 0; font-weight: 650; }
+.pedir fieldset .error { margin-top: 8px; font-weight: 600; color: var(--error); }
+.pedir fieldset .error:empty { display: none; }
+.pedir .campos-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.incluye { position: sticky; top: 116px; }
+.incluye ul { margin-top: 18px; list-style: none; }
+.incluye li { display: flex; gap: 12px; padding-block: 15px; border-top: 1px solid var(--linea); }
+.incluye .ico { margin-top: .15em; color: #8a6420; }
+.incluye h2 { font-size: 1.5rem; letter-spacing: -.02em; }
+.pagina-vip .seccion { padding-block: 88px; }
+
+@media (max-width: 1000px) {
+  .pasos.cuatro { grid-template-columns: 1fr 1fr; }
+  .pedir { grid-template-columns: minmax(0, 1fr); }
+  .incluye { position: static; }
+}
+@media (max-width: 860px) {
+  /* La tarjeta va arriba y se asoma fuera del marco. */
+  .vip { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 76px; padding: 0 26px 34px; border-radius: 36px; background: radial-gradient(110% 60% at 50% 12%, rgb(146 116 222 / .6), transparent 72%), linear-gradient(160deg, #3d3163, #241c3d 70%); }
+  .vip-escena { order: -1; width: min(100%, 380px); margin: -52px auto 0; }
+  .vip .boton.oro.todo::after { border-radius: 36px; }
+  .vip-accion .boton { width: 100%; }
+  .vip-accion span { width: 100%; text-align: center; }
+  .pagina-catalogo > .vip { margin-top: 124px; }
+  .pagina-vip { padding-block: 24px 72px; }
+  .pagina-vip .seccion { padding-block: 64px; }
+}
+@media (max-width: 560px) {
+  .pedir .opciones { grid-template-columns: 1fr 1fr; }
+  .pasos.cuatro, .pedir .campos-dos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Franja del inicio y del catálogo: baja, para no alejar los productos ---------- */
+.vip.corta { grid-template-columns: minmax(0, 1fr) 236px; gap: 24px 40px; margin-top: 0; padding: 26px 56px 26px 44px; border-radius: 36px; }
+.vip.corta .vip-texto { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+.vip.corta h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.12; }
+.vip.corta .vip-texto > p { grid-column: 1; max-width: none; margin-top: 6px; font-size: 1.0625rem; text-wrap: balance; }
+.vip.corta .vip-accion { grid-area: 1 / 2 / span 2; margin-top: 0; }
+.vip.corta .vip-accion span, .vip.corta .duena { display: none; }
+.vip.corta .tarjeta-oro { border-radius: 14px; }
+.vip.corta .tarjeta-oro::after { border-radius: 9px; }
+.vip.corta .marca { font-size: 9.5cqi; }
+.vip.corta .rango { top: auto; right: 8.2cqi; bottom: 6cqi; font-size: 30cqi; }
+.vip.corta .boton.oro.todo::after { border-radius: 36px; }
+.vip.corta.ancho { margin-bottom: 88px; }
+.pagina-catalogo > .vip.corta { margin-top: 64px; }
+@media (max-width: 1000px) {
+  .vip.corta { grid-template-columns: minmax(0, 1fr) 200px; padding: 24px 32px; }
+  .vip.corta .vip-texto { display: block; }
+  .vip.corta .vip-accion { margin-top: 16px; }
+}
+@media (max-width: 860px) {
+  .vip.corta { background: radial-gradient(80% 120% at 90% 45%, rgb(146 116 222 / .6), transparent 72%), linear-gradient(150deg, #3d3163, #241c3d 70%); }
+  .vip.corta .vip-escena { order: 0; width: auto; margin: 0; }
+  .vip.corta .vip-accion .boton { width: auto; }
+}
+@media (max-width: 560px) {
+  .vip.corta { grid-template-columns: minmax(0, 1fr) 124px; gap: 14px; padding: 20px 18px 20px 20px; border-radius: 30px; }
+  .vip.corta h2 { font-size: 1.3125rem; }
+  .vip.corta .vip-texto > p { font-size: 1rem; line-height: 1.35; }
+  .vip.corta .vip-accion { margin-top: 14px; }
+  .vip.corta .vip-accion .boton { min-height: 48px; padding-inline: 20px; font-size: 1rem; }
+  .vip.corta.ancho { margin-bottom: 64px; }
+  .vip.corta .boton.oro.todo::after { border-radius: 30px; }
+  .vip.corta .tarjeta-oro { border-radius: 10px; }
+  .vip.corta .tarjeta-oro::after { border-radius: 6px; }
+}

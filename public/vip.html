@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicio VIP · Ilusia</title>
+  <meta name="description" content="Una página web hecha desde cero para una sola persona.">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/vip.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body>
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a class="opcion-vip" href="/vip" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-corona"/></svg><span>VIP</span></a>
+      <a href="/#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main class="pagina-vip">
+    <section class="ancho vip" aria-labelledby="vip-titulo">
+      <div class="vip-texto"><h1 id="vip-titulo">Una página que nadie más tendrá</h1><p>Tú nos cuentas la historia. Nosotros la convertimos en una página hecha solo para esa persona.</p>
+        <div class="vip-accion"><a class="boton oro" href="#idea">Contar mi idea<svg class="ico" aria-hidden="true"><use href="#i-abajo"/></svg></a><span data-vip-precio>Precio según tu idea</span></div></div>
+      <div class="vip-escena" aria-hidden="true"><div class="tarjeta-oro">
+        <span class="marca"><svg class="emblema"><use href="#i-logo"/></svg>Ilusia</span><span class="rango">VIP</span>
+        <span class="duena">Página hecha solo para<b>Alguien único</b></span></div></div>
+    </section>
+
+    <section class="ancho seccion"><h2>Así la hacemos</h2>
+      <ol class="pasos cuatro">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg><h3>Nos cuentas tu idea</h3><p>Llenas el formulario y seguimos por WhatsApp.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-lapiz"/></svg><h3>Recibes la propuesta</h3><p>Te decimos cómo sería, cuánto cuesta y para cuándo.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg><h3>Pagas la mitad</h3><p>Con eso empezamos a diseñarla.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><h3>La apruebas y es tuya</h3><p>Pides tus cambios, pagas el resto y recibes el link.</p></li>
+      </ol></section>
+
+    <section class="ancho pedir" id="idea">
+      <form class="formulario" id="formulario" novalidate>
+        <div class="bloque">
+          <h2>Cuéntanos tu idea</h2>
+          <fieldset aria-describedby="error-ocasion"><legend>¿Qué celebras?</legend><div class="opciones" id="ocasion">
+            <label data-tono="ambar"><input type="radio" name="ocasion" value="Aniversario"><span><svg class="ico" aria-hidden="true"><use href="#i-anillos"/></svg>Aniversario</span></label>
+            <label data-tono="naranja"><input type="radio" name="ocasion" value="Cumpleaños"><span><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg>Cumpleaños</span></label>
+            <label data-tono="azul"><input type="radio" name="ocasion" value="Boda"><span><svg class="ico" aria-hidden="true"><use href="#i-iglesia"/></svg>Boda</span></label>
+            <label data-tono="rosa"><input type="radio" name="ocasion" value="Quince años"><span><svg class="ico" aria-hidden="true"><use href="#i-corona"/></svg>Quince años</span></label>
+            <label data-tono="rojo"><input type="radio" name="ocasion" value="Amor"><span><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>Amor</span></label>
+            <label data-tono="morado"><input type="radio" name="ocasion" value="Otra"><span><svg class="ico" aria-hidden="true"><use href="#i-brillo"/></svg>Otra</span></label>
+          </div><p class="error" id="error-ocasion"></p></fieldset>
+          <div class="campos-dos">
+            <div class="campo"><label for="para">¿Para quién es?</label><input id="para" maxlength="40" autocomplete="off" aria-describedby="error-para"><p class="error" id="error-para"></p></div>
+            <div class="campo"><label for="fecha">¿Para cuándo? <span>(opcional)</span></label><input id="fecha" type="date"></div>
+          </div>
+          <div class="campo"><label for="historia">¿Cómo te la imaginas?</label><textarea id="historia" maxlength="700" placeholder="Su historia, lo que le gusta, los colores, lo que quieres que sienta…" aria-describedby="error-historia"></textarea><p class="error" id="error-historia"></p></div>
+          <div class="campos-dos">
+            <div class="campo"><label for="presupuesto">Presupuesto <span>(opcional)</span></label><input id="presupuesto" placeholder="S/" inputmode="numeric" maxlength="7" autocomplete="off"></div>
+            <div class="campo"><label for="cliente">Tu nombre</label><input id="cliente" maxlength="60" autocomplete="name" aria-describedby="error-cliente"><p class="error" id="error-cliente"></p></div>
+          </div>
+          <div class="enviar"><button class="boton oro"><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg>Enviar por WhatsApp</button><p class="suave" id="nota" role="status">Preguntar no cuesta nada. Pagas solo si te gusta la propuesta.</p></div>
+        </div>
+      </form>
+      <aside class="incluye" aria-labelledby="incluye"><h2 id="incluye">Qué incluye</h2><ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-listo"/></svg><span>Diseño hecho desde cero, que no vendemos a nadie más</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-listo"/></svg><span>Sus fotos, tus palabras y la música que elijas</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-listo"/></svg><span>Dos rondas de cambios antes de entregarla</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-listo"/></svg><span>Su propio link, listo para WhatsApp</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-listo"/></svg><span>12 meses en línea, y puedes renovarla</span></li>
+      </ul><p class="suave">Mira las <a href="/condiciones#vip">condiciones del servicio VIP</a>.</p></aside>
+    </section>
+  </main>
+  <footer><nav class="legales" aria-label="Información legal"><a href="/libro-de-reclamaciones"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones</a><a href="/condiciones">Condiciones</a><a href="/privacidad">Privacidad</a></nav></footer>
+  <script type="module" src="/js/vip.js"></script>
+</body>
+</html>

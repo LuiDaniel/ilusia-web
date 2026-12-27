@@ -1,4 +1,5 @@
 import { $, api, escapar, mostrarError } from "./comun.js";
+import "./tarjeta.js";
 import { carta } from "./cartas.js";
 import { categoriasDe, iconoDe, tonoDe } from "./categorias.js";
 

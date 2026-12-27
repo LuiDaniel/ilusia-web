@@ -1,4 +1,4 @@
-import { $, api, avisar, crearVista, ErrorApi, escapar, mostrarError, ocupado, parteDeRuta, preguntar } from "./comun.js";
+import { $, api, avisar, crearVista, ErrorApi, escapar, linkCopiable, mostrarError, ocupado, parteDeRuta, preguntar } from "./comun.js";
 import { NOMBRE_ESTADO } from "./admin.js";
 import { GRUPOS } from "./categorias.js";
 import { deArrastre, deInput, preparar } from "./carpeta.js";
@@ -46,6 +46,7 @@ function llenar(d) {
   for (const c of DATOS) if (c in d) $(c).value = d[c];
   if ("precio" in d) $("precio").value = d.precio === null ? "" : (d.precio / 100).toFixed(2);
   if (d.categorias) marcarCategorias(d.categorias);
+  if ("solo_link" in d) $("solo-link").checked = d.solo_link;
   if (d.orientacion) {
     $("orientacion").querySelector(`[value="${d.orientacion}"]`).checked = true;
     vista.orientar(d.orientacion);
@@ -73,6 +74,8 @@ function recibir(nuevo, { datos = false, conCampos = false } = {}) {
   $("guardar").classList.toggle("claro", p.estado !== "publicado");
   $("archivar").hidden = p.estado === "archivado";
   $("slug-muestra").textContent = p.slug;
+  $("link-privado").hidden = !(p.solo_link && p.estado === "publicado");
+  $("link-privado").innerHTML = linkCopiable(`${location.origin}/p/${p.slug}`, "Link para enviar al cliente");
   $("faltan").hidden = !p.faltantes.length || p.estado === "archivado";
   $("faltan").innerHTML = `<strong>Para publicarlo</strong><ul>${[["Precio", p.precio !== null], ["Portada", p.portada], ["Archivo index.html", p.version_actual !== null]]
     .map(([t, listo]) => `<li class="${listo ? "listo" : ""}">${icono(listo ? "listo" : "mas")}${t}<span class="oculto">${listo ? ": listo" : ": falta"}</span></li>`).join("")}</ul>`;
@@ -145,7 +148,7 @@ function leerPrecio() {
 
 async function guardar() {
   if (datosCambiados) {
-    const json = { ...Object.fromEntries(DATOS.map((c) => [c, $(c).value.trim()])), categorias: leerCategorias(), precio: leerPrecio(), orientacion: leerOrientacion() };
+    const json = { ...Object.fromEntries(DATOS.map((c) => [c, $(c).value.trim()])), categorias: leerCategorias(), precio: leerPrecio(), orientacion: leerOrientacion(), solo_link: $("solo-link").checked };
     recibir(await api("PATCH", ruta, { json }), { datos: true });
   }
   if (camposCambiados) recibir(await api("PUT", `${ruta}/campos`, { json: campos }), { conCampos: true });
@@ -153,7 +156,7 @@ async function guardar() {
 }
 async function cambiarEstado(estado) {
   recibir(await api("POST", `${ruta}/estado`, { json: { estado } }));
-  avisar({ publicado: "Ya está en la tienda", oculto: "Ya no se ve en la tienda", archivado: "Producto archivado", borrador: "Restaurado como borrador" }[estado]);
+  avisar({ publicado: p.solo_link ? "Ya se puede abrir con su link" : "Ya está en la tienda", oculto: "Ya no se ve en la tienda", archivado: "Producto archivado", borrador: "Restaurado como borrador" }[estado]);
 }
 
 $("guardar").addEventListener("click", () => ocupado($("guardar"), $("alerta"), async () => { await guardar(); avisar("Guardado"); }));
@@ -372,7 +375,7 @@ $("campos").addEventListener("click", (e) => {
   (fila.querySelector(`[data-mover="${boton.dataset.mover}"]:enabled`) ?? fila.querySelector("[data-mover]:enabled")).focus();
 });
 
-for (const c of [...DATOS, "categorias", "precio"]) $(c).addEventListener("input", () => { datosCambiados = true; pintarCambios(); });
+for (const c of [...DATOS, "categorias", "precio", "solo-link"]) $(c).addEventListener("input", () => { datosCambiados = true; pintarCambios(); });
 $("slug").addEventListener("input", () => { $("slug-muestra").textContent = $("slug").value; });
 addEventListener("beforeunload", (e) => { if (datosCambiados || camposCambiados || subiendo) e.preventDefault(); });
 

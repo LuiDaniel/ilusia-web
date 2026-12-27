@@ -21,7 +21,7 @@ it("cada dirección abre su pantalla", async () => {
 });
 
 it("el inicio y el catálogo llevan imagen para compartir y el icono existe", async () => {
-  for (const [ruta, script] of [["/", "inicio"], ["/regalos", "regalos"]]) {
+  for (const [ruta, script] of [["/", "inicio"], ["/regalos", "regalos"], ["/vip", "vip"]]) {
     const r = await abrir(ruta!);
     expect(r.estado).toBe(200);
     expect(r.texto).toContain(`/js/${script}.js"`);
@@ -48,7 +48,11 @@ it("robots.txt deja entrar a los buscadores y señala el mapa del sitio", async 
 
 it("todas las páginas de la tienda llevan el link al Libro de Reclamaciones", async () => {
   const link = 'href="/libro-de-reclamaciones"';
-  for (const ruta of ["/", "/regalos", "/p/algo", "/crear/algo", "/editar/algo", "/no-existe"]) expect((await abrir(ruta)).texto, ruta).toContain(link);
+  for (const ruta of ["/", "/regalos", "/vip", "/p/algo", "/crear/algo", "/editar/algo", "/no-existe"]) {
+    const { texto } = await abrir(ruta);
+    expect(texto, ruta).toContain(link);
+    expect(texto, ruta).toContain('class="opcion-vip" href="/vip"');
+  }
   // Estas se sirven directo, sin pasar por el servidor.
   for (const [ruta, script] of [["/mis-pedidos", "pedidos"], ["/privacidad", "legal"], ["/condiciones", "legal"], ["/libro-de-reclamaciones", "libro"]]) {
     const r = await env.ASSETS.fetch(ORIGEN + ruta);
@@ -57,6 +61,12 @@ it("todas las páginas de la tienda llevan el link al Libro de Reclamaciones", a
     expect(texto, ruta).toContain(link);
     expect(texto, ruta).toContain(`/js/${script}.js"`);
   }
+});
+
+it("la tarjeta del servicio VIP está en el inicio y en el catálogo", async () => {
+  for (const ruta of ["/", "/regalos"]) expect((await abrir(ruta)).texto, ruta).toContain('href="/vip"');
+  expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${ORIGEN}/vip</loc>`);
+  expect(await (await env.ASSETS.fetch(`${ORIGEN}/condiciones`)).text()).toContain('id="vip"');
 });
 
 it("una dirección inexistente muestra la página 404 y la API responde JSON", async () => {

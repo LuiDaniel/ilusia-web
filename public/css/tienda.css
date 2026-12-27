@@ -56,6 +56,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .barra nav a:focus-visible { outline: 2px solid #fff; outline-offset: -9px; }
 .barra nav .ico { width: 23px; height: 23px; }
 .barra .boton { min-height: 48px; padding: 0 20px; font-size: .9375rem; }
+.barra nav .opcion-vip { min-width: 76px; color: #ffd451; }
+.barra nav .opcion-vip:is([data-luz], :hover) { color: #ffe89a; }
 /* La lámpara (el filo de arriba) y el cono de luz que cae. */
 .luz { position: absolute; inset: 0 auto 0 -52px; width: 104px; pointer-events: none; }
 .luz.lista { transition: transform .45s cubic-bezier(.2, .9, .25, 1); }
@@ -67,11 +69,17 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
   .barra :is(nav, .boton) .ico { width: 24px; height: 24px; }
   .barra .boton { flex: none; width: 48px; padding: 0; }
   .barra nav span, .barra .boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* En el celular la opción VIP es una tarjetita de oro: la corona sola no se entendería. */
+  .barra nav .opcion-vip { min-width: 0; }
+  .barra nav .opcion-vip .ico { display: none; }
+  .barra nav .opcion-vip span { position: static; width: auto; height: auto; padding: 5px 6px 4px; clip-path: none; border-radius: 6px; background: linear-gradient(118deg, #f9bd2b, #ffe98f 55%, #fcc02e); color: #2b1e05; font-size: .8125rem; font-weight: 750; line-height: 1; letter-spacing: -.01em; }
   .luz::before { left: 35px; width: 34px; }
   .luz::after { left: 15px; width: 74px; }
 }
-@media (max-width: 370px) { .barra nav a { width: 52px; } }
-@media (max-width: 350px) { .barra { padding-left: 14px; } .barra nav a { width: 42px; } }
+@media (max-width: 430px) { .barra { gap: 4px; padding-left: 18px; } .barra nav a { width: 44px; } }
+/* Donde ya no cabe todo, el nombre se va y queda el dibujo del logo. */
+@media (max-width: 370px) { .barra .logo { gap: 0; font-size: 0; } .barra .emblema { width: 32px; height: 32px; margin: 0; } }
+@media (max-width: 350px) { .barra { padding-left: 14px; } .barra nav a { width: 44px; } }
 
 /* ---------- Portada ---------- */
 .portada { position: relative; overflow: clip; margin-top: -72px; padding-top: 128px; }
