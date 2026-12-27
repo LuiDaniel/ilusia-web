@@ -7,7 +7,7 @@ const GRACIA = 30; // días que se guarda una página vencida, por si se renueva
 const LIBRO = 2 * 366; // días que la ley obliga a guardar cada hoja de reclamación
 const LOTE = 100; // por día; lo que sobra se hace al día siguiente
 
-/** Borra datos personales y fotos que ya no hacen falta. Los pedidos quedan como registro de ventas. */
+/** Borra datos personales, fotos y audios que ya no hacen falta. Los pedidos quedan como registro de ventas. */
 export async function limpiar(env: Env, ahora = Date.now()) {
   const hace = (dias: number) => new Date(ahora - dias * DIA).toISOString();
   await env.DB.batch([

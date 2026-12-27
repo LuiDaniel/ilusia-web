@@ -27,7 +27,7 @@ página:  pendiente ──▶ activa ◀──▶ bloqueada
 
 ## Limpieza automática
 
-Cada día a las 08:00 UTC se borran **para siempre** los textos y fotos de:
+Cada día a las 08:00 UTC se borran **para siempre** los textos, fotos y canciones de:
 
 - pedidos sin pagar o rechazados hace más de 14 días;
 - páginas vencidas hace más de 30 días.
@@ -51,6 +51,7 @@ El pedido se envía como `multipart/form-data`:
 - `cliente` y `contacto`
 - `datos`: JSON con los textos, por ejemplo `{"nombre":"Ana"}`
 - `foto:<campo>`: una imagen por cada campo de foto. JPG, PNG o WebP; 2 MB cada una y 12 MB en total
+- `audio:<campo>`: una canción por cada campo de audio. MP3 o M4A de hasta 10 MB; con las fotos, 15 MB en total
 
 Si algo está mal, `error.campos` indica qué corregir en cada campo.
 
@@ -62,7 +63,7 @@ Lleva la cabecera `Authorization: Bearer <clave>`.
 |---|---|
 | `GET` | Estado, contacto, campos, datos y `link` si ya está activa |
 | `GET /vista` | HTML de la página, con marca de agua si no está pagada |
-| `PUT` | Guarda. Igual que el pedido, sin contacto. Se conservan las fotos no enviadas; `quitar=<campo>` elimina una |
+| `PUT` | Guarda. Igual que el pedido, sin contacto. Se conservan las fotos y canciones no enviadas; `quitar=<campo>` elimina una |
 
 ## API de pedidos — `/api/admin/pedidos`
 
@@ -82,4 +83,4 @@ Exige sesión del panel.
 
 - La vista en vivo y la de edición se piden con `fetch` y se muestran en un `<iframe srcdoc>` con `sandbox`. **Nunca sin `sandbox`.**
 - La foto se reduce en el navegador antes de enviarla. Así pesa menos y se elimina la ubicación que guardan los celulares.
-- En la vista en vivo, el navegador pone la foto elegida en lugar de la de ejemplo, sin subirla.
+- En la vista en vivo, el navegador pone la foto elegida en lugar de la de ejemplo, sin subirla. La canción elegida se escucha en el formulario; en la vista suena la de ejemplo hasta que se envía.

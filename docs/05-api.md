@@ -53,7 +53,7 @@ Con `?simular=1` no guarda nada (los `subidos` pueden ir sin `id`): revisa los a
 }
 ```
 
-Tipos: `texto`, `texto_largo`, `fecha`, `hora`, `foto`, `color`, `enlace`, `whatsapp`. `limite` solo se usa en los textos; en los demás es `null`.
+Tipos: `texto`, `texto_largo`, `fecha`, `hora`, `foto`, `audio`, `color`, `enlace`, `whatsapp`. `limite` solo se usa en los textos; en los demás es `null`. En `audio`, `ejemplo` es la canción por defecto y `recibe` dice si se le pide al cliente.
 
 ## Libro de Reclamaciones
 

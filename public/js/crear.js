@@ -1,4 +1,4 @@
-import { $, api, crearCelular, ErrorApi, mostrarError, ocupado, parteDeRuta, precio } from "./comun.js";
+import { $, api, avisar, crearCelular, ErrorApi, mostrarError, ocupado, parteDeRuta, precio, quitarAviso } from "./comun.js";
 import { crearFormulario } from "./formulario.js";
 import { crearHoja } from "./hoja.js";
 import { recordarPedido } from "./mis-pedidos.js";
@@ -65,7 +65,8 @@ $("formulario").addEventListener("submit", (e) => {
   e.preventDefault();
   if (faltaAlgo()) return;
   ocupado($("enviar"), $("alerta"), async () => {
-    if (formulario.preparando) throw new ErrorApi(0, { mensaje: "Espera un momento: estamos preparando tu foto." });
+    if (formulario.preparando) throw new ErrorApi(0, { mensaje: "Espera un momento: estamos preparando tu archivo." });
+    if (formulario.conCancion) avisar("Subiendo tu canción. No cierres esta página", { fijo: true });
     const cuerpo = formulario.datosParaEnviar();
     cuerpo.append("cliente", $("cliente").value);
     cuerpo.append("contacto", `+${telefono.valor}`);
@@ -75,6 +76,7 @@ $("formulario").addEventListener("submit", (e) => {
       recordarPedido(r); // antes de cambiar de página: si se sale, ya está guardado
       location.replace(`/editar/${r.codigo}#${r.clave}`);
     } catch (error) {
+      quitarAviso();
       formulario.mostrarErrores(error.campos ?? {});
       throw error;
     }

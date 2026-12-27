@@ -3,7 +3,7 @@ import { z } from "zod";
 import { CATEGORIAS } from "../public/js/categorias.js";
 import { almacen } from "./almacen";
 import { borrarCarpeta, cuerpoLimitado, errorDeArchivo, extensionDeImagen, leerFormulario, LIMITES, MB, type Archivo } from "./archivos";
-import { esquemaCampo, valoresDeEjemplo, type Campo, leerConfiguracion, unirCampos } from "./campos";
+import { erroresDeAudio, esquemaCampo, valoresDeEjemplo, type Campo, leerConfiguracion, unirCampos } from "./campos";
 import { ErrorPanel, noEncontrado } from "./errores";
 import { analizar } from "./plantilla";
 import { leerJson, sinTildes, aSlug, validar } from "./util";
@@ -269,6 +269,7 @@ productos.post("/:id/versiones", async (c) => {
       campos = unirCampos(nombres, antes, config, previa);
     }
   }
+  if (!errores.length) errores.push(...erroresDeAudio(campos, lista));
   if (errores.length) throw new ErrorPanel(400, "archivos", "No se subió nada. Corrige esto y vuelve a intentar.", errores);
 
   const diferencias = {
@@ -303,6 +304,8 @@ productos.put("/:id/campos", async (c) => {
   if (!actual || nombres(campos) !== nombres(actual.campos)) {
     throw new ErrorPanel(409, "campos_distintos", "Los campos no coinciden con los del index.html. Recarga la página.");
   }
+  const sinCancion = erroresDeAudio(campos, actual.archivos);
+  if (sinCancion.length) throw new ErrorPanel(400, "datos", "Revisa la canción por defecto.", sinCancion);
   await c.env.DB.batch([
     c.env.DB.prepare("UPDATE versiones SET campos = ? WHERE producto_id = ? AND numero = ?").bind(JSON.stringify(campos), p.id, actual.numero),
     c.env.DB.prepare("UPDATE productos SET actualizado_en = ? WHERE id = ?").bind(new Date().toISOString(), p.id),

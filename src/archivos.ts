@@ -4,7 +4,7 @@ import { ErrorPanel, noEncontrado } from "./errores";
 import { AISLAMIENTO } from "./plantilla";
 
 export const MB = 1024 * 1024;
-export const LIMITES = { archivo: 15 * MB, producto: 40 * MB, formulario: 15 * MB, indice: 1 * MB, portada: 2 * MB, cantidad: 150, foto: 2 * MB, fotos: 12 * MB };
+export const LIMITES = { archivo: 15 * MB, producto: 40 * MB, formulario: 15 * MB, indice: 1 * MB, portada: 2 * MB, cantidad: 150, foto: 2 * MB, fotos: 12 * MB, audio: 10 * MB };
 
 const TIPOS: Record<string, string> = {
   html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8",
@@ -31,6 +31,15 @@ export function extensionDeImagen(datos: ArrayBuffer): "jpg" | "png" | "webp" | 
   if (inicio.startsWith("\xff\xd8\xff")) return "jpg";
   if (inicio.startsWith("\x89PNG\r\n\x1a\n")) return "png";
   if (inicio.startsWith("RIFF") && inicio.slice(8) === "WEBP") return "webp";
+  return null;
+}
+
+/** Igual, para canciones. Un M4A y un video MP4 empiezan igual; los videos los descarta el navegador al elegirlos. */
+export function extensionDeAudio(datos: ArrayBuffer): "mp3" | "m4a" | null {
+  const b = new Uint8Array(datos.slice(0, 12));
+  const inicio = String.fromCharCode(...b);
+  if (inicio.startsWith("ID3") || (b[0] === 0xff && (b[1]! & 0xe0) === 0xe0 && (b[1]! & 0x06) !== 0)) return "mp3";
+  if (/^ftyp(M4A|M4B|mp4|iso|dash)/.test(inicio.slice(4))) return "m4a";
   return null;
 }
 

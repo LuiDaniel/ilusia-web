@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const TIPOS = ["texto", "texto_largo", "fecha", "hora", "foto", "color", "enlace", "whatsapp"] as const;
+const TIPOS = ["texto", "texto_largo", "fecha", "hora", "foto", "audio", "color", "enlace", "whatsapp"] as const;
 
 const formato: Partial<Record<(typeof TIPOS)[number], [(v: string) => boolean, string]>> = {
   fecha: [(v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toJSON()?.slice(0, 10) === v, "debe ser una fecha AAAA-MM-DD"],
@@ -22,10 +22,17 @@ export const esquemaCampo = z.object({
   tipo: z.enum(TIPOS, "Elige un tipo de campo válido."),
   obligatorio: z.boolean("Indica si es obligatorio."),
   limite: z.int("El límite debe ser un número entero.").min(1, "El límite mínimo es 1.").max(5000, "El límite máximo es 5000.").nullable(),
+  /** En un audio es la canción por defecto: un archivo del producto, o vacío. */
   ejemplo: z.string("Escribe un ejemplo."),
+  /** Solo en audios: false si suena siempre la canción por defecto y al cliente no se le pide la suya. */
+  recibe: z.boolean("Indica si el cliente puede poner su canción.").optional(),
 }).superRefine((c, ctx) => {
   const mal = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
   if (c.tipo === "foto") return;
+  if (c.tipo === "audio") {
+    if (c.ejemplo && !/\.(mp3|m4a)$/i.test(c.ejemplo)) mal("ejemplo", `La canción por defecto de {{${c.nombre}}} debe ser un archivo .mp3 o .m4a del producto.`);
+    return;
+  }
   if (!c.ejemplo.trim()) return mal("ejemplo", `Escribe un ejemplo para {{${c.nombre}}}.`);
   const error = errorDeFormato(c.tipo, c.ejemplo);
   if (error) mal("ejemplo", `El ejemplo de {{${c.nombre}}} ${error}.`);
@@ -33,24 +40,36 @@ export const esquemaCampo = z.object({
     if (c.limite === null) mal("limite", `Pon el máximo de caracteres de {{${c.nombre}}}.`);
     else if (c.ejemplo.length > c.limite) mal("ejemplo", `El ejemplo de {{${c.nombre}}} pasa de ${c.limite} caracteres.`);
   }
-}).transform((c) => ({ ...c, limite: c.tipo.startsWith("texto") ? c.limite : null, ejemplo: c.tipo === "foto" ? "" : c.ejemplo }));
+}).transform(({ recibe, ...c }) => ({
+  ...c, limite: c.tipo.startsWith("texto") ? c.limite : null, ejemplo: c.tipo === "foto" ? "" : c.ejemplo,
+  ...(c.tipo === "audio" ? { recibe: recibe !== false } : {}),
+}));
 
 export type Campo = z.output<typeof esquemaCampo>;
 
+/** Los campos que se le piden al cliente. */
+export const paraCliente = (campos: Campo[]) => campos.filter((c) => c.recibe !== false);
+
+/** La canción por defecto debe estar entre los archivos del producto. */
+export const erroresDeAudio = (campos: Campo[], archivos: { nombre: string }[]) =>
+  campos.filter((c) => c.tipo === "audio" && c.ejemplo && !archivos.some((a) => a.nombre === c.ejemplo))
+    .map((c) => `Falta ${c.ejemplo}, la canción por defecto de {{${c.nombre}}}. Agrega ese archivo, o deja el campo sin canción por defecto.`);
+
 /** Configuración inicial según el nombre del campo. Lo que diga campos.json manda. */
 export function campoNuevo(nombre: string, propio: Propio = {}): Campo {
-  const tipo = propio.tipo ?? (/whatsapp/.test(nombre) ? "whatsapp" : /foto|imagen/.test(nombre) ? "foto" : /fecha/.test(nombre) ? "fecha" : /hora/.test(nombre) ? "hora"
+  const tipo = propio.tipo ?? (/whatsapp/.test(nombre) ? "whatsapp" : /foto|imagen/.test(nombre) ? "foto" : /^(musica|cancion|audio)(_\d+)?$/.test(nombre) ? "audio" : /fecha/.test(nombre) ? "fecha" : /hora/.test(nombre) ? "hora"
     : /color/.test(nombre) ? "color" : /enlace|link|url/.test(nombre) ? "enlace"
     : /mensaje|carta|texto/.test(nombre) ? "texto_largo" : "texto");
   const palabras = nombre.replaceAll("_", " ").trim() || nombre;
   const etiqueta = propio.etiqueta ?? palabras.charAt(0).toUpperCase() + palabras.slice(1);
   const ejemplos: Partial<Record<Campo["tipo"], string>> = {
-    foto: "", fecha: new Date().toISOString().slice(0, 10), hora: "20:00", color: "#6b1d4a", enlace: "https://example.com", whatsapp: "51900000000",
+    foto: "", audio: "", fecha: new Date().toISOString().slice(0, 10), hora: "20:00", color: "#6b1d4a", enlace: "https://example.com", whatsapp: "51900000000",
   };
   return {
     nombre, etiqueta, tipo, obligatorio: !propio.opcional,
     limite: tipo === "texto_largo" ? propio.limite ?? 300 : tipo === "texto" ? propio.limite ?? 40 : null,
     ejemplo: tipo === "foto" ? "" : propio.ejemplo ?? ejemplos[tipo] ?? etiqueta,
+    ...(tipo === "audio" ? { recibe: true } : {}),
   };
 }
 
@@ -121,17 +140,17 @@ export function errorDeCampo(c: Campo, texto: string): ErrorDeCampo {
 }
 
 /**
- * Revisa lo que escribió el cliente. Las fotos se tratan aparte: aquí solo se comprueba que estén.
- * `fotos` son los campos de foto que ya tienen imagen.
+ * Revisa lo que escribió el cliente. Las fotos y audios se tratan aparte: aquí solo se comprueba que estén.
+ * `archivos` son los campos de foto o audio que ya tienen el suyo.
  */
-export function validarDatos(campos: Campo[], datos: unknown, fotos: Set<string>) {
+export function validarDatos(campos: Campo[], datos: unknown, archivos: Set<string>) {
   const entrada = (typeof datos === "object" && datos !== null ? datos : {}) as Record<string, unknown>;
   const valores: Record<string, string> = {};
   const errores: ErrorDeCampo[] = [];
-  for (const c of campos) {
+  for (const c of paraCliente(campos)) {
     const mal = (mensaje: string) => errores.push(errorDeCampo(c, mensaje));
-    if (c.tipo === "foto") {
-      if (c.obligatorio && !fotos.has(c.nombre)) mal("sube una foto");
+    if (c.tipo === "foto" || c.tipo === "audio") {
+      if (c.obligatorio && !archivos.has(c.nombre)) mal(c.tipo === "foto" ? "sube una foto" : "sube una canción");
       continue;
     }
     const crudo = Object.hasOwn(entrada, c.nombre) ? entrada[c.nombre] : "";

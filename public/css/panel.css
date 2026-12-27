@@ -162,6 +162,7 @@ code { font: 600 .9375rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: 
 .redondo:hover { background: rgb(0 0 0 / .07); }
 .redondo:disabled { opacity: .3; background: none; cursor: default; }
 .config-cuerpo { display: grid; gap: 14px; padding: 4px 18px 16px; }
+.datos audio { width: 100%; max-width: 360px; }
 .casilla { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
 .casilla input { width: 22px; height: 22px; margin: 0; accent-color: var(--c1); }
 

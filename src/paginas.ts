@@ -1,7 +1,8 @@
 import { Hono } from "hono";
 import { servir } from "./archivos";
 import { conImagen } from "./compartir";
-import { borrarFotos, carpeta, guardarFotos, recibirDatos, valoresParaMostrar } from "./datos";
+import { paraCliente } from "./campos";
+import { borrarArchivos, carpeta, esArchivo, guardarArchivos, recibirDatos, valoresParaMostrar } from "./datos";
 import { ErrorPanel, noEncontrado } from "./errores";
 import { sha256 } from "./util";
 import { leerVersion, mostrarVersion } from "./versiones";
@@ -19,7 +20,10 @@ export const orientacionDe = async (env: Env, productoId: string) =>
 export async function mostrarPagina(env: Env, p: Pagina, marcaDeAgua = false) {
   const v = await leerVersion(env, p.producto_id, p.version);
   if (!v) throw noEncontrado("Esa página");
-  return mostrarVersion(env, v, valoresParaMostrar(v, p.id, JSON.parse(p.datos)), { marcaDeAgua });
+  const valores = valoresParaMostrar(v, p.id, JSON.parse(p.datos));
+  // Si el cliente no puso su canción, suena la del producto.
+  for (const c of v.campos) if (c.tipo === "audio") valores[c.nombre] ||= c.ejemplo;
+  return mostrarVersion(env, v, valores, { marcaDeAgua });
 }
 
 /* ---------- Lo que ve la persona que recibe el regalo ---------- */
@@ -38,11 +42,12 @@ publico.get("/r/:codigo", async (c) => {
   return conImagen(c, await mostrarPagina(c.env, p), `/archivos/${p.producto_id}/v${p.version}/`);
 });
 
+// También entrega las canciones de los clientes.
 publico.get("/fotos/:id/:nombre", async (c) => {
   const { id, nombre } = c.req.param();
-  if (!/^[0-9a-f-]+\.(jpg|png|webp)$/.test(nombre)) throw noEncontrado("Esa foto");
+  if (!/^[0-9a-f-]+\.(jpg|png|webp|mp3|m4a)$/.test(nombre)) throw noEncontrado("Ese archivo");
   const p = await c.env.DB.prepare("SELECT * FROM paginas WHERE id = ?").bind(id).first<Pagina>();
-  if (!p || p.estado === "bloqueada" || vencida(p)) throw noEncontrado("Esa foto");
+  if (!p || p.estado === "bloqueada" || vencida(p)) throw noEncontrado("Ese archivo");
   return servir(c.env, carpeta(id) + nombre, nombre, c.req.raw, "private, max-age=3600");
 });
 
@@ -73,7 +78,7 @@ editar.get("/:codigo", async (c) => {
     pedido: pedido.codigo, producto: pedido.producto_nombre, precio: pedido.precio, estado: pedido.estado,
     contacto: pedido.contacto, // para que el cliente se envíe su link a su propio WhatsApp
     link: p.estado === "activa" ? `${new URL(c.req.url).origin}/r/${p.codigo}` : null,
-    vence_en: p.vence_en, orientacion, campos: v.campos, datos: valoresParaMostrar(v, p.id, JSON.parse(p.datos)),
+    vence_en: p.vence_en, orientacion, campos: paraCliente(v.campos), datos: valoresParaMostrar(v, p.id, JSON.parse(p.datos)),
   });
 });
 
@@ -90,16 +95,16 @@ editar.put("/:codigo", async (c) => {
   const { datos, nuevas } = await recibirDatos(c.req.raw, v, previos);
   const nombresNuevos = nuevas.map((n) => n.nombre);
   try {
-    await guardarFotos(c.env, p.id, nuevas);
-    // Si otra pestaña guardó antes, no se pisan sus cambios ni se pierden sus fotos.
+    await guardarArchivos(c.env, p.id, nuevas);
+    // Si otra pestaña guardó antes, no se pisan sus cambios ni se pierden sus archivos.
     const r = await c.env.DB.prepare("UPDATE paginas SET datos = ?, actualizado_en = ? WHERE id = ? AND datos = ?")
       .bind(JSON.stringify(datos), new Date().toISOString(), p.id, p.datos).run();
     if (!r.meta.changes) throw new ErrorPanel(409, "cambio_simultaneo", "La página cambió mientras guardabas. Vuelve a cargarla.");
   } catch (e) {
-    await borrarFotos(c.env, p.id, nombresNuevos).catch(() => {});
+    await borrarArchivos(c.env, p.id, nombresNuevos).catch(() => {});
     throw e;
   }
   const usados = new Set(Object.values(datos));
-  await borrarFotos(c.env, p.id, v.campos.filter((x) => x.tipo === "foto").map((x) => previos[x.nombre]).filter((n): n is string => Boolean(n) && !usados.has(n!)));
+  await borrarArchivos(c.env, p.id, v.campos.filter(esArchivo).map((x) => previos[x.nombre]).filter((n): n is string => Boolean(n) && !usados.has(n!)));
   return c.json({ datos: valoresParaMostrar(v, p.id, datos) });
 });

@@ -66,8 +66,10 @@ export async function ocupado(boton, alerta, accion) {
   }
 }
 
-let quitarAviso;
-export function avisar(texto) {
+let esperaAviso;
+export const quitarAviso = () => { clearTimeout(esperaAviso); $("aviso")?.classList.remove("visible"); };
+/** Con `fijo`, se queda hasta el siguiente aviso o hasta quitarAviso(). */
+export function avisar(texto, { fijo = false } = {}) {
   let el = $("aviso");
   if (!el) {
     el = Object.assign(document.createElement("p"), { id: "aviso", className: "flotante" });
@@ -76,8 +78,8 @@ export function avisar(texto) {
   }
   el.textContent = texto;
   el.classList.add("visible");
-  clearTimeout(quitarAviso);
-  quitarAviso = setTimeout(() => el.classList.remove("visible"), 3500);
+  clearTimeout(esperaAviso);
+  if (!fijo) esperaAviso = setTimeout(quitarAviso, 3500);
 }
 
 // Botones <button data-copiar="texto"> en cualquier pantalla.

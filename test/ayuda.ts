@@ -28,4 +28,6 @@ export function formulario(archivos: Record<string, string | Uint8Array>, quitar
 }
 
 export const pagina = (cuerpo: string, head = "") => `<!doctype html><html><head>${head}</head><body>${cuerpo}</body></html>`;
+export const MP3 = new Uint8Array([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3]);
+export const M4A = new Uint8Array([0, 0, 0, 0x1c, ...new TextEncoder().encode("ftypM4A "), 0, 0, 2, 0]);
 export const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0, 1, 2, 3]);

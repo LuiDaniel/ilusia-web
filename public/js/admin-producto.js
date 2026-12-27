@@ -5,8 +5,8 @@ import { deArrastre, deInput, preparar } from "./carpeta.js";
 import { leerFicha } from "./ficha.js";
 import { reducir } from "./foto.js";
 
-const TIPOS = { texto: "Texto corto", texto_largo: "Texto largo", fecha: "Fecha", hora: "Hora", foto: "Foto", color: "Color", enlace: "Enlace", whatsapp: "WhatsApp" };
-const ICONO_TIPO = { texto: "lapiz", texto_largo: "mensaje", fecha: "fecha", hora: "hora", foto: "foto", color: "color", enlace: "enlace", whatsapp: "llamar" };
+const TIPOS = { texto: "Texto corto", texto_largo: "Texto largo", fecha: "Fecha", hora: "Hora", foto: "Foto", audio: "Música", color: "Color", enlace: "Enlace", whatsapp: "WhatsApp" };
+const ICONO_TIPO = { texto: "lapiz", texto_largo: "mensaje", fecha: "fecha", hora: "hora", foto: "foto", audio: "nota", color: "color", enlace: "enlace", whatsapp: "llamar" };
 const DATOS = ["nombre", "slug", "descripcion"];
 let ruta = `/admin/productos/${encodeURIComponent(parteDeRuta(2))}`; // "nuevo" mientras no se crea
 const vista = crearVista($("vista"), { conTamanos: true });
@@ -98,6 +98,13 @@ function ejemplo(c, i) {
   return `<input ${comun} type="${tipo}" value="${escapar(c.ejemplo)}" ${c.tipo === "texto" ? `maxlength="${c.limite}"` : ""}>`;
 }
 
+/** Un audio puede recibir la canción del cliente o sonar siempre igual. */
+const opcionesDeAudio = (c, i) => `<label class="casilla"><input type="checkbox" data-prop="recibe" ${c.recibe ? "checked" : ""}> El cliente puede subir su canción</label>
+  <div class="campo"><label for="ejemplo-${i}">Canción por defecto</label><select id="ejemplo-${i}" data-prop="ejemplo"><option value="">Ninguna</option>${p.archivos
+    .filter((a) => /\.(mp3|m4a)$/i.test(a.nombre)).map((a) => `<option ${a.nombre === c.ejemplo ? "selected" : ""}>${escapar(a.nombre)}</option>`).join("")}</select>
+  <p class="suave chico">Suena en la demo, y en el regalo si el cliente no sube la suya. Para agregar otra, súbela en los archivos.</p></div>`;
+const resumenDeCampo = (c) => TIPOS[c.tipo] + (c.recibe === false ? ", siempre la misma" : c.obligatorio ? "" : ", opcional");
+
 function pintarCampos() {
   $("campos-ayuda").textContent = !p.version_actual ? "Aparecerán al subir un index.html con marcas como {{nombre}}."
     : campos.length ? "El cliente los verá en este orden. Toca uno para ajustarlo."
@@ -108,7 +115,7 @@ function pintarCampos() {
     <legend class="oculto">Campo ${c.nombre}</legend>
     <div class="config-cabeza">
       <button class="abrir" type="button" aria-expanded="${abierto}" aria-controls="cuerpo-${i}">${icono(ICONO_TIPO[c.tipo])}
-        <span><b>${escapar(c.etiqueta)}</b><span class="suave chico">${TIPOS[c.tipo]}${c.obligatorio ? "" : ", opcional"}</span></span>${icono("abrir")}</button>
+        <span><b>${escapar(c.etiqueta)}</b><span class="suave chico">${resumenDeCampo(c)}</span></span>${icono("abrir")}</button>
       <button class="redondo" type="button" data-mover="-1" aria-label="Subir ${c.nombre}" ${i === 0 ? "disabled" : ""}>${icono("arriba")}</button>
       <button class="redondo" type="button" data-mover="1" aria-label="Bajar ${c.nombre}" ${i === campos.length - 1 ? "disabled" : ""}>${icono("abajo")}</button></div>
     <div class="config-cuerpo" id="cuerpo-${i}" ${abierto ? "" : "hidden"}>
@@ -116,10 +123,11 @@ function pintarCampos() {
       <div class="dos">
       <div class="campo"><label for="etiqueta-${i}">Cómo lo ve el cliente</label><input id="etiqueta-${i}" data-prop="etiqueta" maxlength="60" value="${escapar(c.etiqueta)}"></div>
       <div class="campo"><label for="tipo-${i}">Tipo</label><select id="tipo-${i}" data-prop="tipo">${Object.entries(TIPOS).map(([v, t]) => `<option value="${v}" ${v === c.tipo ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-      ${c.tipo === "foto" ? "" : `<div class="campo"><label for="ejemplo-${i}">Ejemplo para la demo</label>${ejemplo(c, i)}</div>`}
+      ${["foto", "audio"].includes(c.tipo) ? "" : `<div class="campo"><label for="ejemplo-${i}">Ejemplo para la demo</label>${ejemplo(c, i)}</div>`}
       ${c.limite === null ? "" : `<div class="campo"><label for="limite-${i}">Máximo de caracteres</label><input id="limite-${i}" data-prop="limite" type="number" min="1" max="5000" value="${c.limite}"></div>`}
       </div>
-      <label class="casilla"><input type="checkbox" data-prop="obligatorio" ${c.obligatorio ? "checked" : ""}> Es obligatorio</label></div></fieldset>`;
+      ${c.tipo === "audio" ? opcionesDeAudio(c, i) : ""}
+      <label class="casilla" ${c.recibe === false ? "hidden" : ""}><input type="checkbox" data-prop="obligatorio" ${c.obligatorio ? "checked" : ""}> Es obligatorio</label></div></fieldset>`;
   }).join("");
 }
 
@@ -219,7 +227,10 @@ async function nuevaVersion({ archivos = [], quitar = [], omitidos = [] }) {
   await Promise.all([turno(), turno(), turno()]);
   // Guarda antes la configuración pendiente, para no perderla.
   if (camposCambiados) recibir(await api("PUT", `${ruta}/campos`, { json: campos }), { conCampos: true });
-  recibir(await api("POST", `${ruta}/versiones`, { cuerpo: formulario(lista) }), { conCampos: true });
+  const nuevo = await api("POST", `${ruta}/versiones`, { cuerpo: formulario(lista) });
+  // La música nueva se muestra abierta, para decidir de una vez si el cliente puede poner la suya.
+  for (const c of nuevo.campos) if (c.tipo === "audio" && d.agregados.includes(c.nombre)) abiertos.add(c.nombre);
+  recibir(nuevo, { conCampos: true });
   $("omitidos").hidden = !omitidos.length;
   $("omitidos").textContent = `No se subieron, porque Ilusia no usa ese tipo de archivo: ${omitidos.slice(0, 8).join(", ")}${omitidos.length > 8 ? ` y ${omitidos.length - 8} más` : ""}.`;
   actualizarVista();
@@ -307,17 +318,22 @@ $("archivos").addEventListener("click", (e) => {
 
 /* ---------- Edición de campos ---------- */
 
-const EJEMPLOS = { fecha: () => new Date().toISOString().slice(0, 10), hora: () => "20:00", color: () => "#6b1d4a", enlace: () => "https://example.com", whatsapp: () => "51900000000", foto: () => "" };
+const EJEMPLOS = { fecha: () => new Date().toISOString().slice(0, 10), hora: () => "20:00", color: () => "#6b1d4a", enlace: () => "https://example.com", whatsapp: () => "51900000000", foto: () => "", audio: () => "" };
 $("campos").addEventListener("input", (e) => {
   const c = campos[e.target.closest("[data-i]").dataset.i];
   const prop = e.target.dataset.prop;
   camposCambiados = true;
   pintarCambios();
   if (prop === "obligatorio") c.obligatorio = e.target.checked;
+  else if (prop === "recibe") {
+    c.recibe = e.target.checked;
+    e.target.closest(".config-cuerpo").querySelector('[data-prop="obligatorio"]').closest("label").hidden = !c.recibe;
+  }
   else if (prop === "limite") c.limite = Math.min(5000, Math.max(1, Math.trunc(Number(e.target.value)) || 1));
   else c[prop] = e.target.value;
   if (prop === "tipo") {
     c.ejemplo = EJEMPLOS[c.tipo]?.() ?? c.etiqueta;
+    c.recibe = c.tipo === "audio" ? true : undefined;
     c.limite = c.tipo === "texto" ? 60 : c.tipo === "texto_largo" ? 300 : null;
     const foco = e.target.id;
     pintarCampos();
@@ -325,14 +341,14 @@ $("campos").addEventListener("input", (e) => {
   }
 });
 $("campos").addEventListener("change", (e) => {
-  if (["limite", "obligatorio", "etiqueta"].includes(e.target.dataset.prop)) actualizarCabeza(e.target.closest("[data-i]"));
+  if (["limite", "obligatorio", "etiqueta", "recibe"].includes(e.target.dataset.prop)) actualizarCabeza(e.target.closest("[data-i]"));
   if (e.target.dataset.prop === "limite") e.target.value = campos[e.target.closest("[data-i]").dataset.i].limite;
 });
 /* Solo cambia el resumen: volver a pintar todo quitaría el foco de donde se está escribiendo. */
 function actualizarCabeza(fila) {
   const c = campos[fila.dataset.i];
   fila.querySelector(".abrir b").textContent = c.etiqueta;
-  fila.querySelector(".abrir .suave").textContent = TIPOS[c.tipo] + (c.obligatorio ? "" : ", opcional");
+  fila.querySelector(".abrir .suave").textContent = resumenDeCampo(c);
 }
 $("campos").addEventListener("click", (e) => {
   const boton = e.target.closest(".abrir");

@@ -12,6 +12,7 @@ function valor({ nombre, tipo }) {
   const v = p.pagina.datos[nombre];
   if (!v) return '<span class="suave">Sin llenar</span>';
   if (tipo === "foto") return `<a href="${escapar(v)}" target="_blank" rel="noopener"><img src="${escapar(v)}" alt="Foto enviada"></a>`;
+  if (tipo === "audio") return `<audio controls preload="none" src="${escapar(v)}" aria-label="Canción enviada"></audio>`;
   return escapar(v);
 }
 

@@ -1,7 +1,7 @@
 import { $, api, crearCelular, escapar, mostrarError, parteDeRuta, precio } from "./comun.js";
 
 const TIPOS = {
-  texto: ["lapiz", "Texto corto"], texto_largo: ["mensaje", "Texto largo"], foto: ["foto", "Desde tu celular"],
+  texto: ["lapiz", "Texto corto"], texto_largo: ["mensaje", "Texto largo"], foto: ["foto", "Desde tu celular"], audio: ["nota", "Desde tu celular"],
   fecha: ["fecha", "Día, mes y año"], hora: ["hora", "Hora"], color: ["color", "A tu gusto"], enlace: ["enlace", "Link"], whatsapp: ["llamar", "Número de WhatsApp"],
 };
 const slug = encodeURIComponent(parteDeRuta(1));

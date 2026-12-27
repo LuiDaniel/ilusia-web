@@ -57,8 +57,9 @@ cualquiera ──archivar──▶ archivado ──restaurar──▶ borrador
 | Opción | Ejemplo |
 |---|---|
 | Etiqueta que verá el cliente | "¿Para quién es?" |
-| Tipo | texto corto, texto largo, fecha, hora, foto, color, enlace, WhatsApp |
+| Tipo | texto corto, texto largo, fecha, hora, foto, música, color, enlace, WhatsApp |
 | Obligatorio | sí / no |
+| El cliente puede subir su canción (solo en música) | sí / no. Si no, suena siempre la canción por defecto |
 | Límite de caracteres | 30 |
 | Valor de ejemplo | el que se usa en la vista previa |
 | Orden | posición en el formulario |

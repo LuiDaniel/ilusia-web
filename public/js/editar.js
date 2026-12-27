@@ -1,4 +1,4 @@
-import { $, api, avisar, crearCelular, ErrorApi, escapar, fecha, linkCopiable, mostrarError, ocupado, parteDeRuta, precio, whatsapp } from "./comun.js";
+import { $, api, avisar, crearCelular, ErrorApi, escapar, fecha, linkCopiable, mostrarError, ocupado, parteDeRuta, precio, quitarAviso, whatsapp } from "./comun.js";
 import { NEGOCIO } from "./config.js";
 import { crearFormulario } from "./formulario.js";
 import { crearHoja } from "./hoja.js";
@@ -71,10 +71,12 @@ $("formulario").addEventListener("submit", (e) => {
   formulario.mostrarErrores(faltantes);
   if (Object.keys(faltantes).length) return;
   ocupado($("guardar"), $("alerta"), async () => {
-    if (formulario.preparando) throw new ErrorApi(0, { mensaje: "Espera un momento: estamos preparando tu foto." });
+    if (formulario.preparando) throw new ErrorApi(0, { mensaje: "Espera un momento: estamos preparando tu archivo." });
+    if (formulario.conCancion) avisar("Subiendo tu canción. No cierres esta página", { fijo: true });
     try {
-      await api("PUT", ruta, { clave, cuerpo: formulario.datosParaEnviar() });
+      formulario.guardado((await api("PUT", ruta, { clave, cuerpo: formulario.datosParaEnviar() })).datos);
     } catch (error) {
+      quitarAviso();
       formulario.mostrarErrores(error.campos ?? {});
       throw error;
     }

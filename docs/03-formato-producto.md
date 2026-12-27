@@ -63,11 +63,26 @@ Junto al `index.html` puedes poner un `campos.json` con las preguntas para el cl
 | `ejemplo` | Lo que muestra la demo. Fechas como `"2027-02-14"`, horas como `"19:30"` | Uno genérico |
 | `opcional` | `true` si puede quedar vacío | Es obligatorio |
 | `limite` | Máximo de caracteres, solo en textos | 40, o 300 en textos largos |
-| `tipo` | `texto`, `texto_largo`, `fecha`, `hora`, `foto`, `color`, `enlace` o `whatsapp` (con selector de país; llega solo en números, por ejemplo `51900000000`, listo para `https://wa.me/`) | Se deduce del nombre |
+| `tipo` | `texto`, `texto_largo`, `fecha`, `hora`, `foto`, `audio`, `color`, `enlace` o `whatsapp` (con selector de país; llega solo en números, por ejemplo `51900000000`, listo para `https://wa.me/`) | Se deduce del nombre |
 
 - El orden del archivo es el orden del formulario.
 - Lo que cambies en el panel se conserva al volver a subir la carpeta. Solo se reemplazan los campos que hayas cambiado dentro del archivo.
 - Si el archivo tiene un error, no se sube nada y el panel dice qué corregir.
+
+## Música del cliente
+
+Un campo de tipo `audio` deja que el cliente suba su canción. Solo la piden los productos que lo tengan:
+
+```json
+"musica": { "etiqueta": "Su canción", "tipo": "audio", "ejemplo": "assets/audio/musica.mp3", "opcional": true }
+```
+
+- En el HTML llega como una dirección: `<div id="datos" data-musica="{{musica}}"></div>` y, en JavaScript, `new Audio(datos.dataset.musica)`.
+- `ejemplo` es la canción por defecto: un `.mp3` o `.m4a` de la carpeta. Suena en la demo y también en el regalo si el cliente no sube la suya. Es opcional: sin ella, llega vacío.
+- Si ese archivo no está en la carpeta, el panel avisa y no sube nada.
+- El cliente puede subir un MP3 o M4A de hasta 10 MB.
+- En el panel, **El cliente puede subir su canción** apaga la opción sin tocar la carpeta: suena siempre la canción por defecto.
+- Los celulares no dejan que la música empiece sola: comienza cuando la persona toca algo.
 
 ## Datos del producto desde la carpeta
 

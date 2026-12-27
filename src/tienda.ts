@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { validarDatos, valoresDeEjemplo } from "./campos";
-import { borrarFotos, guardarFotos, recibirDatos } from "./datos";
+import { paraCliente, validarDatos, valoresDeEjemplo } from "./campos";
+import { borrarArchivos, guardarArchivos, recibirDatos } from "./datos";
 import { noEncontrado } from "./errores";
 import { contarEnvio } from "./limite";
 import { aSlug, azar, leerJson, sha256, validar } from "./util";
@@ -57,7 +57,7 @@ tienda.get("/productos", async (c) => {
 
 tienda.get("/productos/:slug", async (c) => {
   const { p, v } = await enVenta(c.env, c.req.param("slug"));
-  return c.json({ ...tarjeta(p), campos: v.campos });
+  return c.json({ ...tarjeta(p), campos: paraCliente(v.campos) });
 });
 
 tienda.get("/productos/:slug/demo", async (c) => {
@@ -84,7 +84,7 @@ tienda.post("/productos/:slug/pedidos", async (c) => {
   const clave = azar(32);
   const ahora = new Date().toISOString();
   try {
-    await guardarFotos(c.env, paginaId, nuevas);
+    await guardarArchivos(c.env, paginaId, nuevas);
     await c.env.DB.batch([
       c.env.DB.prepare(`INSERT INTO pedidos (id, codigo, producto_id, producto_nombre, precio, cliente, contacto, creado_en)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(pedidoId, pedido, p.id, p.nombre, p.precio, cliente, contacto, ahora),
@@ -93,7 +93,7 @@ tienda.post("/productos/:slug/pedidos", async (c) => {
         .bind(paginaId, codigo, pedidoId, p.id, v.numero, JSON.stringify(datos), await sha256(clave), ahora),
     ]);
   } catch (e) {
-    await borrarFotos(c.env, paginaId, nuevas.map((n) => n.nombre)).catch(() => {});
+    await borrarArchivos(c.env, paginaId, nuevas.map((n) => n.nombre)).catch(() => {});
     throw e;
   }
   const { origin } = new URL(c.req.url);

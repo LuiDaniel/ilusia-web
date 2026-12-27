@@ -20,7 +20,7 @@ Límites consultados el 25/12/2026. Los de R2 se añadieron el 26/12/2026; lo qu
 | `/admin/*` | Pantallas del panel | 3 |
 | `/api/tienda/*`, `/api/editar/*` | [Compra y edición del cliente](06-ventas.md) | 2 |
 | `/r/:codigo` | Página vendida | 2 |
-| `/fotos/:pagina/:nombre` | Fotos de los clientes | 2 |
+| `/fotos/:pagina/:nombre` | Fotos y canciones de los clientes | 2 |
 | `/`, `/regalos`, `/p/:slug`, `/crear/:slug`, `/editar/:codigo` | [Pantallas](07-pantallas.md) de la tienda | 3 |
 
 ## Datos
