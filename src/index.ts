@@ -1,11 +1,11 @@
 import { Hono, type Context } from "hono";
 import { acceso, conSesion, mismoOrigen } from "./acceso";
 import { archivos } from "./archivos";
+import { buscadores, conTarjeta } from "./compartir";
 import { ErrorPanel } from "./errores";
 import { limpiar } from "./limpieza";
 import { editar, publico } from "./paginas";
 import { pedidos } from "./pedidos";
-import { escapar } from "./plantilla";
 import { productos } from "./productos";
 import { libro, reclamos } from "./reclamos";
 import { resumenEnVenta, tienda } from "./tienda";
@@ -29,6 +29,7 @@ app.route("/api/libro", libro);
 app.route("/api/tienda", tienda);
 app.route("/api/editar", editar);
 app.route("/", publico);
+app.route("/", buscadores);
 app.route("/", archivos);
 
 // Direcciones con datos variables: todas usan el mismo archivo de public/.
@@ -36,25 +37,34 @@ const pantalla = (archivo: string) => async (c: Context<{ Bindings: Env }>) => {
   const r = await c.env.ASSETS.fetch(new URL(archivo, c.req.url));
   return new Response(r.body, r);
 };
-/** Para que WhatsApp y las redes muestren nombre, texto e imagen al compartir un link. La imagen necesita la dirección completa. */
-function conTarjeta(c: Context, r: Response, t: { titulo?: string; nombre: string; descripcion: string; imagen: string }) {
-  const datos = { "og:type": "website", "og:site_name": "Ilusia", "og:title": t.nombre, "og:description": t.descripcion, "og:image": new URL(t.imagen, c.req.url).href };
-  const etiquetas = Object.entries(datos).filter(([, v]) => v).map(([n, v]) => `<meta property="${n}" content="${escapar(v)}">`).join("");
-  return new HTMLRewriter()
-    .on("title", { element(el) { if (t.titulo) el.setInnerContent(t.titulo); } })
-    .on("head", { element(el) { el.append(etiquetas, { html: true }); } })
-    .transform(r);
-}
 // Estas dos pasan por aquí gracias a "run_worker_first" en wrangler.jsonc; el resto de public/ se sirve directo.
-for (const ruta of ["/", "/regalos"]) {
-  app.get(ruta, async (c) => conTarjeta(c, await pantalla(ruta)(c), {
-    nombre: "Ilusia: un regalo que se abre con un link", descripcion: "Páginas y sorpresas digitales con su nombre, sus fotos y tus palabras.", imagen: "/img/compartir.png",
-  }));
-}
+app.get("/", async (c) => {
+  const { origin } = new URL(c.req.url);
+  return conTarjeta(c, await pantalla("/")(c), {
+    titulo: "Ilusia: regalos digitales personalizados en Perú", nombre: "Ilusia: un regalo que se abre con un link",
+    descripcion: "Regala una página web hecha para esa persona: invitaciones, cartas y sorpresas con su nombre, sus fotos y tus palabras. Se envía por WhatsApp.",
+    datos: { "@graph": [
+      { "@type": "Organization", "@id": `${origin}/#ilusia`, name: "Ilusia", url: `${origin}/`, logo: `${origin}/img/icono-180.png` },
+      { "@type": "WebSite", name: "Ilusia", url: `${origin}/`, inLanguage: "es-PE", publisher: { "@id": `${origin}/#ilusia` } },
+    ] },
+  });
+});
+app.get("/regalos", async (c) => conTarjeta(c, await pantalla("/regalos")(c), {
+  titulo: "Regalos digitales e invitaciones personalizadas · Ilusia",
+  descripcion: "Elige un regalo digital, ponle su nombre, sus fotos y tus palabras, y envíalo por WhatsApp con su propio link.",
+}));
 app.get("/p/:slug", async (c) => {
   const [r, p] = await Promise.all([pantalla("/producto")(c), resumenEnVenta(c.env, c.req.param("slug"))]);
-  if (!p) return r;
-  return conTarjeta(c, r, { titulo: `${p.nombre} · Ilusia`, nombre: p.nombre, descripcion: p.descripcion, imagen: p.portada });
+  if (!p) { r.headers.set("X-Robots-Tag", "noindex"); return r; }
+  const { origin, pathname } = new URL(c.req.url);
+  const descripcion = p.descripcion || `${p.nombre}: personalízalo con tus datos y envíalo por WhatsApp con su propio link.`;
+  return conTarjeta(c, r, {
+    titulo: `${p.nombre} · Ilusia`, nombre: p.nombre, descripcion, imagen: p.portada,
+    datos: {
+      "@type": "Product", name: p.nombre, description: descripcion, image: origin + p.portada,
+      offers: { "@type": "Offer", url: origin + pathname, price: (p.precio / 100).toFixed(2), priceCurrency: "PEN", availability: "https://schema.org/InStock" },
+    },
+  });
 });
 app.get("/crear/:slug", pantalla("/crear"));
 app.get("/editar/:codigo", pantalla("/editar"));

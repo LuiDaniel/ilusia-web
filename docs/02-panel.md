@@ -17,6 +17,8 @@ Lista con portada, nombre, categorías, precio, estado y fecha del último cambi
 
 ### 3. Producto — `/admin/productos/:id`
 
+**Agregar producto** abre `/admin/productos/nuevo`: se sube la carpeta, y su `ficha.json` llena los datos (ver `03-formato-producto.md`), o se empieza escribiendo el nombre.
+
 La misma pantalla sirve para crear y editar. Tiene cuatro partes:
 
 | Parte | Contenido |

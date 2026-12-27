@@ -69,6 +69,26 @@ Junto al `index.html` puedes poner un `campos.json` con las preguntas para el cl
 - Lo que cambies en el panel se conserva al volver a subir la carpeta. Solo se reemplazan los campos que hayas cambiado dentro del archivo.
 - Si el archivo tiene un error, no se sube nada y el panel dice qué corregir.
 
+## Datos del producto desde la carpeta
+
+Con un `ficha.json`, el panel llena solo los datos del producto. Va junto al `index.html` o una carpeta más arriba:
+
+```json
+{
+  "nombre": "Nuestra canción",
+  "direccion": "nuestra-cancion",
+  "descripcion": "Un disco que gira y sus frases al ritmo de la música.",
+  "categorias": ["Música", "Románticos", "Pareja"],
+  "precio": 25.90,
+  "orientacion": "vertical"
+}
+```
+
+- Todos los datos son opcionales. El precio va en soles; las categorías, de la lista del panel.
+- Una imagen `portada.jpg`, `.png` o `.webp` en esos mismos lugares se usa como portada si el producto aún no tiene.
+- Al agregar un producto, se crea ya con esos datos. Si ya existe, el panel llena lo vacío, pregunta antes de cambiar lo demás y espera a que toques **Guardar**. La dirección no cambia.
+- Si la ficha tiene un error, no se sube nada y el panel dice qué corregir.
+
 ## Archivos
 
 - El archivo principal se llama `index.html`, lleva `<head>`, está en UTF-8 y pesa hasta 1 MB.

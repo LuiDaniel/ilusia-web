@@ -1,27 +1,8 @@
 // Formulario del cliente: se dibuja a partir de los campos de cada producto.
 import { $, escapar } from "./comun.js";
+import { reducir } from "./foto.js";
 import { crearTelefono } from "./telefono.js";
 
-const LADO = 1600;
-const MAXIMO = 2 * 1024 * 1024;
-
-/** Reduce la foto y, al volver a dibujarla, elimina la ubicación que guardan los celulares. */
-async function reducir(archivo) {
-  const imagen = await createImageBitmap(archivo, { imageOrientation: "from-image" });
-  const escala = Math.min(1, LADO / Math.max(imagen.width, imagen.height));
-  const lienzo = document.createElement("canvas");
-  lienzo.width = Math.round(imagen.width * escala);
-  lienzo.height = Math.round(imagen.height * escala);
-  const ctx = lienzo.getContext("2d");
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, lienzo.width, lienzo.height);
-  ctx.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  for (const calidad of [0.85, 0.6, 0.35]) {
-    const blob = await new Promise((listo) => lienzo.toBlob(listo, "image/jpeg", calidad));
-    if (blob && blob.size <= MAXIMO) return blob;
-  }
-  throw new Error("muy pesada");
-}
 const comoDatos = (blob) => new Promise((listo) => {
   const lector = new FileReader();
   lector.onload = () => listo(lector.result);

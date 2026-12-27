@@ -29,6 +29,18 @@
   <main class="ancho">
     <a class="volver" href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg>Productos</a>
     <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div class="nuevo pila" id="nuevo" hidden>
+      <h1>Producto nuevo</h1>
+      <section class="bloque" id="zona-nuevo">
+        <div class="soltar"><svg class="ico" aria-hidden="true"><use href="#i-subir"/></svg><div><b>Subir la carpeta del producto</b><span class="suave chico" id="nuevo-ayuda">Elígela o arrástrala aquí. Si trae ficha.json y portada, el nombre, el precio, la descripción y las categorías se llenan solos.</span></div>
+          <input id="subir-nuevo" type="file" webkitdirectory multiple aria-label="Subir la carpeta del producto" aria-describedby="nuevo-ayuda"></div>
+      </section>
+      <form class="bloque" id="a-mano">
+        <div><h2>O empieza sin carpeta</h2><p class="suave chico">Escribe el nombre y completa lo demás después.</p></div>
+        <div class="campo"><label for="nombre-nuevo">Nombre</label><input id="nombre-nuevo" maxlength="60" autocomplete="off" required></div>
+        <div class="botones"><button class="boton claro" id="crear">Crear</button></div>
+      </form>
+    </div>
     <div id="contenido" hidden>
       <div class="titulo"><div class="con-estado"><h1 id="titulo"></h1><span class="estado" id="estado"></span></div></div>
       <div class="con-vista">
@@ -56,7 +68,7 @@
             <fieldset id="orientacion" aria-describedby="orientacion-ayuda"><legend class="rotulo">¿Cómo se mira?</legend>
               <div class="selector"><label><input type="radio" name="orientacion" value="vertical" checked><span>Vertical</span></label><label><input type="radio" name="orientacion" value="horizontal"><span>Horizontal</span></label></div>
               <p class="suave chico" id="orientacion-ayuda">Horizontal: en la tienda se muestra en un celular acostado y en grande.</p></fieldset>
-            <div class="soltar"><svg class="ico" aria-hidden="true"><use href="#i-subir"/></svg><div><b>Subir la carpeta del regalo</b><span class="suave chico" id="subir-ayuda">Elígela o arrástrala aquí. Debe tener un index.html. Hasta 15 MB por archivo y 40 MB en total.</span></div>
+            <div class="soltar"><svg class="ico" aria-hidden="true"><use href="#i-subir"/></svg><div><b>Subir la carpeta del regalo</b><span class="suave chico" id="subir-ayuda">Elígela o arrástrala aquí. Debe tener un index.html; también se leen su ficha.json y su portada. Hasta 15 MB por archivo y 40 MB en total.</span></div>
               <input id="subir" type="file" webkitdirectory multiple aria-label="Subir la carpeta del regalo" aria-describedby="subir-ayuda"></div>
             <div class="sueltos"><label class="boton claro">Subir solo algunos archivos<input class="oculto" id="subir-sueltos" type="file" multiple accept=".html,.css,.js,.webp,.jpg,.jpeg,.png,.svg,.gif,.mp3,.m4a,.mp4,.webm,.woff,.woff2,.json"></label><p class="suave chico" id="avance" role="status"></p></div>
             <p class="suave chico" id="omitidos" hidden></p>

@@ -1,4 +1,4 @@
-import { $, api, escapar, mostrarError, precio, preguntar } from "./comun.js";
+import { $, api, escapar, mostrarError, precio } from "./comun.js";
 import { alEscribir, crearFiltro, NOMBRE_ESTADO } from "./admin.js";
 
 const ficha = (p) => `<li class="ficha">
@@ -18,22 +18,12 @@ async function cargar() {
     $("cuantos").textContent = `${productos.length} ${productos.length === 1 ? "producto" : "productos"}`;
     $("lista").innerHTML = productos.length ? `<ul class="rejilla">${productos.map(ficha).join("")}</ul>`
       : estado || buscar ? `<div class="vacio"><h2>No hay productos que coincidan</h2><p>Prueba con otro nombre o cambia el estado.</p></div>`
-      : `<div class="vacio"><h2>Agrega tu primer producto</h2><p>Sube una página HTML y elige qué podrá personalizar tu cliente. Quedará como borrador hasta que la publiques.</p></div>`;
+      : `<div class="vacio"><h2>Agrega tu primer producto</h2><p>Sube su carpeta y elige qué podrá personalizar tu cliente. Quedará como borrador hasta que la publiques.</p></div>`;
   } catch (e) {
     if (turno === ultima) mostrarError($("alerta"), e);
   }
 }
 const filtro = crearFiltro($("filtros"), cargar);
 
-$("agregar").addEventListener("click", async () => {
-  const nombre = await preguntar({ titulo: "Producto nuevo", campo: { etiqueta: "Nombre", maximo: 60, obligatorio: true }, boton: "Crear" });
-  if (nombre === null) return;
-  try {
-    const { id } = await api("POST", "/admin/productos", { json: { nombre } });
-    location.href = `/admin/productos/${id}`;
-  } catch (e) {
-    mostrarError($("alerta"), e);
-  }
-});
 alEscribir($("buscar"), cargar);
 addEventListener("pageshow", cargar);

@@ -7,6 +7,9 @@
   "secrets": { "required": ["CLAVE_PANEL", "SECRETO_SESION"] },
   // Las pantallas: HTML, CSS y JavaScript.
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/regalos"] },
+  // Solo la dirección principal: las copias de cada versión confundirían a Google.
+  "workers_dev": true,
+  "preview_urls": false,
   // Cuánto dura una página desde que se confirma el pago.
   "vars": { "DURACION_MESES": 12 },
   // Limpieza diaria de pedidos sin pagar y páginas vencidas (hora UTC).
@@ -21,7 +24,6 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Fotos, videos y HTML. KV no pide tarjeta. Para pasar a R2, primero se copian los archivos con las mismas claves
-  // y después se agrega "r2_buckets": [{ "binding": "ARCHIVOS", "bucket_name": "ilusia-archivos" }] (src/almacen.ts).
-  "kv_namespaces": [{ "binding": "ARCHIVOS_KV", "id": "342983bda79b4e8fbc41865387600947" }]
+  // Fotos, videos y HTML (src/almacen.ts).
+  "r2_buckets": [{ "binding": "ARCHIVOS", "bucket_name": "ilusia-archivos" }]
 }

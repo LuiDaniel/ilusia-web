@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { servir } from "./archivos";
+import { conImagen } from "./compartir";
 import { borrarFotos, carpeta, guardarFotos, recibirDatos, valoresParaMostrar } from "./datos";
 import { ErrorPanel, noEncontrado } from "./errores";
 import { sha256 } from "./util";
@@ -34,7 +35,7 @@ publico.get("/r/:codigo", async (c) => {
   const p = await c.env.DB.prepare("SELECT * FROM paginas WHERE codigo = ?").bind(c.req.param("codigo")).first<Pagina>();
   if (!p || p.estado !== "activa") return aviso("No encontramos esta página", "Revisa que el link esté completo o pídeselo de nuevo a quien te lo envió.", 404);
   if (vencida(p)) return aviso("Esta página ya venció", "Quien te la envió puede escribirnos para renovarla.", 410);
-  return mostrarPagina(c.env, p);
+  return conImagen(c, await mostrarPagina(c.env, p), `/archivos/${p.producto_id}/v${p.version}/`);
 });
 
 publico.get("/fotos/:id/:nombre", async (c) => {

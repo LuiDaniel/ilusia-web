@@ -6,9 +6,9 @@
 |---|---|---|
 | Web y servidor | Cloudflare Workers con Hono y TypeScript | 100.000 peticiones/día, 10 ms de CPU por petición |
 | Base de datos | Cloudflare D1 (SQLite) | 5 GB en total |
-| Archivos | Cloudflare KV | 1 GB en total, 1.000 archivos guardados al día |
+| Archivos | Cloudflare R2, almacén `ilusia-archivos` | Cada mes: 10 GB, 1 millón de operaciones de clase A (guardar, listar) y 10 millones de clase B (leer) |
 
-Límites consultados el 25/12/2026. Los de KV se añadieron el 26/12/2026. Cuando haga falta más espacio se puede pasar a R2 (10 GB), que pide una tarjeta: ver `wrangler.jsonc`. Para desarrollar en local no hace falta ninguna cuenta.
+Límites consultados el 25/12/2026. Los de R2 se añadieron el 26/12/2026; lo que pase de ahí se cobra a la tarjeta de la cuenta. Para desarrollar en local no hace falta ninguna cuenta.
 
 ## Rutas
 
@@ -60,7 +60,7 @@ CREATE TABLE intentos_acceso (
 );
 ```
 
-La definición vigente está en `migrations/`. Los archivos se guardan en KV bajo `productos/{id}/` con un nombre aleatorio, y cada versión anota cuáles usa. Así, un archivo que no cambia entre versiones ocupa espacio una sola vez.
+La definición vigente está en `migrations/`. Los archivos se guardan en R2 bajo `productos/{id}/` con un nombre aleatorio, y cada versión anota cuáles usa. Así, un archivo que no cambia entre versiones ocupa espacio una sola vez.
 
 Las tablas `pedidos` y `paginas` están en `migrations/0002_pedidos.sql`. Cada página guarda el producto y la versión con que se compró, y la base impide borrar una versión en uso.
 

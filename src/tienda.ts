@@ -30,6 +30,10 @@ export async function resumenEnVenta(env: Env, slug: string) {
   return p && tarjeta(p);
 }
 
+/** Todos los productos a la venta, para el mapa del sitio. */
+export const enVentaParaMapa = async (env: Env) =>
+  (await env.DB.prepare("SELECT slug, actualizado_en FROM productos WHERE estado = 'publicado' ORDER BY creado_en DESC").all<{ slug: string; actualizado_en: string }>()).results;
+
 async function enVenta(env: Env, slug: string): Promise<{ p: EnVenta; v: Version }> {
   const p = await env.DB.prepare("SELECT * FROM productos WHERE slug = ? AND estado = 'publicado'").bind(slug).first<EnVenta>();
   const v = p && (await leerVersion(env, p.id, p.version_actual));

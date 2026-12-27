@@ -2,12 +2,13 @@ import { $, api, avisar, crearVista, ErrorApi, escapar, mostrarError, ocupado, p
 import { NOMBRE_ESTADO } from "./admin.js";
 import { GRUPOS } from "./categorias.js";
 import { deArrastre, deInput, preparar } from "./carpeta.js";
+import { leerFicha } from "./ficha.js";
+import { reducir } from "./foto.js";
 
 const TIPOS = { texto: "Texto corto", texto_largo: "Texto largo", fecha: "Fecha", hora: "Hora", foto: "Foto", color: "Color", enlace: "Enlace", whatsapp: "WhatsApp" };
 const ICONO_TIPO = { texto: "lapiz", texto_largo: "mensaje", fecha: "fecha", hora: "hora", foto: "foto", color: "color", enlace: "enlace", whatsapp: "llamar" };
 const DATOS = ["nombre", "slug", "descripcion"];
-const id = encodeURIComponent(parteDeRuta(2));
-const ruta = `/admin/productos/${id}`;
+let ruta = `/admin/productos/${encodeURIComponent(parteDeRuta(2))}`; // "nuevo" mientras no se crea
 const vista = crearVista($("vista"), { conTamanos: true });
 
 let p; // lo último que respondió el servidor
@@ -40,14 +41,21 @@ $("grupos").addEventListener("change", () => marcarCategorias());
 
 /* ---------- Pintar ---------- */
 
+/** Pone en el formulario los datos que vengan. */
+function llenar(d) {
+  for (const c of DATOS) if (c in d) $(c).value = d[c];
+  if ("precio" in d) $("precio").value = d.precio === null ? "" : (d.precio / 100).toFixed(2);
+  if (d.categorias) marcarCategorias(d.categorias);
+  if (d.orientacion) {
+    $("orientacion").querySelector(`[value="${d.orientacion}"]`).checked = true;
+    vista.orientar(d.orientacion);
+  }
+}
+
 function recibir(nuevo, { datos = false, conCampos = false } = {}) {
   p = nuevo;
   if (datos) {
-    for (const c of DATOS) $(c).value = p[c];
-    $("precio").value = p.precio === null ? "" : (p.precio / 100).toFixed(2);
-    marcarCategorias(p.categorias);
-    $("orientacion").querySelector(`[value="${p.orientacion}"]`).checked = true;
-    vista.orientar(p.orientacion);
+    llenar(p);
     datosCambiados = false;
   }
   if (conCampos) {
@@ -158,19 +166,24 @@ $("borrar").addEventListener("click", async () => {
 
 /* ---------- Portada y archivos ---------- */
 
+const PESO_PORTADA = 500 * 1024;
+
+async function subirPortada(archivo) {
+  // WhatsApp no muestra imágenes muy pesadas al compartir. Si no se puede leer, el servidor explica por qué.
+  const ligera = archivo.type === "image/jpeg" && archivo.size <= PESO_PORTADA;
+  const cuerpo = ligera ? archivo : await reducir(archivo, { maximo: PESO_PORTADA }).catch(() => archivo);
+  recibir(await api("PUT", `${ruta}/portada`, { cuerpo }));
+}
 $("portada").addEventListener("change", async (e) => {
   const archivo = e.target.files[0];
   if (!archivo) return;
-  await ocupado(e.target, $("alerta"), async () => {
-    recibir(await api("PUT", `${ruta}/portada`, { cuerpo: archivo }));
-    avisar("Portada guardada");
-  });
+  await ocupado(e.target, $("alerta"), async () => { await subirPortada(archivo); avisar("Portada guardada"); });
   e.target.value = "";
 });
 
 const LEIBLES = ["index.html", "campos.json"]; // el servidor los lee: viajan en el formulario
 
-/** Revisa todo, pregunta si los campos cambian, sube los archivos de a tres y crea la versión. */
+/** Revisa todo, pregunta si los campos cambian, sube los archivos de a tres y crea la versión. Devuelve false si se canceló. */
 async function nuevaVersion({ archivos = [], quitar = [], omitidos = [] }) {
   const formulario = (subidos) => {
     const f = new FormData();
@@ -184,7 +197,7 @@ async function nuevaVersion({ archivos = [], quitar = [], omitidos = [] }) {
   const { diferencias: d } = await api("POST", `${ruta}/versiones?simular=1`, { cuerpo: formulario(lista) });
   if (p.campos.length && (d.agregados.length || d.quitados.length)) {
     const texto = [d.agregados.length && `Se agregan: ${d.agregados.join(", ")}.`, d.quitados.length && `Se quitan: ${d.quitados.join(", ")}.`].filter(Boolean).join(" ");
-    if ((await preguntar({ titulo: "Los campos cambian", texto, boton: "Subir de todos modos" })) === null) return;
+    if ((await preguntar({ titulo: "Los campos cambian", texto, boton: "Subir de todos modos" })) === null) return false;
   }
   let hechos = 0;
   const pendientes = lista.map((_, i) => i);
@@ -211,6 +224,42 @@ async function nuevaVersion({ archivos = [], quitar = [], omitidos = [] }) {
   $("omitidos").textContent = `No se subieron, porque Ilusia no usa ese tipo de archivo: ${omitidos.slice(0, 8).join(", ")}${omitidos.length > 8 ? ` y ${omitidos.length - 8} más` : ""}.`;
   actualizarVista();
   avisar(`Versión ${p.version_actual} guardada`);
+  return true;
+}
+
+/** Ordena lo elegido y lee su ficha.json. Si algo está mal, avisa antes de subir nada. */
+async function abrirCarpeta(elegidos, actuales) {
+  let carpeta;
+  try { carpeta = preparar(elegidos, actuales); } catch (e) { throw new ErrorApi(400, { mensaje: e.message }); }
+  const { datos, errores } = carpeta.ficha ? leerFicha(await carpeta.ficha.text()) : { datos: {}, errores: [] };
+  if (errores.length) throw new ErrorApi(400, { mensaje: "No se subió nada. Corrige ficha.json y vuelve a intentar.", detalles: errores });
+  return { ...carpeta, datos };
+}
+
+const ROTULOS = { nombre: "nombre", descripcion: "descripción", precio: "precio", categorias: "categorías", orientacion: "cómo se mira" };
+
+/**
+ * Llena el formulario con los datos de la ficha; se guardan con el botón de siempre.
+ * Lo que ya tenía otro valor solo se cambia si la persona acepta. La dirección no se toca: rompería los links compartidos.
+ */
+async function usarFicha(datos) {
+  let precioActual;
+  try { precioActual = leerPrecio(); } catch { precioActual = NaN; }
+  const actual = { nombre: $("nombre").value.trim(), descripcion: $("descripcion").value.trim(), precio: precioActual, categorias: leerCategorias(), orientacion: leerOrientacion() };
+  const comparable = (v) => JSON.stringify(Array.isArray(v) ? [...v].sort() : v);
+  const vacio = (v) => v === null || v.length === 0;
+  const distintos = Object.keys(ROTULOS).filter((c) => c in datos && comparable(datos[c]) !== comparable(actual[c]));
+  const ocupados = distintos.filter((c) => !vacio(actual[c]));
+  const todos = !ocupados.length || (await preguntar({
+    titulo: "¿Usar los datos de la carpeta?", boton: "Usar los de la carpeta",
+    texto: `Su ficha.json trae otros datos en: ${ocupados.map((c) => ROTULOS[c]).join(", ")}. Si cancelas, se queda lo que ya tienes en el panel.`,
+  })) !== null;
+  const usar = todos ? distintos : distintos.filter((c) => !ocupados.includes(c));
+  if (!usar.length) return;
+  llenar(Object.fromEntries(usar.map((c) => [c, datos[c]])));
+  datosCambiados = true;
+  pintarCambios();
+  avisar("Datos llenados. Revísalos y guarda");
 }
 
 let subiendo = false;
@@ -223,9 +272,10 @@ async function recibirArchivos(leer) {
   try {
     const elegidos = await leer();
     if (!elegidos.length) return;
-    let listo;
-    try { listo = preparar(elegidos, p.archivos.map((a) => a.nombre)); } catch (e) { throw new ErrorApi(400, { mensaje: e.message }); }
-    await nuevaVersion(listo);
+    const { datos, portada, ...carpeta } = await abrirCarpeta(elegidos, p.archivos.map((a) => a.nombre));
+    if (carpeta.archivos.length && !(await nuevaVersion(carpeta))) return;
+    await usarFicha(datos);
+    if (portada && !p.portada) await subirPortada(portada);
   } catch (e) {
     mostrarError($("alerta-archivos"), e);
   } finally {
@@ -236,15 +286,20 @@ async function recibirArchivos(leer) {
     $("avance").textContent = "";
   }
 }
-for (const id of ["subir", "subir-sueltos"]) $(id).addEventListener("change", (e) => recibirArchivos(async () => deInput(e.target)));
-$("zona-archivos").addEventListener("dragover", (e) => { e.preventDefault(); $("zona-archivos").toggleAttribute("data-encima", true); });
-$("zona-archivos").addEventListener("dragleave", (e) => { if (!$("zona-archivos").contains(e.relatedTarget)) $("zona-archivos").toggleAttribute("data-encima", false); });
-$("zona-archivos").addEventListener("drop", (e) => {
-  e.preventDefault();
-  $("zona-archivos").toggleAttribute("data-encima", false);
-  const leidos = deArrastre(e.dataTransfer);
-  recibirArchivos(() => leidos);
-});
+
+/** `alRecibir` obtiene una función que entrega los archivos elegidos o arrastrados. */
+function crearZona(zona, entradas, alRecibir) {
+  for (const x of entradas) x.addEventListener("change", () => alRecibir(async () => deInput(x)));
+  zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.toggleAttribute("data-encima", true); });
+  zona.addEventListener("dragleave", (e) => { if (!zona.contains(e.relatedTarget)) zona.toggleAttribute("data-encima", false); });
+  zona.addEventListener("drop", (e) => {
+    e.preventDefault();
+    zona.toggleAttribute("data-encima", false);
+    const leidos = deArrastre(e.dataTransfer);
+    alRecibir(() => leidos);
+  });
+}
+crearZona($("zona-archivos"), [$("subir"), $("subir-sueltos")], recibirArchivos);
 $("archivos").addEventListener("click", (e) => {
   const boton = e.target.closest("[data-quitar]");
   if (boton) ocupado(boton, $("alerta-archivos"), () => nuevaVersion({ quitar: [boton.dataset.quitar] }));
@@ -305,10 +360,55 @@ for (const c of [...DATOS, "categorias", "precio"]) $(c).addEventListener("input
 $("slug").addEventListener("input", () => { $("slug-muestra").textContent = $("slug").value; });
 addEventListener("beforeunload", (e) => { if (datosCambiados || camposCambiados || subiendo) e.preventDefault(); });
 
-try {
-  recibir(await api("GET", ruta), { datos: true, conCampos: true });
+/* ---------- Empezar ---------- */
+
+function mostrar(producto) {
+  recibir(producto, { datos: true, conCampos: true });
+  $("nuevo").hidden = true;
   $("contenido").hidden = false;
   actualizarVista();
-} catch (e) {
-  mostrarError($("alerta"), e);
+}
+
+async function crear(datos) {
+  const producto = await api("POST", "/admin/productos", { json: datos }).catch((e) => {
+    if (e.codigo === "slug_repetido") e.message += " Si es el mismo producto, ábrelo desde la lista y sube ahí la carpeta.";
+    throw e;
+  });
+  ruta = `/admin/productos/${producto.id}`;
+  history.replaceState(null, "", ruta);
+  mostrar(producto);
+}
+
+/** Sin ficha.json, el nombre sale de la carpeta: "nuestra-cancion" pasa a "Nuestra cancion". */
+function nombreDeCarpeta(elegidos) {
+  const partes = elegidos[0].ruta.split("/");
+  const nombre = partes.length > 1 && partes[0] !== "pagina" ? partes[0].replace(/[-_]+/g, " ").trim().slice(0, 60) : "";
+  return nombre ? nombre.charAt(0).toUpperCase() + nombre.slice(1) : "Producto nuevo";
+}
+
+if (parteDeRuta(2) === "nuevo") {
+  document.title = "Producto nuevo · Ilusia";
+  $("nuevo").hidden = false;
+  crearZona($("zona-nuevo"), [$("subir-nuevo")], (leer) => ocupado($("subir-nuevo"), $("alerta"), async () => {
+    const elegidos = await leer();
+    if (!elegidos.length) return;
+    try {
+      const { datos, archivos } = await abrirCarpeta(elegidos, []);
+      if (!archivos.some((a) => a.nombre === "index.html")) throw new ErrorApi(400, { mensaje: "Elige la carpeta del producto, con su index.html." });
+      await crear({ nombre: nombreDeCarpeta(elegidos), ...datos });
+    } finally {
+      $("subir-nuevo").value = "";
+    }
+    await recibirArchivos(async () => elegidos);
+  }));
+  $("a-mano").addEventListener("submit", (e) => {
+    e.preventDefault();
+    ocupado($("crear"), $("alerta"), () => crear({ nombre: $("nombre-nuevo").value.trim() }));
+  });
+} else {
+  try {
+    mostrar(await api("GET", ruta));
+  } catch (e) {
+    mostrarError($("alerta"), e);
+  }
 }

@@ -67,6 +67,8 @@ code { font: 600 .9375rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: 
 
 /* ---------- Pedido y producto: trabajo a la izquierda, celular a la derecha ---------- */
 .con-vista { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 28px; align-items: start; }
+.nuevo { max-width: 640px; }
+.nuevo h1 { margin-bottom: 8px; }
 .pila { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .gestion .bloque { gap: 18px; padding: 26px; border-radius: 28px; min-width: 0; }
 .gestion .bloque h2 { font-size: 1.3125rem; }

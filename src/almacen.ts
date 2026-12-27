@@ -1,4 +1,4 @@
-// Dónde viven las fotos, los videos y los HTML. Se usa KV (que no pide tarjeta), o R2 si está conectado en wrangler.jsonc.
+// Dónde viven las fotos, los videos y los HTML. Se usa R2; si no está conectado en wrangler.jsonc, KV (el almacén anterior).
 // Cada archivo se guarda una sola vez con una clave única y nunca se reescribe: por eso las demoras de KV no se notan.
 
 export type Tramo = { offset: number; length: number };

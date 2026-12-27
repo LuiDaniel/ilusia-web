@@ -57,7 +57,40 @@ it("el link de un producto lleva su nombre y portada para compartirlo", async ()
   const { texto } = await ver("/p/regalo");
   expect(texto).toContain("<title>Regalo · Ilusia</title>");
   expect(texto).toMatch(/<meta property="og:image" content="https:\/\/ilusia\.test\/portadas\/[^"]+">/);
-  expect((await ver("/p/secreto")).texto).not.toContain("og:title");
+  const datos = JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/.exec(texto)![1]!);
+  expect(datos).toMatchObject({ "@type": "Product", name: "Regalo", offers: { price: "25.00", priceCurrency: "PEN", url: `${ORIGEN}/p/regalo` } });
+  const falta = await ver("/p/secreto");
+  expect(falta.texto).not.toContain("og:title");
+  expect(falta.cabeceras.get("X-Robots-Tag")).toBe("noindex");
+});
+
+it("la descripción de un producto no puede meter código en la página", async () => {
+  const malo = `</script><script>alert(1)</script>"><img src=x>`;
+  await api("PATCH", `/${producto}`, { descripcion: malo });
+  const { texto } = await ver("/p/regalo");
+  expect(texto).not.toContain("<script>alert(1)");
+  expect(texto).not.toContain("<img src=x>");
+  expect(JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/.exec(texto)![1]!).description).toBe(malo);
+  await api("PATCH", `/${producto}`, { descripcion: "" });
+});
+
+it("el mapa del sitio lista solo lo que está a la venta", async () => {
+  const oculto = (await api("POST", "", { nombre: "Borrador secreto", precio: 100 })).datos;
+  const { texto, cabeceras } = await ver("/sitemap.xml");
+  expect(cabeceras.get("Content-Type")).toContain("xml");
+  expect(texto).toContain(`<loc>${ORIGEN}/p/regalo</loc>`);
+  expect(texto).toContain(`<loc>${ORIGEN}/regalos</loc>`);
+  expect(texto).not.toContain(oculto.slug);
+});
+
+it("el link de un regalo lleva imagen al compartirlo y no sale en Google", async () => {
+  const { id, codigo } = await comprar();
+  await api("POST", `pedidos/${id}/confirmar`);
+  const { estado, texto, cabeceras } = await ver(`/r/${codigo}`);
+  expect(estado).toBe(200);
+  expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir.jpg">`);
+  expect(cabeceras.get("X-Robots-Tag")).toBe("noindex");
+  expect(cabeceras.get("Content-Security-Policy")).toContain("sandbox");
 });
 
 it("la orientación elegida en el panel llega a la tienda, a la edición y al pedido", async () => {
