@@ -2,7 +2,7 @@
 
 Tienda de detalles digitales: páginas web personalizables (invitaciones, cartas, sorpresas) que el cliente compra y comparte con un link propio.
 
-**Estado:** la web completa funciona en local, con la tienda y el panel ya diseñados. La base de datos y el almacén de archivos ya existen en Cloudflare; falta poner las dos claves y publicarla.
+**Estado:** publicada en https://ilusia.daetrym.workers.dev desde el 26/12/2026. Para subir cambios: `npm run publicar`.
 
 ## Idea central
 
