@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalos horizontales y verticales · Ilusia</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; --a1: #6dbfc6; --tinta: #1d1d1f; --suave: #37373e; --letra: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+main { width: min(1160px, 100% - 40px); margin: 0 auto; padding: 56px 0 96px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+main > p { max-width: 62ch; margin-top: 14px; color: var(--suave); }
+section { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgb(0 0 0 / .2); }
+h2 { display: flex; align-items: center; gap: 14px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
+h2 b { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c1); color: #fff; font-size: 1.25rem; letter-spacing: 0; }
+section > p { max-width: 68ch; margin-top: 10px; color: var(--suave); }
+.caso { margin: 30px 0 12px; font-weight: 650; }
+
+/* La página del regalo, resumida */
+.ficha { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.ficha.ancha { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.tarima { display: grid; place-items: center; min-width: 0; padding: 44px 28px; border-radius: 44px; background: linear-gradient(160deg, color-mix(in srgb, var(--c3) 70%, transparent), color-mix(in srgb, var(--c2) 75%, transparent)); }
+.info h3 { font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.info .precio { margin-top: 12px; font-size: 1.25rem; font-weight: 600; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--a1); color: var(--tinta); font: 600 1.0625rem/1 var(--letra); cursor: pointer; }
+.boton.claro { background: rgb(0 0 0 / .1); }
+.ancha .info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.ancha .botones { margin-top: 0; }
+
+/* El celular: --w es su lado largo o corto según cómo esté */
+.cel { position: relative; container-type: size; border-radius: 9cqmin; background: #0b0b0c; box-shadow: inset 0 0 0 2px #46464b, 0 40px 80px -24px rgb(0 0 0 / .5); }
+.cel.de-pie { width: min(264px, 100%); aspect-ratio: 312 / 640; border-radius: 48px; }
+.cel.acostado { width: 100%; aspect-ratio: 640 / 312; border-radius: clamp(28px, 5vw, 48px); }
+.ancha .cel.acostado { max-width: 940px; border-radius: clamp(28px, 8vw, 84px); }
+.pantalla { position: absolute; inset: 3cqmin; overflow: hidden; border-radius: inherit; border-radius: calc(clamp(28px, 5vw, 48px) - 8px); background: #000; }
+.ancha .pantalla { border-radius: calc(clamp(28px, 8vw, 84px) - 12px); }
+.de-pie .pantalla { border-radius: 40px; }
+.isla { position: absolute; z-index: 2; border-radius: 99px; background: #000; }
+.de-pie .isla { top: 5.5cqw; left: 50%; width: 29cqw; height: 8.600cqw; translate: -50%; }
+/* Acostado va sin isla: taparía el regalo. */
+.acostado .isla, .giro .isla { display: none; }
+.peli { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* La invitación de hoy dentro de un celular de pie: se acuesta ella sola */
+.girada { position: absolute; top: 0; left: 100%; width: calc(100cqh - 6cqw); height: calc(100cqw - 6cqw); transform: rotate(90deg); transform-origin: 0 0; }
+.carta { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; padding: 20px; background: linear-gradient(170deg, var(--c3), var(--c2) 46%, var(--c1)); color: #fff; text-align: center; }
+.carta svg { width: 84px; }
+.carta b { font-size: 1.625rem; line-height: 1.1; letter-spacing: -.02em; }
+
+/* Opción 3 */
+.giro { position: relative; display: grid; place-items: center; width: 100%; height: 540px; }
+.giro .cel { width: 252px; aspect-ratio: 312 / 640; border-radius: 46px; transition: transform .7s cubic-bezier(.3, 1.2, .4, 1); }
+.giro .pantalla { border-radius: 38px; }
+.giro[data-acostado] .cel { transform: rotate(-90deg); }
+.tarima .boton.girar { margin-top: 18px; }
+.nota { margin-top: 18px; padding: 16px 20px; border-radius: 20px; background: rgb(255 255 255 / .5); }
+.nota + .nota { margin-top: 8px; }
+@media (max-width: 860px) {
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .tarima { padding: 28px 14px; border-radius: 32px; }
+  .giro { height: 540px; }
+  .giro[data-acostado] .cel { transform: rotate(-90deg) scale(min(1, calc((100vw - 76px) / 517px))); }
+}
+@media (prefers-reduced-motion: reduce) { .giro .cel { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cómo mostrar regalos horizontales y verticales</h1>
+  <p>Hoy tu invitación ve un celular de pie y se acuesta para caber. Por eso hay que torcer la cabeza. Estas son tres formas de resolverlo.</p>
+
+  <section>
+    <h2><b>1</b>El celular se acuesta, en el mismo lugar</h2>
+    <p>La página queda como ahora. Si el regalo es horizontal, el celular aparece acostado al lado de la información.</p>
+    <p class="caso">Regalo horizontal</p>
+    <div class="ficha"><div class="tarima"><div class="cel acostado"><div class="isla"></div><div class="pantalla"><img class="peli" alt="Invitación en horizontal"></div></div></div><div class="info" data-info></div></div>
+    <p class="nota"><b>A favor:</b> es el cambio más sencillo y todas las páginas quedan iguales.</p>
+    <p class="nota"><b>En contra:</b> el regalo horizontal se ve pequeño, y es el que más detalle tiene.</p>
+  </section>
+
+  <section>
+    <h2><b>2</b>El horizontal en grande, como en el cine</h2>
+    <p>El regalo horizontal ocupa todo el ancho y la información va debajo. El vertical se queda como está hoy, al lado.</p>
+    <p class="caso">Regalo horizontal</p>
+    <div class="ficha ancha"><div class="tarima"><div class="cel acostado"><div class="isla"></div><div class="pantalla"><img class="peli" alt="Invitación en horizontal"></div></div></div><div class="info" data-info></div></div>
+    <p class="caso">Regalo vertical</p>
+    <div class="ficha"><div class="tarima"><div class="cel de-pie"><div class="isla"></div><div class="pantalla"><div class="carta" data-carta></div></div></div></div><div class="info" data-info="Ejemplo vertical"></div></div>
+    <p class="nota"><b>A favor:</b> cada regalo se ve en su mejor forma, y los videos lucen.</p>
+    <p class="nota"><b>En contra:</b> hay dos formas de página, y el precio queda un poco más abajo.</p>
+  </section>
+
+  <section>
+    <h2><b>3</b>El celular gira</h2>
+    <p>Todos empiezan de pie. Si el regalo es horizontal, el celular gira solo, como cuando la persona voltea el suyo. También hay un botón para girarlo.</p>
+    <p class="caso">Regalo horizontal</p>
+    <div class="ficha"><div class="tarima"><div class="giro" id="giro"><div class="cel de-pie"><div class="isla"></div><div class="pantalla"><div class="girada"><img class="peli" alt="Invitación en horizontal"></div></div></div></div><button class="boton claro girar" type="button" id="girar">Girar el celular</button></div><div class="info" data-info></div></div>
+    <p class="nota"><b>A favor:</b> es el más llamativo, y enseña que hay que voltear el celular.</p>
+    <p class="nota"><b>En contra:</b> acostado queda del mismo tamaño que en la opción 1, y el giro puede cansar si se repite en cada visita.</p>
+  </section>
+</main>
+<script>
+const PORTADA = "http://localhost:8787/portadas/76caa4a7-db78-4786-aa04-f9d256b22299/bc8a99b9-b4d4-42f2-bd85-7c02bb4793fc.png";
+document.querySelectorAll(".peli").forEach((i) => { i.src = PORTADA; });
+document.querySelectorAll("[data-info]").forEach((d) => {
+  d.innerHTML = `<div><h3>${d.dataset.info || "Invitacion Avengers Doomsday"}</h3>${d.dataset.info ? "" : '<p class="precio">S/ 22.00</p>'}</div><div class="botones"><span class="boton">Personalizar</span><span class="boton claro">Ver demo completa</span></div>`;
+});
+document.querySelector("[data-carta]").innerHTML = '<svg viewBox="0 0 200 150" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M62 140 C78 118 92 92 100 66 C70 4 8 4 20 46 C30 80 74 70 100 66 C126 70 170 80 180 46 C192 4 130 4 100 66 C108 92 122 118 138 140"/></svg><b>Un regalo de pie</b>';
+const giro = document.getElementById("giro");
+document.getElementById("girar").onclick = () => giro.toggleAttribute("data-acostado");
+// Gira solo la primera vez que se ve.
+const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); setTimeout(() => giro.setAttribute("data-acostado", ""), 900); } }, { threshold: .7 });
+ojo.observe(giro);
+</script>
+</body>
+</html>

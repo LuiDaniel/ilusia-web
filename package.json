@@ -1,0 +1,24 @@
+{
+  "name": "ilusia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "node scripts/preparar.mjs && wrangler d1 migrations apply ilusia --local",
+    "dev": "wrangler dev",
+    "celular": "node scripts/celular.mjs",
+    "publicar": "vitest run && wrangler d1 migrations apply ilusia --remote && wrangler deploy",
+    "test": "vitest run",
+    "revisar": "tsc --noEmit",
+    "tipos": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

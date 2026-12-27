@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fondos para el celular · Ilusia</title>
+  <link rel="stylesheet" href="../public/css/tienda.css">
+  <link rel="stylesheet" href="fondos.css">
+  <style>
+    main { padding-block: 56px 80px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); }
+    main > p { margin-top: 10px; color: var(--medio); }
+    .fondos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; margin-top: 44px; list-style: none; }
+    .fondos li { display: grid; justify-items: center; align-content: start; text-align: center; }
+    .fondos .celular { zoom: .84; }
+    .fondos h2 { margin-top: 22px; font-size: 1.375rem; letter-spacing: -.015em; }
+    .fondos li > p { max-width: 30ch; margin: 4px 0 16px; color: var(--medio); }
+    .fondos .notificacion { cursor: default; }
+    @media (max-width: 900px) { .fondos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .fondos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <script src="../public/js/piezas.js"></script>
+  <main class="ancho">
+  <h1>Fondos para el celular</h1>
+  <p>Seis opciones con la hora y el mensaje encima. Toca "Verlo en la página" para verlo con la animación.</p>
+  <ol class="fondos">
+  <li data-fondo="1">
+    <div class="celular"><div class="pantalla"><div class="isla"></div>
+      <div class="reloj"><p class="dia"></p><strong class="hora"></strong></div>
+      <div class="notificacion vidrio"><span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span><b>Tú</b><span>Hola, Mariana</span></div>
+    </div></div>
+    <h2>1. Atardecer</h2><p>Un poco de durazno arriba y morado abajo. Cálido.</p><a class="boton" href="inicio-animacion.html?fondo=1">Verlo en la página</a>
+  </li>
+  <li data-fondo="2">
+    <div class="celular"><div class="pantalla"><div class="isla"></div>
+      <div class="reloj"><p class="dia"></p><strong class="hora"></strong></div>
+      <div class="notificacion vidrio"><span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span><b>Tú</b><span>Hola, Mariana</span></div>
+    </div></div>
+    <h2>2. Noche</h2><p>Oscuro, con luz lila que sube desde abajo.</p><a class="boton" href="inicio-animacion.html?fondo=2">Verlo en la página</a>
+  </li>
+  <li data-fondo="3">
+    <div class="celular"><div class="pantalla"><div class="isla"></div>
+      <div class="reloj"><p class="dia"></p><strong class="hora"></strong></div>
+      <div class="notificacion vidrio"><span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span><b>Tú</b><span>Hola, Mariana</span></div>
+    </div></div>
+    <h2>3. Niebla</h2><p>Claro y tranquilo, lila casi gris.</p><a class="boton" href="inicio-animacion.html?fondo=3">Verlo en la página</a>
+  </li>
+  <li data-fondo="4">
+    <div class="celular"><div class="pantalla"><div class="isla"></div>
+      <div class="reloj"><p class="dia"></p><strong class="hora"></strong></div>
+      <div class="notificacion vidrio"><span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span><b>Tú</b><span>Hola, Mariana</span></div>
+    </div></div>
+    <h2>4. Anochecer</h2><p>De azul noche a rosado. Mezcla frío y cálido.</p><a class="boton" href="inicio-animacion.html?fondo=4">Verlo en la página</a>
+  </li>
+  <li data-fondo="5">
+    <div class="celular"><div class="pantalla"><div class="isla"></div>
+      <div class="reloj"><p class="dia"></p><strong class="hora"></strong></div>
+      <div class="notificacion vidrio"><span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span><b>Tú</b><span>Hola, Mariana</span></div>
+    </div></div>
+    <h2>5. Acuarela</h2><p>Rosa, azul y morado que se funden.</p><a class="boton" href="inicio-animacion.html?fondo=5">Verlo en la página</a>
+  </li>
+  <li data-fondo="6">
+    <div class="celular"><div class="pantalla"><div class="isla"></div>
+      <div class="reloj"><p class="dia"></p><strong class="hora"></strong></div>
+      <div class="notificacion vidrio"><span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span><b>Tú</b><span>Hola, Mariana</span></div>
+    </div></div>
+    <h2>6. Luz detrás</h2><p>Morado, con la luz justo detrás del mensaje.</p><a class="boton" href="inicio-animacion.html?fondo=6">Verlo en la página</a>
+  </li>
+  </ol>
+  </main>
+  <script>
+    const ahora = new Date();
+    document.querySelectorAll(".hora").forEach((e) => (e.textContent = ahora.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", hour12: false })));
+    document.querySelectorAll(".dia").forEach((e) => (e.textContent = ahora.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })));
+  </script>
+</body>
+</html>

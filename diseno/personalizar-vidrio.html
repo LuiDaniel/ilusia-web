@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" data-fondo="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuesta de personalizar · Ilusia</title>
+  <link rel="stylesheet" href="vidrio.css">
+</head>
+<body class="con-barra">
+  <script src="vidrio.js"></script>
+  <header class="barra vidrio">
+    <a class="logo" href="inicio-vidrio.html">Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="inicio-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="catalogo-vidrio.html" aria-current="true"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="inicio-vidrio.html#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="catalogo-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main class="ancho taller">
+    <div id="zona-formulario">
+      <a class="volver" href="producto-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg>Volver al producto</a>
+      <h1>Hazlo suyo</h1>
+      <form class="formulario" id="formulario" novalidate>
+        <!-- Los campos salen de cada producto. Estos son de muestra. -->
+        <section class="bloque">
+          <h2>Tu regalo</h2>
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" maxlength="24" autocomplete="off" placeholder="Su nombre" aria-describedby="e-nombre"><p class="error" id="e-nombre"></p></div>
+          <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" maxlength="160" placeholder="Lo que quieres decirle" aria-describedby="e-mensaje"></textarea><p class="ayuda" id="cuenta"></p><p class="error" id="e-mensaje"></p></div>
+          <div class="campo"><p class="rotulo" id="r-foto">Foto</p>
+            <div class="foto"><i id="sin-foto"><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg></i><img id="mini" alt="" hidden><div><b id="t-foto">Elegir una foto</b><span class="suave">JPG o PNG</span></div><input id="foto" type="file" accept="image/*" aria-labelledby="r-foto t-foto"></div>
+          </div>
+          <div class="campo"><label for="fecha">Fecha <span>(opcional)</span></label><input id="fecha" type="date"></div>
+        </section>
+        <section class="bloque">
+          <div><h2>Tus datos</h2><p class="suave">Solo los usamos para coordinar tu pedido.</p></div>
+          <div class="campo"><label for="cliente">Tu nombre</label><input id="cliente" maxlength="60" autocomplete="name" aria-describedby="e-cliente"><p class="error" id="e-cliente"></p></div>
+          <div class="campo"><label for="contacto">Tu WhatsApp</label><input id="contacto" type="tel" maxlength="25" autocomplete="tel" aria-describedby="a-contacto e-contacto"><p class="ayuda" id="a-contacto">Con el código de tu país, por ejemplo +591.</p><p class="error" id="e-contacto"></p></div>
+        </section>
+        <div class="enviar"><button class="boton"><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg>Enviar pedido</button><p class="suave">Todavía no pagas nada. En el siguiente paso verás cómo hacerlo.</p><p role="status" id="estado" style="font-weight:600"></p></div>
+      </form>
+    </div>
+
+    <section class="vista" id="vista" aria-label="Así va quedando">
+      <button class="tirador" type="button" id="tirador" aria-label="Cerrar la vista previa"></button>
+      <div class="tarima">
+        <div class="celular"><div class="pantalla"><div class="isla"></div>
+          <!-- Aquí irá el producto real. Esta muestra solo enseña cómo se actualiza al escribir. -->
+          <div class="muestra" id="muestra"><img id="v-foto" alt="Tu foto" hidden><strong id="v-nombre"></strong><p id="v-mensaje"></p><p id="v-fecha"></p></div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="velo" id="velo"></div>
+  <div class="barra-compra vidrio" id="barra-vista"><b id="resumen">Tu regalo</b><button class="boton" type="button" id="ver"><svg class="ico" aria-hidden="true"><use href="#i-ver"/></svg>Ver cómo queda</button></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function actualizar() {
+      const nombre = $("nombre").value.trim() || "Su nombre";
+      $("v-nombre").textContent = nombre;
+      $("resumen").textContent = $("nombre").value.trim() ? `Para ${nombre}` : "Tu regalo";
+      $("muestra").style.setProperty("--ajuste", Math.min(1, 9 / Math.max(...nombre.split(" ").map((x) => x.length))).toFixed(2));
+      $("v-mensaje").textContent = $("mensaje").value.trim() || "Aquí aparecerá tu mensaje.";
+      $("v-fecha").textContent = $("fecha").value ? new Date(`${$("fecha").value}T00:00`).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }) : "";
+      $("cuenta").textContent = `${$("mensaje").value.length} de ${$("mensaje").maxLength} caracteres`;
+    }
+    const FALTA = { nombre: "Escribe su nombre.", mensaje: "Escribe un mensaje.", cliente: "Escribe tu nombre.", contacto: "Escribe tu WhatsApp para poder avisarte." };
+    const error = (id, texto) => { $(`e-${id}`).textContent = texto; texto ? $(id).setAttribute("aria-invalid", "true") : $(id).removeAttribute("aria-invalid"); };
+    $("formulario").addEventListener("input", (e) => { if (FALTA[e.target.id]) error(e.target.id, ""); $("estado").textContent = ""; actualizar(); });
+    $("formulario").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const faltan = Object.keys(FALTA).filter((id) => { const mal = !$(id).value.trim(); error(id, mal ? FALTA[id] : ""); return mal; });
+      if (faltan.length) $(faltan[0]).focus();
+      else $("estado").textContent = "Aquí seguiría la pantalla de pago. Esto es solo una muestra.";
+    });
+    let url;
+    $("foto").addEventListener("change", () => {
+      const archivo = $("foto").files[0];
+      if (!archivo) return;
+      URL.revokeObjectURL(url);
+      url = URL.createObjectURL(archivo);
+      for (const id of ["mini", "v-foto"]) { $(id).src = url; $(id).hidden = false; }
+      $("sin-foto").hidden = true;
+      $("sin-foto").style.display = "none";
+      $("t-foto").textContent = "Cambiar la foto";
+    });
+
+    /* En pantallas chicas la vista previa es una hoja que se arrastra. */
+    const chica = matchMedia("(max-width: 1000px)");
+    const hoja = crearGesto({
+      recorrido: () => $("vista").offsetHeight,
+      pintar(p) {
+        $("vista").style.transform = chica.matches ? `translateY(${((1 - p) * 105).toFixed(2)}%)` : "";
+        $("velo").style.opacity = chica.matches ? Math.max(0, Math.min(1, p)) * .45 : 0;
+      },
+      alCambiar(si) {
+        $("vista").inert = chica.matches && !si;
+        $("velo").style.pointerEvents = chica.matches && si ? "auto" : "none";
+        $("zona-formulario").inert = $("barra-vista").inert = chica.matches && si;
+      },
+    });
+    hoja.arrastrable($("tirador"));
+    const cerrar = () => { hoja.irA(0); $("ver").focus({ preventScroll: true }); };
+    $("ver").addEventListener("click", () => { hoja.irA(1); $("tirador").focus({ preventScroll: true }); });
+    $("velo").addEventListener("click", cerrar);
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && hoja.meta === 1) cerrar(); });
+    chica.addEventListener("change", () => hoja.poner(0));
+
+    actualizar();
+    hoja.poner(0);
+  </script>
+</body>
+</html>

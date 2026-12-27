@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La caja, tres versiones · Ilusia</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; --a1: #6dbfc6; --tinta: #1d1d1f; --suave: #37373e; --letra: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+main { width: min(1320px, 100% - 40px); margin: 0 auto; padding: 56px 0 96px; }
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; }
+main > p { max-width: 60ch; margin: 14px 0 0; color: var(--suave); }
+ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+li { display: grid; gap: 22px; align-content: start; padding: 28px; border-radius: 32px; background: rgb(255 255 255 / .55); }
+h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.375rem; letter-spacing: -.015em; }
+h2 b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c1); color: #fff; font-size: 1.0625rem; }
+li p { margin: -12px 0 0; color: var(--suave); }
+.grande { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.marca { display: flex; align-items: center; gap: .28em; font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; color: #3b3160; }
+svg.m { flex: none; width: 1.12em; height: 1.12em; overflow: visible; }
+.app { display: grid; place-items: center; flex: none; width: 104px; height: 104px; border-radius: 25px; background: linear-gradient(155deg, #7a69b4, #43376f); color: #fff; box-shadow: 0 14px 30px -10px rgb(43 35 64 / .5); }
+.app svg { width: 64px; height: 64px; }
+.barra { display: flex; align-items: center; gap: 18px; height: 70px; padding: 0 10px 0 24px; border-radius: 99px; background: linear-gradient(135deg, #3a3152, #2e2646); color: #f5f5f7; }
+.barra .marca { font-size: 1.3125rem; color: inherit; letter-spacing: -.03em; }
+.barra .marca svg { color: #d9ccff; }
+.barra i { flex: 1; }
+.barra span { font-size: .875rem; font-weight: 550; color: #d5d0e2; }
+.barra em { display: grid; place-items: center; height: 48px; padding: 0 20px; border-radius: 99px; background: var(--a1); color: var(--tinta); font: 600 .9375rem/1 var(--letra); }
+.chicos { display: flex; align-items: center; gap: 18px; color: var(--suave); font-size: .9375rem; }
+.pestana { display: flex; align-items: center; gap: 9px; min-width: 0; height: 38px; padding: 0 16px 0 12px; border-radius: 12px 12px 0 0; background: #f4f2f8; color: var(--tinta); font-size: .8125rem; }
+.ficon { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #57498a; color: #fff; }
+.ficon svg { width: 13px; height: 13px; }
+.ficon.g { width: 32px; height: 32px; border-radius: 8px; } .ficon.g svg { width: 22px; height: 22px; }
+@media (max-width: 860px) { ol { grid-template-columns: minmax(0, 1fr); } li { padding: 22px; } .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 52px; height: 52px; } .barra > span:not(.marca) { display: none; } }
+li { --hueco: #efecf5; } .app, .ficon { --hueco: #5a4a96; } .barra { --hueco: #2e2646; }
+svg.m { width: 1.5em; height: 1.5em; } .marca { gap: .22em; }
+.app svg { width: 80px; height: 80px; } .app { width: 116px; height: 116px; border-radius: 28px; }
+.ficon.g { width: 40px; height: 40px; border-radius: 10px; } .ficon.g svg { width: 31px; height: 31px; } .ficon { width: 20px; height: 20px; } .ficon svg { width: 17px; height: 17px; }
+.barra .marca svg { width: 1.7em; height: 1.7em; }
+.uno { color: #1d1d1f; } .uno svg { display: block; width: 40px; height: 40px; }
+.muestra { display: grid; place-items: center; padding: 18px; border-radius: 24px; background: #efecf5; } .muestra svg { width: min(210px, 60%); height: auto; }
+@media (max-width: 860px) { .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 58px; height: 58px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>La caja, tres versiones</h1>
+  <p>Cada uno se ve en grande, con el nombre, como icono de aplicación, en tu barra de menú, en la pestaña del navegador y en un solo color. Dime el número.</p>
+  <ol id="lista"></ol>
+</main>
+<script>
+// Cada marca se dibuja en 200x200.
+const gr = (id, x1, y1, x2, y2, c) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${c.map((k, i) => `<stop offset="${i / (c.length - 1)}" stop-color="${k}"/>`).join("")}</linearGradient>`;
+const petalo = (x, y, r, l, w, col, extra = "") => `<path transform="translate(${x} ${y}) rotate(${r})" fill="${col}" ${extra} d="M0 6 C${-w} ${-l * .3} ${-w} ${-l} 0 ${-l} C${w} ${-l} ${w} ${-l * .3} 0 6Z"/>`;
+const mezcla = (m, x) => `<g style="mix-blend-mode:${m}">${x}</g>`;
+const M = {
+  cubo(c) { // caja en tres dimensiones con la tapa en el aire
+    const k = (x) => c.mono ? "currentColor" : `url(#${x}-ID)`;
+    const en = (o, a, b) => (u, v) => [o[0] + u * (a[0] - o[0]) + v * (b[0] - o[0]), o[1] + u * (a[1] - o[1]) + v * (b[1] - o[1])];
+    const pol = (pts, f, x = "") => `<path fill="${f}" ${x} d="M${pts.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}Z"/>`;
+    const suave = (f) => c.mono ? "" : `stroke="${f}" stroke-width="3" stroke-linejoin="round"`;
+    const bloque = (cx, cy, dx, dy, h, g) => {
+      const T = [cx, cy - dy], R = [cx + dx, cy], B = [cx, cy + dy], L = [cx - dx, cy], b = ([x, y]) => [x, y + h];
+      const izq = en(L, B, b(L)), der = en(B, R, b(B)), q = (f, u0, u1, v0, v1) => [f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)];
+      return { T, R, B, L, b, arriba: en(T, R, L), izq, der, q, lados: pol([L, B, b(B), b(L)], k(g + "i"), suave(k(g + "i"))) + pol([B, R, b(R), b(B)], k(g + "d"), suave(k(g + "d")))
+        + (c.mono && g === "t" ? "" : pol(q(izq, .39, .61, 0, 1), c.mono ? "var(--hueco)" : k("ci")) + pol(q(der, .39, .61, 0, 1), c.mono ? "var(--hueco)" : k("cd"))) };
+    };
+    const caja = bloque(100, 108, 56, 32, 50, "b"), tapa = bloque(100, 50, 65, 37, 15, "t");
+    const cara = pol([tapa.T, tapa.R, tapa.B, tapa.L], k("s"), suave(k("s")));
+    const cruz = c.mono ? "" : pol(tapa.q(tapa.arriba, .39, .61, 0, 1), c.mono ? "var(--hueco)" : k("cs")) + pol(tapa.q(tapa.arriba, 0, 1, .39, .61), c.mono ? "var(--hueco)" : k("cs"));
+    const corte = c.mono ? `<path stroke="var(--hueco)" stroke-width="5" fill="none" d="M100 140V190M33 48L100 87L167 48M100 87V104"/>` : "";
+    return `<defs>${gr("s-ID", 40, 20, 160, 80, c.s)}${gr("ti-ID", 35, 50, 100, 100, c.ti)}${gr("td-ID", 100, 100, 165, 50, c.td)}${gr("bi-ID", 44, 108, 100, 190, c.bi)}${gr("bd-ID", 156, 108, 100, 190, c.bd)}${gr("cs-ID", 40, 20, 160, 80, c.cs)}${gr("ci-ID", 60, 60, 80, 180, c.ci)}${gr("cd-ID", 140, 60, 120, 180, c.cd)}<radialGradient id="l-ID" gradientUnits="userSpaceOnUse" cx="100" cy="116" r="54">${c.l.map((x, i) => `<stop offset="${i / (c.l.length - 1)}" stop-color="${x}"/>`).join("")}</radialGradient></defs>`
+      + (c.mono ? "" : pol([caja.T, caja.R, caja.B, caja.L], k("l"), suave(k("l")))) + caja.lados + tapa.lados + cara + cruz + corte;
+  },
+  destello(c) { // la tapa se levanta y sale la luz
+    const k = (x) => c.mono ? "currentColor" : `url(#${x}-ID)`;
+    const chispa = (x, y, r, f) => `<path fill="${c.mono ? "currentColor" : f}" d="M${x} ${y - r}C${x + r * .16} ${y - r * .3} ${x + r * .3} ${y - r * .16} ${x + r} ${y}C${x + r * .3} ${y + r * .16} ${x + r * .16} ${y + r * .3} ${x} ${y + r}C${x - r * .16} ${y + r * .3} ${x - r * .3} ${y + r * .16} ${x - r} ${y}C${x - r * .3} ${y - r * .16} ${x - r * .16} ${y - r * .3} ${x} ${y - r}Z"/>`;
+    return `<defs>${gr("bi-ID", 34, 104, 100, 184, c.bi)}${gr("bd-ID", 166, 104, 100, 184, c.bd)}${gr("t-ID", 24, 60, 176, 60, c.t)}${c.mono ? "" : gr("h-ID", 100, 108, 112, 66, c.h)}</defs>
+      ${c.mono ? "" : `<path fill="url(#h-ID)" d="M42 108 L166 66 V108Z"/>`}${chispa(134, 80, 22, c.c1)}${chispa(163, 92, 10, c.c2)}${chispa(103, 95, 9, c.c2)}
+      <path fill="${k("bi")}" d="M34 108 H89 V184 H50 a16 16 0 0 1 -16 -16Z"/><path fill="${k("bd")}" d="M111 108 H166 V168 a16 16 0 0 1 -16 16 H111Z"/>${c.mono ? "" : `<path fill="${c.n}" d="M89 108h22v76h-22z"/>`}
+      <g transform="translate(0 -1) rotate(-20 28 96)"><path fill="${k("t")}" ${c.mono ? 'stroke="var(--hueco)" stroke-width="6"' : ""} d="M30 66 H172 a7 7 0 0 1 7 7 V89 a7 7 0 0 1 -7 7 H30 a7 7 0 0 1 -7 -7 V73 a7 7 0 0 1 7 -7Z"/><path fill="${c.mono ? "var(--hueco)" : c.n}" d="M90 66h22v30h-22z"/></g>`;
+  },
+  lazo(c) { // caja con el lazo de luz como tapa
+    const k = (x) => c.mono ? "currentColor" : `url(#${x}-ID)`, mz = c.mono ? "normal" : c.mezcla, [a, b, d, e] = c.p;
+    const x = c.mono ? 'stroke="var(--hueco)" stroke-width="5"' : "";
+    return `<defs>${gr("bi-ID", 36, 104, 100, 186, c.bi)}${gr("bd-ID", 164, 104, 100, 186, c.bd)}${gr("ti-ID", 24, 70, 100, 100, c.ti)}${gr("td-ID", 176, 70, 100, 100, c.td)}</defs>
+      <g style="isolation:isolate">${mezcla(mz, petalo(100, 72, -66, 72, 27, a, x))}${mezcla(mz, petalo(100, 72, -36, 68, 25, d, x))}${mezcla(mz, petalo(100, 72, 66, 72, 27, b, x))}${mezcla(mz, petalo(100, 72, 36, 68, 25, e, x))}</g>
+      <path fill="${k("ti")}" d="M32 74 H90 V102 H32 a8 8 0 0 1 -8 -8 V82 a8 8 0 0 1 8 -8Z"/><path fill="${k("td")}" d="M110 74 H168 a8 8 0 0 1 8 8 V94 a8 8 0 0 1 -8 8 H110Z"/>
+      <path fill="${k("bi")}" d="M35 109 H90 V186 H51 a16 16 0 0 1 -16 -16Z"/><path fill="${k("bd")}" d="M110 109 H165 V170 a16 16 0 0 1 -16 16 H110Z"/>${c.mono ? "" : `<path fill="${c.n}" d="M90 74h20v28h-20zM90 109h20v77h-20z"/>`}`;
+  },
+};
+const T = {
+  cubo: { color: { s: ["#b9a6f8", "#8f77e2"], ti: ["#7d64d2", "#6a50c0"], td: ["#4b369a", "#5b43ad"], bi: ["#8a70de", "#5f47b4"], bd: ["#4a3699", "#33246f"], cs: ["#a4ecee", "#6fd0d6"], ci: ["#6fd0d6", "#4fb3c0"], cd: ["#3f98a8", "#2c7788"], l: ["#fff", "#e3fafa", "#7fd9de"] },
+    icono: { s: ["#fff", "#e4dbff"], ti: ["#cdbdfa", "#bba8f2"], td: ["#a48fe4", "#b09cec"], bi: ["#dcd0ff", "#b7a4f0"], bd: ["#a08be0", "#8671cb"], cs: ["#8fe6ea", "#6dd0d7"], ci: ["#6dd0d7", "#5bc0c9"], cd: ["#46a9b5", "#3a95a3"], l: ["#fff", "#d9fbfb", "#8fe6ea"] } },
+  destello: { color: { c1: "#4fb3c0", c2: "#8f77e2", h: ["#bff0f2", "#bff0f200"], bi: ["#8f77e2", "#5b43ad"], bd: ["#5b43ad", "#3a2a80"], t: ["#8068d6", "#4a3699"], n: "#74d3d9" }, icono: { c1: "#fff", c2: "#a9eef1", h: ["#8fe6ea99", "#8fe6ea00"], bi: ["#fff", "#d6c8ff"], bd: ["#d9ccff", "#b3a0ee"], t: ["#fff", "#d6c8ff"], n: "#6dd0d7" } },
+  lazo: { color: { p: ["#b39df7", "#7ed6db", "#8268da", "#4fb3c0"], mezcla: "multiply", bi: ["#8f77e2", "#5b43ad"], bd: ["#6fd0d6", "#3f98a8"], ti: ["#7d64d2", "#4b369a"], td: ["#4fb3c0", "#2f8294"], n: "#efecf5" }, icono: { p: ["#a58dee", "#5cc3ca", "#8a74d8", "#4fa9b8"], mezcla: "screen", bi: ["#fff", "#cfc0ff"], bd: ["#d6f7f8", "#84dbe0"], ti: ["#fff", "#d9ccff"], td: ["#e6fbfb", "#9fe3e7"], n: "transparent" } },
+};
+const NEGRO = Object.fromEntries("s ti td bi bd cs ci cd l t".split(" ").map((k) => [k, ["#000", "#000"]]));
+let n = 0;
+const svg = (k, v) => `<svg viewBox="0 0 200 200">${M[k](v === "mono" ? { ...NEGRO, mono: true, p: Array(4).fill("currentColor") } : T[k][v]).replaceAll("-ID", `-${++n}`)}</svg>`;
+const LOGOS = [
+  ["cubo", "Caja con luz", "La tapa flota y la luz sale de adentro. Tiene volumen real, con sus tres caras y la cinta que la rodea."],
+  ["destello", "Caja que se abre", "La que te gustaba, rehecha: la tapa se levanta y salen destellos. Se siente como una sorpresa."],
+  ["lazo", "Caja con lazo", "Mitad morada y mitad turquesa, con un moño de cintas transparentes encima."],
+];
+const dibujo = (k, v) => svg(k, v).replace("<svg ", '<svg class="m" aria-hidden="true" ');
+document.getElementById("lista").innerHTML = LOGOS.map(([k, nombre, texto], i) => `<li>
+  <h2><b>${i + 1}</b>${nombre}</h2><p>${texto}</p>
+  <div class="muestra">${dibujo(k, "color")}</div>
+  <div class="grande"><span class="marca">${dibujo(k, "color")}Ilusia</span><span class="app">${dibujo(k, "icono")}</span></div>
+  <div class="barra"><span class="marca">${dibujo(k, "icono")}Ilusia</span><i></i><em>Crear uno</em></div>
+  <div class="chicos"><span class="pestana"><span class="ficon">${dibujo(k, "icono")}</span>Ilusia</span><span class="ficon g">${dibujo(k, "icono")}</span><span class="uno">${dibujo(k, "mono")}</span></div></li>`).join("");
+</script>
+</body>
+</html>

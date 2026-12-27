@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El logo en otros colores · Ilusia</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; --a1: #6dbfc6; --tinta: #1d1d1f; --suave: #37373e; --letra: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+main { width: min(1320px, 100% - 40px); margin: 0 auto; padding: 56px 0 96px; }
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; }
+main > p { max-width: 60ch; margin: 14px 0 0; color: var(--suave); }
+ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+li { display: grid; gap: 22px; align-content: start; padding: 28px; border-radius: 32px; background: rgb(255 255 255 / .55); }
+h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.375rem; letter-spacing: -.015em; }
+h2 b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c1); color: #fff; font-size: 1.0625rem; }
+li p { margin: -12px 0 0; color: var(--suave); }
+.grande { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.marca { display: flex; align-items: center; gap: .28em; font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; color: #3b3160; }
+svg.m { flex: none; width: 1.12em; height: 1.12em; overflow: visible; }
+.app { display: grid; place-items: center; flex: none; width: 104px; height: 104px; border-radius: 25px; background: linear-gradient(155deg, #7a69b4, #43376f); color: #fff; box-shadow: 0 14px 30px -10px rgb(43 35 64 / .5); }
+.app svg { width: 64px; height: 64px; }
+.barra { display: flex; align-items: center; gap: 18px; height: 70px; padding: 0 10px 0 24px; border-radius: 99px; background: linear-gradient(135deg, #3a3152, #2e2646); color: #f5f5f7; }
+.barra .marca { font-size: 1.3125rem; color: inherit; letter-spacing: -.03em; }
+.barra .marca svg { color: #d9ccff; }
+.barra i { flex: 1; }
+.barra span { font-size: .875rem; font-weight: 550; color: #d5d0e2; }
+.barra em { display: grid; place-items: center; height: 48px; padding: 0 20px; border-radius: 99px; background: var(--a1); color: var(--tinta); font: 600 .9375rem/1 var(--letra); }
+.chicos { display: flex; align-items: center; gap: 18px; color: var(--suave); font-size: .9375rem; }
+.pestana { display: flex; align-items: center; gap: 9px; min-width: 0; height: 38px; padding: 0 16px 0 12px; border-radius: 12px 12px 0 0; background: #f4f2f8; color: var(--tinta); font-size: .8125rem; }
+.ficon { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #57498a; color: #fff; }
+.ficon svg { width: 13px; height: 13px; }
+.ficon.g { width: 32px; height: 32px; border-radius: 8px; } .ficon.g svg { width: 22px; height: 22px; }
+@media (max-width: 860px) { ol { grid-template-columns: minmax(0, 1fr); } li { padding: 22px; } .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 52px; height: 52px; } .barra > span:not(.marca) { display: none; } }
+li { --hueco: #efecf5; } .app, .ficon { --hueco: #5a4a96; } .barra { --hueco: #2e2646; }
+svg.m { width: 1.25em; height: 1.25em; } .marca { gap: .22em; }
+.app svg { width: 72px; height: 72px; } .app { width: 116px; height: 116px; border-radius: 28px; }
+.ficon.g { width: 40px; height: 40px; border-radius: 10px; } .ficon.g svg { width: 31px; height: 31px; } .ficon { width: 20px; height: 20px; } .ficon svg { width: 17px; height: 17px; }
+.barra .marca svg { width: 1.45em; height: 1.45em; }
+.uno { color: #1d1d1f; } .uno svg { display: block; width: 40px; height: 40px; }
+.muestra { display: grid; place-items: center; padding: 18px; border-radius: 24px; background: #efecf5; } .muestra svg { width: min(180px, 52%); height: auto; }
+@media (max-width: 860px) { .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 58px; height: 58px; } }
+li { gap: 18px; padding: 24px; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.muestra { position: relative; padding: 20px 10px; } .muestra svg { width: 104px; height: 104px; }
+.muestra small { position: absolute; left: 14px; top: 9px; color: var(--suave); font-size: .9375rem; font-weight: 650; }
+.nombre { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+.nombre .app { width: 76px; height: 76px; border-radius: 19px; box-shadow: none; } .nombre .app svg { width: 48px; height: 48px; }
+.nombre .marca { font-size: 1.75rem; gap: .2em; } 
+.barra { height: 58px; padding: 0 8px 0 20px; } .barra em { height: 42px; padding: 0 16px; font-size: .875rem; }
+@media (max-width: 860px) { .par { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nombre { gap: 10px; } .nombre .app { width: 60px; height: 60px; border-radius: 15px; } .nombre .app svg { width: 38px; height: 38px; } .nombre .marca { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>El logo en otros colores</h1>
+  <p>A la izquierda el logo 1 y a la derecha el 2. Dime el número y la letra, por ejemplo “1B”.</p>
+  <ol id="lista"></ol>
+</main>
+<script>
+// Formas planas en 200x200. a = color principal, b = acento, var(--hueco) = lo que se deja vacío.
+const tapa = (f, g = -22) => `<rect x="30" y="66" width="140" height="28" rx="9" fill="${f}" transform="rotate(${g} 34 94)"/>`;
+const corazon = (x, y, s) => `M${x} ${y + 30 * s}C${x - 12 * s} ${y + 20 * s} ${x - 32 * s} ${y + 6 * s} ${x - 32 * s} ${y - 12 * s}C${x - 32 * s} ${y - 32 * s} ${x - 8 * s} ${y - 36 * s} ${x} ${y - 16 * s}C${x + 8 * s} ${y - 36 * s} ${x + 32 * s} ${y - 32 * s} ${x + 32 * s} ${y - 12 * s}C${x + 32 * s} ${y + 6 * s} ${x + 12 * s} ${y + 20 * s} ${x} ${y + 30 * s}Z`;
+const M = {
+  // El corazón cambia al cruzar el borde: turquesa afuera, vacío adentro.
+  corazon: (a, b) => `<path fill="${a}" d="M44 108H156a6 6 0 0 1 6 6V160a26 26 0 0 1-26 26H64a26 26 0 0 1-26-26V114a6 6 0 0 1 6-6Z"/><clipPath id="s-ID"><path d="M0 0H200V108H0Z"/></clipPath><path fill="var(--hueco)" d="${corazon(110, 112, 1.08)}"/><path clip-path="url(#s-ID)" fill="${b}" d="${corazon(110, 112, 1.08)}"/>${tapa(a, -25)}`,
+  punto: (a, b) => `<path fill="${a}" d="M44 108H94V186H64a26 26 0 0 1-26-26V114a6 6 0 0 1 6-6ZM106 108H156a6 6 0 0 1 6 6V160a26 26 0 0 1-26 26H106Z"/>${tapa(a, -25)}<circle cx="137" cy="78" r="18" fill="${b}"/>`,
+};
+
+// a y b: sobre claro. fondo, ia, ib: icono de aplicación. ba, bb: sobre la barra oscura.
+const COLORES = [
+  { nombre: "Morado y turquesa", texto: "El de tu página: el turquesa es el de tus botones.", a: "#4b3a94", b: "#4fbcc5", fondo: "#5644a0", ia: "#fff", ib: "#86e0e5" },
+  { nombre: "Morado y coral", texto: "Más cálido. El coral se siente a cariño.", a: "#4b3a94", b: "#f0796c", fondo: "#4b3a94", ia: "#fff", ib: "#ff9a8d" },
+  { nombre: "Morado y dorado", texto: "Festivo y elegante, como un regalo envuelto.", a: "#4b3a94", b: "#e9a83c", fondo: "#4b3a94", ia: "#fff", ib: "#ffc866" },
+  { nombre: "Ciruela y rosa", texto: "El más romántico. Ideal si vendes sobre todo a parejas.", a: "#5a2149", b: "#e780a6", fondo: "#5a2149", ia: "#fff", ib: "#ffa9c6" },
+  { nombre: "Todo morado", texto: "Un solo color en dos tonos. El más sobrio.", a: "#40308a", b: "#a48cf0", fondo: "#40308a", ia: "#fff", ib: "#bda9ff" },
+  { nombre: "Petróleo y coral", texto: "El que más se sale del morado.", a: "#125c66", b: "#f0796c", fondo: "#125c66", ia: "#fff", ib: "#ff9a8d" },
+];
+let n = 0;
+const dibujo = (k, a, b) => `<svg class="m" viewBox="0 0 200 200" aria-hidden="true">${M[k](a, b).replaceAll("-ID", `-${++n}`)}</svg>`;
+const DOS = ["corazon", "punto"];
+document.getElementById("lista").innerHTML = COLORES.map((c, i) => `<li>
+  <h2><b>${"ABCDEF"[i]}</b>${c.nombre}</h2><p>${c.texto}</p>
+  <div class="par">${DOS.map((k, j) => `<div class="muestra"><small>${j + 1}</small>${dibujo(k, c.a, c.b)}</div>`).join("")}</div>
+  <div class="par">${DOS.map((k) => `<div class="nombre"><span class="app" style="background:${c.fondo};--hueco:${c.fondo}">${dibujo(k, c.ia, c.ib)}</span><span class="marca" style="color:${c.a}">Ilusia</span></div>`).join("")}</div>
+  ${DOS.map((k) => `<div class="barra"><span class="marca">${dibujo(k, "#fff", c.ib)}Ilusia</span><i></i><em>Crear uno</em></div>`).join("")}</li>`).join("");
+</script>
+</body>
+</html>

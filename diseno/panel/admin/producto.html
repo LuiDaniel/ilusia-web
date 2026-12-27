@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Producto · Ilusia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio">
+    <a class="logo" href="/admin/productos">Ilusia</a>
+    <nav aria-label="Panel">
+      <a href="/admin/productos" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
+      <a href="/admin/pedidos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <div class="lado">
+      <a href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg><span>Ver tienda</span></a>
+      <button type="button" id="salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <a class="volver" href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg>Productos</a>
+    <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div id="contenido" hidden>
+      <div class="titulo"><div class="con-estado"><h1 id="titulo"></h1><span class="estado" id="estado"></span></div></div>
+      <div class="con-vista">
+        <div class="pila">
+          <div class="faltan" id="faltan"></div>
+          <section class="bloque con-portada">
+            <div class="subir-portada"><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg><span>Subir portada<br><small>Vertical, ideal 900 × 1200</small></span>
+              <img id="portada-actual" alt="Portada actual" hidden><span class="cambiar" id="portada-cambiar" hidden><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg>Cambiar</span>
+              <input id="portada" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Portada: imagen vertical JPG, PNG o WebP, ideal 900 por 1200"></div>
+            <div class="pila">
+              <div class="campo"><label for="nombre">Nombre</label><input id="nombre" maxlength="60" autocomplete="off"></div>
+              <div class="campo"><label for="precio">Precio</label><input id="precio" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+              <div class="campo"><label for="descripcion">Descripción</label><textarea id="descripcion" maxlength="300"></textarea></div>
+            </div>
+          </section>
+          <section class="bloque">
+            <h2>Dónde aparece</h2>
+            <div class="campo"><label for="categorias">Categorías</label><input id="categorias" autocomplete="off" aria-describedby="categorias-ayuda">
+              <p class="suave chico" id="categorias-ayuda">Sepáralas con comas, por ejemplo: Invitaciones, Románticos.</p>
+              <div class="usadas" id="usadas" role="group" aria-label="Categorías que ya usas" hidden></div></div>
+            <div class="campo"><label for="slug">Dirección en la tienda</label><input id="slug" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="slug-ayuda">
+              <p class="suave chico" id="slug-ayuda">Minúsculas, números y guiones. Es el final del link: /p/<span id="slug-muestra"></span></p></div>
+          </section>
+          <section class="bloque" id="zona-archivos">
+            <div><h2>Página del regalo</h2><p class="suave chico" id="version"></p></div>
+            <div class="soltar"><svg class="ico" aria-hidden="true"><use href="#i-subir"/></svg><div><b>Subir index.html y lo que use</b><span class="suave chico" id="subir-ayuda">Elige o arrastra los archivos. Hasta 5 MB cada uno y 15 MB en total.</span></div>
+              <input id="subir" type="file" multiple accept=".html,.css,.js,.webp,.jpg,.jpeg,.png,.svg,.gif,.mp3,.woff2" aria-label="Subir index.html y lo que use" aria-describedby="subir-ayuda"></div>
+            <div class="alerta" id="alerta-archivos" role="alert" hidden></div>
+            <ul class="archivos" id="archivos"></ul>
+          </section>
+          <section class="bloque">
+            <div><h2>Lo que llena el cliente</h2><p class="suave chico" id="campos-ayuda"></p></div>
+            <div class="configs" id="campos"></div>
+          </section>
+          <section class="bloque">
+            <div><h2>Retirar producto</h2><p class="suave chico">Archivarlo lo quita de la tienda y conserva los regalos vendidos. Solo se puede borrar si no tiene pedidos.</p></div>
+            <div class="botones"><button class="boton claro" type="button" id="archivar">Archivar</button><button class="boton peligro" type="button" id="borrar">Borrar</button></div>
+          </section>
+        </div>
+        <section class="lateral" aria-label="Vista previa">
+          <p class="suave hueco" id="sin-vista">La vista previa aparecerá cuando subas el index.html.</p>
+          <div id="vista"></div>
+          <p class="suave chico" id="vista-ayuda">Muestra lo último que guardaste.</p>
+        </section>
+      </div>
+      <div class="barra-guardar vidrio" id="barra-guardar"><p id="guardado" role="status"></p>
+        <button class="boton" type="button" id="guardar">Guardar</button><button class="boton" type="button" id="cambiar"></button></div>
+    </div>
+  </main>
+  <script type="module" src="/js/admin-producto.js"></script>
+</body>
+</html>

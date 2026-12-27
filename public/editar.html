@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu regalo · Ilusia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body class="con-barra">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="/#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main class="ancho">
+    <div class="alerta" id="alerta-carga" role="alert" hidden></div>
+    <div class="taller" id="contenido" hidden>
+      <div id="zona-formulario">
+        <h1 id="titulo"></h1>
+        <div class="pedido" id="resumen"></div>
+        <form class="formulario" id="formulario" novalidate>
+          <section class="bloque"><h2>Cambiar tu regalo</h2><div class="formulario" id="campos" style="margin-top:0"></div>
+            <div class="alerta" id="alerta" role="alert" hidden></div>
+            <div class="enviar"><button class="boton" id="guardar">Guardar cambios</button><p class="suave">La vista previa muestra lo último que guardaste.</p></div></section>
+        </form>
+      </div>
+
+      <section class="vista" id="hoja" aria-label="Así va quedando">
+        <button class="tirador" type="button" id="tirador" aria-label="Cerrar la vista previa"></button>
+        <div class="tarima" id="vista"></div>
+      </section>
+      <div class="velo" id="velo"></div>
+      <div class="barra-compra vidrio" id="barra-vista"><b id="resumen-barra">Tu regalo</b><button class="boton" type="button" id="ver"><svg class="ico" aria-hidden="true"><use href="#i-ver"/></svg>Ver cómo queda</button></div>
+    </div>
+  </main>
+  <footer><nav class="legales" aria-label="Información legal"><a href="/libro-de-reclamaciones"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones</a><a href="/condiciones">Condiciones</a><a href="/privacidad">Privacidad</a></nav></footer>
+  <script type="module" src="/js/editar.js"></script>
+</body>
+</html>

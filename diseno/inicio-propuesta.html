@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es" data-estilo="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuesta de inicio · Ilusia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fredoka:wght@400..700&family=Hanken+Grotesk:wght@400..700&family=Marcellus&family=Mulish:wght@400..700&display=swap">
+  <style>
+    /* ---------- Los tres estilos ---------- */
+    [data-estilo="a"] {
+      --escena: #ffb98a; --escena-tinta: #4a1233; --fondo: #fff; --tinta: #2a1526; --suave: #6a5768;
+      --franja: #4a1233; --franja-tinta: #ffe9dc; --franja-acento: #ffb98a;
+      --boton: #6b1d4a; --boton-tinta: #fff; --linea: #dccbd3; --campo: #fff; --campo-tinta: #2a1526;
+      --sobre: #7d2556; --sobre-lado: #6b1d4a; --solapa: #8f3166; --forro: #ffd9a8; --sobre-tinta: #ffe9dc;
+      --carta: #fff8f1; --carta-tinta: #4a1233; --lacre: #ffd166; --lacre-tinta: #4a1233;
+      --titulo: "Caprasimo", Georgia, serif; --letra: "Hanken Grotesk", system-ui, sans-serif; --peso: 400;
+      --redondo: 10px; --redondo-boton: 10px; --espacio-letra: -.01em;
+    }
+    [data-estilo="b"] {
+      --escena: #ffd84d; --escena-tinta: #171b4d; --fondo: #fff; --tinta: #171b4d; --suave: #51567f;
+      --franja: #2f3ccf; --franja-tinta: #fff; --franja-acento: #ffd84d;
+      --boton: #2f3ccf; --boton-tinta: #fff; --linea: #cdd4f7; --campo: #fff; --campo-tinta: #171b4d;
+      --sobre: #3d4be0; --sobre-lado: #2f3ccf; --solapa: #5361f0; --forro: #ff9ec4; --sobre-tinta: #fff;
+      --carta: #fff; --carta-tinta: #2f3ccf; --lacre: #ff6f91; --lacre-tinta: #171b4d;
+      --titulo: "Fredoka", system-ui, sans-serif; --letra: "Fredoka", system-ui, sans-serif; --peso: 650;
+      --redondo: 24px; --redondo-boton: 99px; --espacio-letra: -.02em;
+    }
+    [data-estilo="c"] {
+      --escena: #0f2129; --escena-tinta: #f7efdc; --fondo: #162d37; --tinta: #edf3f2; --suave: #a9bfc3;
+      --franja: #0f2129; --franja-tinta: #edf3f2; --franja-acento: #f4c95d;
+      --boton: #f4c95d; --boton-tinta: #1d1a08; --linea: #3b5a66; --campo: #0f2129; --campo-tinta: #edf3f2;
+      --sobre: #2a4d5a; --sobre-lado: #224250; --solapa: #335a68; --forro: #f4c95d; --sobre-tinta: #f7efdc;
+      --carta: #f7efdc; --carta-tinta: #1b2f37; --lacre: #f4c95d; --lacre-tinta: #1d1a08;
+      --titulo: "Marcellus", Georgia, serif; --letra: "Mulish", system-ui, sans-serif; --peso: 400;
+      --redondo: 0px; --redondo-boton: 0px; --espacio-letra: 0;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 1.0625rem/1.55 var(--letra); }
+    h1, h2, h3, p, ol, ul, fieldset { margin: 0; padding: 0; border: 0; }
+    h1, h2, h3 { font-family: var(--titulo); font-weight: var(--peso); letter-spacing: var(--espacio-letra); text-wrap: balance; }
+    h2 { font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.1; }
+    a { color: inherit; }
+    .ancho { width: min(1140px, 100% - 40px); margin-inline: auto; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: var(--redondo-boton); background: var(--boton); color: var(--boton-tinta); font: 600 1.0625rem/1 var(--letra); text-decoration: none; cursor: pointer; }
+    .boton:hover { filter: brightness(1.12); }
+
+    /* ---------- Portada ---------- */
+    .escena { background: var(--escena); color: var(--escena-tinta); overflow: hidden; }
+    .cabecera { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+    .logo { font: var(--peso) 1.75rem/1 var(--titulo); text-decoration: none; }
+    nav { display: flex; gap: 24px; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .portada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 24px 88px; }
+    h1 { font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: 1; }
+    .portada form { display: grid; gap: 22px; margin-top: 28px; }
+    .portada form > p { max-width: 40ch; font-size: 1.1875rem; }
+    .portada label.titulo-campo, legend { font-weight: 600; padding: 0; }
+    .nombre { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; max-width: 480px; margin-top: 8px; }
+    .nombre input { width: 100%; min-height: 52px; padding: 0 16px; border: 2px solid var(--escena-tinta); border-radius: var(--redondo); background: var(--campo); color: var(--campo-tinta); font: 500 1.125rem/1 var(--letra); }
+    .nombre input::placeholder { color: var(--suave); opacity: 1; }
+    .ocasiones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .ocasiones label { position: relative; cursor: pointer; }
+    .ocasiones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .ocasiones span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--escena-tinta); border-radius: var(--redondo-boton); font-weight: 600; }
+    .ocasiones input:checked + span { background: var(--escena-tinta); color: var(--escena); }
+    .ocasiones input:focus-visible + span { outline: 3px solid var(--escena-tinta); outline-offset: 3px; }
+
+    /* ---------- El sobre: el único momento animado ---------- */
+    .mesa { container-type: inline-size; width: min(480px, 100%); margin-inline: auto; padding-top: 44%; }
+    .sobre { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 1200px; transform: translateY(-22%) rotate(-3deg); transition: transform .8s cubic-bezier(.3, .8, .3, 1) .25s; }
+    .sobre:hover { transform: translateY(-23%) rotate(-1.5deg); transition-delay: 0s; }
+    .abierto .sobre { transform: none; transition-delay: 0s; }
+    .sobre > * { position: absolute; }
+    .fondo-sobre { inset: 0; border-radius: var(--redondo); background: var(--sobre-lado); box-shadow: 0 24px 48px -16px rgb(0 0 0 / .4); }
+    .carta { left: 5%; right: 5%; top: 4%; height: 94%; z-index: 1; padding: 6cqw 6cqw 0; border-radius: calc(var(--redondo) / 2); background: var(--carta); color: var(--carta-tinta); text-align: center; transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+    .abierto .carta { transform: translateY(-43%); transition: transform .9s cubic-bezier(.2, .9, .3, 1) .4s; }
+    .carta b, .carta i { display: block; font-style: normal; overflow-wrap: anywhere; }
+    .carta b { font: var(--peso) calc(9.5cqw * var(--ajuste, 1))/1.1 var(--titulo); }
+    .carta i { margin-top: 2.5cqw; font-size: clamp(1rem, 4.4cqw, 1.3125rem); line-height: 1.35; }
+    .bolsillo { inset: 0; z-index: 2; border-radius: var(--redondo); background: linear-gradient(to top, var(--sobre) 55%, var(--sobre-lado)); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+    .destinatario { left: 8%; right: 8%; bottom: 8%; z-index: 2; color: var(--sobre-tinta); font: var(--peso) calc(7.5cqw * var(--ajuste, 1))/1.15 var(--titulo); text-align: center; overflow-wrap: anywhere; }
+    .solapa { inset: 0 0 auto; height: 62%; z-index: 3; transform-origin: top; transform-style: preserve-3d; transition: transform .5s ease-in-out .45s, z-index 0s .7s; }
+    .abierto .solapa { transform: rotateX(180deg); z-index: 0; transition: transform .5s ease-in-out, z-index 0s .25s; }
+    .solapa > * { position: absolute; backface-visibility: hidden; }
+    .solapa .afuera, .solapa .adentro { inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .solapa .afuera { background: var(--solapa); }
+    .solapa .adentro { background: var(--forro); transform: rotateX(180deg) scaleY(-1); }
+    .lacre { left: 50%; bottom: 0; display: grid; place-items: center; width: 15cqw; height: 15cqw; margin-left: -7.5cqw; margin-bottom: -4cqw; border-radius: 50%; background: var(--lacre); color: var(--lacre-tinta); box-shadow: inset 0 0 0 .8cqw rgb(0 0 0 / .12), 0 4px 10px rgb(0 0 0 / .25); font: var(--peso) 7.5cqw/1 var(--titulo); }
+
+    /* ---------- Regalos ---------- */
+    .regalos { padding-block: 88px; }
+    .regalos > p { max-width: 54ch; margin-top: 10px; color: var(--suave); }
+    .catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; list-style: none; }
+    .hueco { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 20px; border: 2px dashed var(--linea); border-radius: var(--redondo); color: var(--suave); text-align: center; }
+    .catalogo h3 { margin-top: 14px; font-size: 1.375rem; }
+    .catalogo li > p { color: var(--suave); }
+
+    /* ---------- Cómo funciona ---------- */
+    .franja { padding-block: 88px; background: var(--franja); color: var(--franja-tinta); }
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; list-style: none; }
+    .pasos h3 { margin: 20px 0 6px; font-size: 1.5rem; color: var(--franja-acento); }
+    .muestra { display: grid; align-content: center; height: 132px; padding: 18px 20px; border-radius: var(--redondo); background: var(--carta); color: var(--carta-tinta); }
+    .muestra small { font-size: .875rem; }
+    .muestra .renglon { margin-top: 6px; padding: 9px 12px; border: 2px solid currentColor; border-radius: calc(var(--redondo) / 2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .muestra .codigo { font: 700 2rem/1.3 ui-monospace, Consolas, monospace; letter-spacing: .1em; }
+    .muestra .globo { justify-self: end; max-width: 100%; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: #d5f5c8; color: #143015; overflow-wrap: anywhere; line-height: 1.35; }
+
+    /* ---------- Preguntas y pie ---------- */
+    .preguntas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px 56px; padding-block: 88px; }
+    details { border-bottom: 1px solid var(--linea); }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.625rem; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 60ch; padding-bottom: 20px; color: var(--suave); }
+    footer { background: var(--escena); color: var(--escena-tinta); padding-block: 40px 120px; }
+    footer .ancho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+    /* ---------- Selector de la propuesta: no es parte del diseño ---------- */
+    .probador { position: fixed; left: 50%; bottom: 16px; z-index: 9; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; background: #111; color: #fff; font: 600 .9375rem/1 system-ui, sans-serif; translate: -50% 0; box-shadow: 0 0 0 1px #fff5, 0 8px 24px rgb(0 0 0 / .35); white-space: nowrap; }
+    .probador button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .probador button[aria-pressed="true"] { background: #fff; color: #111; }
+
+    @media (max-width: 820px) {
+      .portada { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 12px 64px; }
+      .mesa { width: min(400px, 100%); }
+      .catalogo { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+      .pasos, .preguntas { grid-template-columns: minmax(0, 1fr); }
+      .regalos, .franja, .preguntas { padding-block: 64px; }
+    }
+    @media (max-width: 420px) {
+      .cabecera nav a:last-child { display: none; }
+      .nombre { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="escena">
+    <header class="ancho cabecera">
+      <a class="logo" href="#">Ilusia</a>
+      <nav aria-label="Principal"><a href="#regalos">Regalos</a><a href="#como">Cómo funciona</a></nav>
+    </header>
+    <main class="ancho portada">
+      <div>
+        <h1>Un regalo que se abre con un link</h1>
+        <form id="prueba">
+          <p>Escribe su nombre y mira cómo lo recibiría.</p>
+          <div>
+            <label class="titulo-campo" for="nombre">¿Para quién es?</label>
+            <div class="nombre">
+              <input id="nombre" maxlength="18" autocomplete="off" placeholder="Su nombre">
+              <button class="boton" id="abrir">Abrir el sobre</button>
+            </div>
+          </div>
+          <fieldset>
+            <legend>¿Qué celebran?</legend>
+            <div class="ocasiones">
+              <label><input type="radio" name="ocasion" value="amor" checked><span>Amor</span></label>
+              <label><input type="radio" name="ocasion" value="cumple"><span>Cumpleaños</span></label>
+              <label><input type="radio" name="ocasion" value="familia"><span>Familia</span></label>
+              <label><input type="radio" name="ocasion" value="amistad"><span>Amistad</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="mesa" id="mesa">
+        <button class="sobre" type="button" id="sobre" aria-label="Abrir el sobre">
+          <span class="fondo-sobre"></span>
+          <span class="carta"><b data-nombre></b><i id="mensaje"></i></span>
+          <span class="bolsillo"></span>
+          <span class="destinatario">Para <span data-nombre></span></span>
+          <span class="solapa"><span class="afuera"></span><span class="adentro"></span><span class="lacre" id="inicial"></span></span>
+        </button>
+        <p class="oculto" role="status" id="leido"></p>
+      </div>
+    </main>
+  </div>
+
+  <section class="ancho regalos" id="regalos">
+    <h2>Elige el regalo</h2>
+    <p>Cada uno es una página completa. Tú pones los nombres, las palabras y las fotos.</p>
+    <ul class="catalogo">
+      <li><div class="hueco">Portada de tu producto</div><h3>Nombre del producto</h3><p>Precio</p></li>
+      <li><div class="hueco">Portada de tu producto</div><h3>Nombre del producto</h3><p>Precio</p></li>
+      <li><div class="hueco">Portada de tu producto</div><h3>Nombre del producto</h3><p>Precio</p></li>
+    </ul>
+  </section>
+
+  <section class="franja" id="como">
+    <div class="ancho">
+      <h2>De tu idea a su celular</h2>
+      <ol class="pasos">
+        <li><div class="muestra" aria-hidden="true"><small>¿Para quién es?</small><span class="renglon" data-nombre></span></div>
+          <h3>Personalízalo</h3><p>Llena los datos y mira cómo queda antes de pedirlo.</p></li>
+        <li><div class="muestra" aria-hidden="true"><small>Tu código de pedido</small><span class="codigo">K7M2QX</span></div>
+          <h3>Págalo</h3><p>Usa tu código para identificar el pago. Cuando lo confirmamos, tu página se activa.</p></li>
+        <li><div class="muestra" aria-hidden="true"><span class="globo">Tengo algo para ti: ilusia.com/r/<span id="en-link"></span>-x7k2</span></div>
+          <h3>Compártelo</h3><p>Envía el link por WhatsApp. Se abre en cualquier celular.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ancho preguntas">
+    <h2>Antes de regalar</h2>
+    <div>
+      <details open><summary>¿Hay que instalar algo?</summary><p>No. El regalo se abre en el navegador, como cualquier página.</p></details>
+      <details><summary>¿Puedo corregirlo después de pagar?</summary><p>Sí. Recibes un link secreto para cambiar textos y fotos mientras la página esté activa.</p></details>
+      <details><summary>¿Cuánto tiempo estará disponible?</summary><p>12 meses desde que confirmamos tu pago.</p></details>
+      <details><summary>¿Quién puede verlo?</summary><p>Quien tenga el link. No aparece en Google.</p></details>
+    </div>
+  </section>
+
+  <footer><div class="ancho"><span class="logo">Ilusia</span><a class="boton" href="#regalos">Ver regalos</a></div></footer>
+
+  <div class="probador" role="group" aria-label="Estilo de la propuesta">
+    <button type="button" value="a">Vino</button><button type="button" value="b">Fiesta</button><button type="button" value="c">Noche</button>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const MENSAJES = {
+      amor: "Contigo, hasta los lunes me gustan.",
+      cumple: "Hoy el día entero lleva tu nombre.",
+      familia: "Todo lo bueno que soy empezó en casa.",
+      amistad: "Qué suerte la mía de haberte encontrado.",
+    };
+
+    function escribir() {
+      const nombre = $("nombre").value.trim() || "alguien especial";
+      const mostrado = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      document.querySelectorAll("[data-nombre]").forEach((el) => {
+        el.textContent = el.parentElement.className === "destinatario" ? nombre : mostrado;
+      });
+      $("inicial").textContent = mostrado.charAt(0);
+      $("mesa").style.setProperty("--ajuste", Math.min(1, 11 / nombre.length).toFixed(2));
+      $("en-link").textContent = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      $("mensaje").textContent = MENSAJES[document.querySelector("[name=ocasion]:checked").value];
+    }
+    function abrir(si) {
+      $("mesa").classList.toggle("abierto", si);
+      const texto = si ? "Cerrar el sobre" : "Abrir el sobre";
+      $("abrir").textContent = texto;
+      $("sobre").setAttribute("aria-label", texto);
+      $("leido").textContent = si ? `${document.querySelector(".carta b").textContent}. ${$("mensaje").textContent}` : "";
+      // En celular el sobre queda debajo del formulario.
+      if (si) $("mesa").scrollIntoView({ block: "nearest" });
+    }
+    const alternar = () => abrir(!$("mesa").classList.contains("abierto"));
+
+    $("prueba").addEventListener("submit", (e) => { e.preventDefault(); alternar(); });
+    $("sobre").addEventListener("click", alternar);
+    $("nombre").addEventListener("input", escribir);
+    document.querySelectorAll("[name=ocasion]").forEach((r) => r.addEventListener("change", () => { escribir(); abrir(true); }));
+
+    const botones = document.querySelectorAll(".probador button");
+    function estilo(e) {
+      document.documentElement.dataset.estilo = e;
+      botones.forEach((b) => b.setAttribute("aria-pressed", b.value === e));
+    }
+    botones.forEach((b) => b.addEventListener("click", () => { estilo(b.value); history.replaceState(null, "", `#${b.value}`); }));
+
+    // Para revisar: #b, #c o #a-abierto
+    const [inicial, abierto] = location.hash.slice(1).split("-");
+    estilo(["a", "b", "c"].includes(inicial) ? inicial : "a");
+    escribir();
+    if (abierto) { $("nombre").value = "Mariana"; escribir(); abrir(true); }
+  </script>
+</body>
+</html>

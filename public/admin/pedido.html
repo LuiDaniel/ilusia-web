@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedido · Ilusia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/admin/productos"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</a>
+    <nav aria-label="Panel">
+      <a href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
+      <a href="/admin/pedidos" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <div class="lado">
+      <a href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg><span>Ver tienda</span></a>
+      <button type="button" id="salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <a class="volver" href="/admin/pedidos"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg>Pedidos</a>
+    <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div id="contenido" hidden>
+      <div class="titulo"><div class="con-estado"><h1 id="titulo"></h1><span class="estado" id="estado"></span></div></div>
+      <div class="con-vista">
+        <div class="pila">
+          <section class="bloque ahora" id="ahora"></section>
+          <section class="bloque"><h2>Pedido</h2><dl class="datos" id="datos-pedido"></dl></section>
+          <section class="bloque"><h2>Lo que escribió para su regalo</h2><dl class="datos" id="datos-pagina"></dl></section>
+          <section class="bloque" id="pagina" hidden><h2>Página del cliente</h2><dl class="datos" id="estado-pagina"></dl><div class="botones" id="acciones-pagina"></div><div id="nueva-clave"></div></section>
+        </div>
+        <section class="lateral" aria-label="Vista previa"><p class="suave hueco" id="sin-vista" hidden>La página ya se borró porque venció o nunca se pagó.</p><div id="vista"></div></section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/js/admin-pedido.js"></script>
+</body>
+</html>

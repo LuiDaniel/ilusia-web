@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El lazo, tres versiones · Ilusia</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; --a1: #6dbfc6; --tinta: #1d1d1f; --suave: #37373e; --letra: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+main { width: min(1320px, 100% - 40px); margin: 0 auto; padding: 56px 0 96px; }
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; }
+main > p { max-width: 60ch; margin: 14px 0 0; color: var(--suave); }
+ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+li { display: grid; gap: 22px; align-content: start; padding: 28px; border-radius: 32px; background: rgb(255 255 255 / .55); }
+h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.375rem; letter-spacing: -.015em; }
+h2 b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c1); color: #fff; font-size: 1.0625rem; }
+li p { margin: -12px 0 0; color: var(--suave); }
+.grande { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.marca { display: flex; align-items: center; gap: .28em; font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; color: #3b3160; }
+svg.m { flex: none; width: 1.12em; height: 1.12em; overflow: visible; }
+.app { display: grid; place-items: center; flex: none; width: 104px; height: 104px; border-radius: 25px; background: linear-gradient(155deg, #7a69b4, #43376f); color: #fff; box-shadow: 0 14px 30px -10px rgb(43 35 64 / .5); }
+.app svg { width: 64px; height: 64px; }
+.barra { display: flex; align-items: center; gap: 18px; height: 70px; padding: 0 10px 0 24px; border-radius: 99px; background: linear-gradient(135deg, #3a3152, #2e2646); color: #f5f5f7; }
+.barra .marca { font-size: 1.3125rem; color: inherit; letter-spacing: -.03em; }
+.barra .marca svg { color: #d9ccff; }
+.barra i { flex: 1; }
+.barra span { font-size: .875rem; font-weight: 550; color: #d5d0e2; }
+.barra em { display: grid; place-items: center; height: 48px; padding: 0 20px; border-radius: 99px; background: var(--a1); color: var(--tinta); font: 600 .9375rem/1 var(--letra); }
+.chicos { display: flex; align-items: center; gap: 18px; color: var(--suave); font-size: .9375rem; }
+.pestana { display: flex; align-items: center; gap: 9px; min-width: 0; height: 38px; padding: 0 16px 0 12px; border-radius: 12px 12px 0 0; background: #f4f2f8; color: var(--tinta); font-size: .8125rem; }
+.ficon { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #57498a; color: #fff; }
+.ficon svg { width: 13px; height: 13px; }
+.ficon.g { width: 32px; height: 32px; border-radius: 8px; } .ficon.g svg { width: 22px; height: 22px; }
+@media (max-width: 860px) { ol { grid-template-columns: minmax(0, 1fr); } li { padding: 22px; } .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 52px; height: 52px; } .barra > span:not(.marca) { display: none; } }
+li { --hueco: #efecf5; } .app, .ficon { --hueco: #5a4a96; } .barra { --hueco: #2e2646; }
+svg.m { width: 1.5em; height: 1.5em; } .marca { gap: .22em; }
+.app svg { width: 80px; height: 80px; } .app { width: 116px; height: 116px; border-radius: 28px; }
+.ficon.g { width: 40px; height: 40px; border-radius: 10px; } .ficon.g svg { width: 31px; height: 31px; } .ficon { width: 20px; height: 20px; } .ficon svg { width: 17px; height: 17px; }
+.barra .marca svg { width: 1.7em; height: 1.7em; }
+.uno { color: #1d1d1f; } .uno svg { display: block; width: 40px; height: 40px; }
+.muestra { display: grid; place-items: center; padding: 18px; border-radius: 24px; background: #efecf5; } .muestra svg { width: min(210px, 60%); height: auto; }
+@media (max-width: 860px) { .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 58px; height: 58px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>El lazo, tres versiones</h1>
+  <p>Cada uno se ve en grande, con el nombre, como icono de aplicación, en tu barra de menú, en la pestaña del navegador y en un solo color. Dime el número.</p>
+  <ol id="lista"></ol>
+</main>
+<script>
+// Cada marca se dibuja en 200x200; la mitad derecha es el espejo de la izquierda.
+const espejo = (x) => `<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`;
+const gr = (id, x1, y1, x2, y2, ...c) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${c.map((k, i) => `<stop offset="${i / (c.length - 1)}" stop-color="${k}"/>`).join("")}</linearGradient>`;
+const M = {
+  cinta(c) { // cinta ancha plegada: el derecho claro, el revés oscuro
+    const lado = (s) => { const k = (x) => c.mono ? "currentColor" : `url(#${x}${s}-ID)`;
+      return `<path fill="${k("t")}" d="M88 106 L50 171 Q49 174 52 173 L72 167 L85 185 Q87 187 88 184 L110 112Z"/>
+      <path fill="${k("d")}" ${c.mono ? 'opacity=".5"' : ""} d="M100 84 C84 50 52 28 28 40 C43 46 54 64 57 85 C60 101 52 115 40 122 C62 125 84 114 100 101Z"/>
+      <path fill="${k("f")}" d="M28 40 C6 49 3 113 24 123 C48 134 82 117 101 104 L101 88 C85 97 68 102 58 97 C45 89 45 60 28 40Z"/>`; };
+    const def = (s, f, d, t) => gr(`f${s}-ID`, 8, 50, 100, 116, ...f) + gr(`d${s}-ID`, 36, 40, 98, 100, ...d) + gr(`t${s}-ID`, 100, 106, 60, 182, ...t);
+    return `<defs>${def("a", c.f, c.d, c.t)}${def("b", c.f2, c.d2, c.t2)}${gr("n-ID", 84, 76, 116, 116, ...c.n)}</defs>`
+      + espejo(lado("b")) + lado("a") + `<rect x="82" y="77" width="36" height="38" rx="12" fill="${c.mono ? "currentColor" : "url(#n-ID)"}" stroke="var(--hueco)" stroke-width="${c.mono ? 6 : 0}"/>`;
+  },
+  inicial(c) { // la I de Ilusia, atada con un lazo
+    const k = (x) => c.mono ? "currentColor" : `url(#${x}-ID)`;
+    const ala = (f) => `<path fill="${f}" fill-rule="evenodd" d="M96 100 C76 50 34 26 14 44 C-8 66 10 128 42 130 C66 130 86 116 96 100Z M80 93 C64 66 42 54 33 63 C24 75 30 106 45 108 C59 108 71 101 80 93Z"/>`;
+    return `<defs>${gr("l-ID", 6, 44, 96, 124, ...c.f)}${gr("r-ID", 6, 44, 96, 124, ...c.f2)}${gr("i-ID", 100, 14, 100, 188, ...c.t)}</defs>${ala(k("l"))}${espejo(ala(k("r")))}`
+      + `<path fill="${k("i")}" stroke="var(--hueco)" stroke-width="8" paint-order="stroke" d="M80 24 a9 9 0 0 1 9 -9 h22 a9 9 0 0 1 9 9 V184 q0 5 -4 2 L100 172 L84 186 q-4 3 -4 -2Z"/>`
+      + `<path d="M74 86 h52 v22 h-52z" fill="${c.mono ? "currentColor" : c.n}" stroke="var(--hueco)" stroke-width="${c.mono ? 7 : 0}"/>`;
+  },
+  luz(c) { // cintas translúcidas que se cruzan y cambian de color
+    const p = (r, l, w, col) => `<path transform="translate(100 104) rotate(${r})" fill="${col}" ${c.mono ? 'stroke="var(--hueco)" stroke-width="5"' : ""} d="M0 8 C${-w} ${-l * .3} ${-w} ${-l} 0 ${-l} C${w} ${-l} ${w} ${-l * .3} 0 8Z"/>`;
+    const cola = (r, col) => `<path transform="translate(100 98) rotate(${r})" fill="${col}" d="M-9 0 H9 L17 82 L0 70 L-17 82Z"/>`;
+    const g = (x) => `<g style="mix-blend-mode:${c.mono ? "normal" : c.mezcla}">${x}</g>`, [a, b, d, e] = c.p;
+    return `<g style="isolation:isolate">${g(cola(29, d))}${g(cola(-29, e))}${g(p(-72, 98, 38, a))}${g(p(-46, 98, 36, d))}${g(p(72, 98, 38, b))}${g(p(46, 98, 36, e))}</g><circle cx="100" cy="100" r="13" fill="${c.mono ? "currentColor" : c.n}" stroke="var(--hueco)" stroke-width="${c.mono ? 6 : 0}"/>`;
+  },
+};
+const T = {
+  cinta: { color: { f: ["#a993f3", "#6f56c4"], f2: ["#93e1e5", "#4aa1b3"], d: ["#35266f", "#58429f"], d2: ["#1d5a6b", "#2f8294"], t: ["#4b369a", "#8d74e0"], t2: ["#2f7f92", "#7fd3d8"], n: ["#6a51bd", "#3b2a83"] },
+    icono: { f: ["#fff", "#d6c8ff"], f2: ["#e6fbfb", "#9fe3e7"], d: ["#a48fe0", "#8672c9"], d2: ["#6fb9c4", "#5aa3b3"], t: ["#b9a7ee", "#fff"], t2: ["#7fcdd4", "#e6fbfb"], n: ["#fff", "#e4dbff"] } },
+  inicial: { color: { f: ["#a993f3", "#6a50c0"], f2: ["#86dbe0", "#4a9fb2"], t: ["#5b43ad", "#3a2a80"], n: "#8a72dc" }, icono: { f: ["#fff", "#cdbcff"], f2: ["#dff8f9", "#8fdfe3"], t: ["#fff", "#e9e2ff"], n: "#8fdfe3" } },
+  luz: { color: { p: ["#b39df7", "#7ed6db", "#8268da", "#4fb3c0"], mezcla: "multiply", n: "#43318f" }, icono: { p: ["#a58dee", "#5cc3ca", "#8a74d8", "#4fa9b8"], mezcla: "screen", n: "#fff" } },
+};
+const NEGRO = Object.fromEntries("f f2 d d2 t t2 n".split(" ").map((k) => [k, ["#000", "#000"]]));
+let n = 0;
+const svg = (k, v) => `<svg viewBox="0 0 200 200">${M[k](v === "mono" ? { ...NEGRO, mono: true, p: Array(4).fill("currentColor") } : T[k][v]).replaceAll("-ID", `-${++n}`)}</svg>`;
+
+const LOGOS = [
+  ["luz", "Lazo de luz", "Cintas transparentes que se cruzan. Donde se juntan aparece un color nuevo, y en el centro, un destello."],
+  ["cinta", "Cinta de seda", "Un moño con pliegues, sombra y volumen. El más clásico: se entiende como regalo al instante."],
+  ["inicial", "La I atada", "La I de Ilusia envuelta como un regalo. Solo puede ser tuyo, porque es tu inicial."],
+];
+const dibujo = (k, v) => svg(k, v).replace("<svg ", '<svg class="m" aria-hidden="true" ');
+document.getElementById("lista").innerHTML = LOGOS.map(([k, nombre, texto], i) => `<li>
+  <h2><b>${i + 1}</b>${nombre}</h2><p>${texto}</p>
+  <div class="muestra">${dibujo(k, "color")}</div>
+  <div class="grande"><span class="marca">${dibujo(k, "color")}Ilusia</span><span class="app">${dibujo(k, "icono")}</span></div>
+  <div class="barra"><span class="marca">${dibujo(k, "icono")}Ilusia</span><i></i><em>Crear uno</em></div>
+  <div class="chicos"><span class="pestana"><span class="ficon">${dibujo(k, "icono")}</span>Ilusia</span><span class="ficon g">${dibujo(k, "icono")}</span><span class="uno">${dibujo(k, "mono")}</span></div></li>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es" data-fondo="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuesta de catálogo · Ilusia</title>
+  <link rel="stylesheet" href="vidrio.css">
+</head>
+<body>
+  <script src="vidrio.js"></script>
+  <header class="barra vidrio">
+    <a class="logo" href="inicio-vidrio.html">Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="inicio-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="catalogo-vidrio.html" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="inicio-vidrio.html#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="#lista"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main class="ancho pagina-catalogo">
+    <h1 id="titulo">Todos los regalos</h1>
+    <p class="suave" id="cuantos" role="status"></p>
+    <div class="filtros vidrio" id="filtros" role="group" aria-label="Categorías"></div>
+    <ul class="rejilla" id="lista"></ul>
+  </main>
+
+  <script>
+    /* Muestra: en la página real, los productos y sus categorías salen de tu panel.
+       Las categorías son las que escribas tú; aquí hay algunas para ver cómo se comporta. */
+    const MUESTRA = [["Invitaciones", "Románticos"], ["Románticos"], ["Amistad"], ["Invitaciones", "Cumpleaños"], ["Cumpleaños", "Familia"], ["Románticos"], ["Familia"], ["Amistad", "Cumpleaños"], ["Cumpleaños"], ["Invitaciones"], ["Románticos"], ["Familia"]]
+      .map((categorias, i) => ({ id: i, nombre: "Nombre del producto", precio: "Precio", categorias }));
+    const $ = (id) => document.getElementById(id);
+    const categorias = [...new Set(MUESTRA.flatMap((p) => p.categorias))].sort((a, b) => a.localeCompare(b));
+    const pedida = new URLSearchParams(location.search).get("categoria");
+    let actual = categorias.includes(pedida) ? pedida : "";
+
+    $("filtros").innerHTML = ["", ...categorias].map((c) => `<button type="button" value="${c}">${c ? iconoCategoria(c) + c : icono("todos") + "Todos"}</button>`).join("");
+    $("lista").innerHTML = MUESTRA.map((p) => `<li class="ficha" style="view-transition-name:p${p.id}"><div class="foto-ficha">${icono("foto")}</div><div class="texto"><h2><a href="producto-vidrio.html">${p.nombre}</a></h2><p>${p.precio}</p></div></li>`).join("");
+
+    const marcar = () => $("filtros").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.value === actual));
+    function pintar() {
+      let n = 0;
+      [...$("lista").children].forEach((li, i) => { li.hidden = Boolean(actual) && !MUESTRA[i].categorias.includes(actual); n += !li.hidden; });
+      $("titulo").textContent = actual || "Todos los regalos";
+      $("cuantos").textContent = n === 1 ? "1 regalo" : `${n} regalos`;
+    }
+    // En el celular la barra se desliza: la categoría elegida siempre queda a la vista.
+    function centrar(b, behavior) {
+      const caja = $("filtros");
+      caja.scrollTo({ left: b.offsetLeft - (caja.clientWidth - b.offsetWidth) / 2, behavior });
+    }
+    $("filtros").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.value === actual) return;
+      actual = b.value;
+      marcar(); // el botón responde al instante; las cartas se acomodan después
+      const url = new URL(location);
+      if (actual) url.searchParams.set("categoria", actual); else url.searchParams.delete("categoria");
+      try { history.replaceState(null, "", url); } catch {} // así el link de una categoría se puede compartir
+      if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const cambio = document.startViewTransition(pintar);
+        cambio.ready.catch(() => {}); // si se toca otra categoría antes de terminar, la anterior se salta
+      }
+      else pintar();
+      centrar(b, "smooth");
+    });
+    marcar();
+    pintar();
+    centrar($("filtros").querySelector('[aria-pressed="true"]'), "instant");
+  </script>
+</body>
+</html>

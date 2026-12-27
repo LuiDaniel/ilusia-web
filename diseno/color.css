@@ -1,0 +1,85 @@
+/* Propuesta "papel de regalo". Se apoya en vidrio.css y cambia color, letra y bloques.
+   Dirección tomada de ui-ux-pro-max, perfil "Gift & Wishlist": bloques vivos, rojo + dorado + rosa,
+   letra grande y con energía, separaciones de 48 px o más. */
+:root { --tinta: #26080f; --medio: #45202b; --suave: #5b3540; }
+.celular { --tinta: inherit; --medio: inherit; --suave: inherit; color: var(--tinta); }
+:root, .celular { --borde: rgb(38 8 15 / .55); --v1: rgb(255 255 255 / .82); --v2: rgb(255 255 255 / .7); }
+:root { --letra: "Rubik", system-ui, "Segoe UI", sans-serif; --titulo: "Outfit", "Rubik", system-ui, sans-serif; --linea: rgb(38 8 15 / .25); --sobre-c1: #fff; --pagina: var(--tenue); }
+[data-ocasion="amor"] { --c1: #df1648; --c2: #ff86ae; --c3: #ffc9d8; --tenue: #ffd3de; }
+[data-ocasion="cumple"] { --c1: #ffb21a; --c2: #ff5a36; --c3: #fff0cc; --tenue: #ffe2a3; --sobre-c1: #26080f; }
+[data-ocasion="familia"] { --c1: #0b7a45; --c2: #b9eb5b; --c3: #ffc9d8; --tenue: #cfeebf; --tinta: #062a1a; --medio: #1d4531; --suave: #2f5642; }
+[data-ocasion="amistad"] { --c1: #1d56f0; --c2: #8fcbff; --c3: #cfe6ff; --tenue: #c9deff; --tinta: #0a1740; --medio: #23336a; --suave: #3a4a80; }
+
+h1, h2, h3, .logo { font-family: var(--titulo); }
+h1 { font-weight: 800; letter-spacing: -.028em; }
+h2 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 800; letter-spacing: -.03em; }
+h3 { font-weight: 700; }
+.logo { font-size: 1.375rem; font-weight: 800; }
+.boton { transition: transform .25s cubic-bezier(.2, .9, .3, 1), background-color .22s, color .22s; }
+.boton:hover { background: var(--c1); color: var(--sobre-c1); }
+
+.portada { background: var(--c1); color: var(--sobre-c1); }
+.intro p { color: inherit; font-weight: 500; }
+.escenario { position: relative; }
+.papel { position: absolute; inset: 132px 0 0; display: grid; justify-content: center; align-content: start; overflow: hidden; }
+.papel svg, .tapiz svg { display: block; width: 100%; aspect-ratio: 1; }
+.escena { color: var(--tinta); }
+.panel, .nota { border-radius: 28px; }
+.nota h2 { font-weight: 700; }
+.opciones span { background: #fff; }
+.opciones label:hover input:not(:checked) + span { background: var(--c3); }
+.opciones input:checked + span { background: var(--c1); color: var(--sobre-c1); }
+
+.pantalla { background: var(--tapiz); }
+.pantalla .tapiz { position: absolute; inset: auto 22px 68px; }
+.reloj { color: var(--tinta); }
+.reloj strong { font-family: var(--titulo); font-weight: 700; }
+.pista { inset: auto 50% 22px auto; translate: 50% 0; padding: 8px 18px; border-radius: 99px; background: var(--tinta); color: #fff; white-space: nowrap; }
+.notificacion { top: 236px; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 26px -10px rgb(38 8 15 / .45); }
+.notificacion .icono { color: var(--sobre-c1); }
+.regalo { color: var(--sobre-c1); }
+.regalo strong { font-family: var(--titulo); font-weight: 800; }
+.asa::after { background: currentColor; }
+.asa { color: var(--sobre-c1); }
+
+.seccion { padding-block: 120px; }
+.seccion > p { font-size: 1.25rem; }
+.catalogo { gap: 24px; margin-top: 48px; }
+.ficha { display: flex; flex-direction: column; align-items: stretch; aspect-ratio: auto; padding: 0; border-radius: 28px; background: #fff; transition: transform .28s cubic-bezier(.2, .9, .3, 1); }
+.ficha .tapiz { padding: 0; border-radius: 0; }
+.ficha .etiqueta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 0; transition: background-color .22s, color .22s; }
+.ficha a::after { inset: 0; }
+.ficha > div { position: static; }
+.ficha:hover { transform: translateY(-6px); }
+.ficha:hover .etiqueta { background: var(--c1); color: var(--sobre-c1); }
+.ficha:hover p { color: inherit; }
+
+.bloques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; list-style: none; }
+.bloques li { display: flex; flex-direction: column; min-height: 400px; padding: 32px; border-radius: 28px; }
+.bloques h3 { margin-top: auto; padding-top: 32px; font-size: 2.125rem; letter-spacing: -.025em; }
+.bloques p { min-height: 4.5em; margin-top: 8px; font-size: 1.125rem; }
+.b0 { background: var(--c1); color: var(--sobre-c1); }
+.b1 { background: var(--tinta); color: #fff; }
+.b2 { background: var(--c2); }
+.muestra-paso { display: grid; gap: 8px; }
+.muestra-paso small { font-size: 1rem; font-weight: 500; }
+.caja { padding: 14px 18px; overflow: hidden; border-radius: 16px; background: #fff; color: #26080f; font-size: 1.375rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.codigo { font-family: var(--titulo); font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: .06em; color: #ffb21a; }
+.globo { justify-self: end; max-width: 100%; padding: 14px 18px; border-radius: 20px 20px 4px 20px; background: #fff; color: #26080f; font-size: 1.125rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+
+summary { min-height: 76px; font-size: 1.375rem; }
+details p { font-size: 1.125rem; }
+.cierre { min-height: 496px; background: var(--c1); }
+.cierre .papel { inset: 0; }
+.cierre > div:last-child { background: var(--tinta); color: #fff; border-radius: 28px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cierre > .papel { position: absolute; display: grid; justify-items: stretch; gap: 0; padding: 0; border-radius: 0; }
+.cierre .boton { background: #fff; color: var(--tinta); }
+.cierre .boton:hover { background: var(--c1); color: var(--sobre-c1); }
+
+@media (max-width: 1000px) {
+  .papel { inset-block-start: 96px; }
+  .bloques { grid-template-columns: minmax(0, 1fr); }
+  .bloques li { min-height: 300px; }
+  .bloques p { min-height: 0; }
+  .seccion { padding-block: 80px; }
+}

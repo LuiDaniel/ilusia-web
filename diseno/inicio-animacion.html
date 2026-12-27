@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilusia: regalos digitales personalizados</title>
+  <meta name="description" content="Páginas web personalizadas para regalar: elige un detalle, ponle su nombre y envíalo con su propio link.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../public/css/tienda.css">
+  <link rel="stylesheet" href="animacion.css">
+  <link rel="stylesheet" href="fondos.css">
+  <script>document.documentElement.dataset.fondo = new URLSearchParams(location.search).get("fondo") ?? "";</script>
+</head>
+<body>
+  <script src="../public/js/piezas.js"></script>
+  <header class="barra vidrio">
+    <a class="logo" href="#">Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="#" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="#regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="#regalos"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="ancho intro">
+        <h1>Un regalo que se abre con un link</h1>
+        <p>Escribe su nombre y mira cómo le llega.</p>
+      </div>
+      <div class="ancho escena">
+        <form class="panel vidrio" id="datos">
+          <div><label for="nombre">¿Para quién es?</label><input id="nombre" type="text" maxlength="18" autocomplete="off" placeholder="Su nombre"></div>
+          <fieldset><legend>¿Qué celebran?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="ocasion" value="amor" checked><span><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>Amor</span></label>
+              <label><input type="radio" name="ocasion" value="cumple"><span><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg>Cumpleaños</span></label>
+              <label><input type="radio" name="ocasion" value="familia"><span><svg class="ico" aria-hidden="true"><use href="#i-familia"/></svg>Familia</span></label>
+              <label><input type="radio" name="ocasion" value="amistad"><span><svg class="ico" aria-hidden="true"><use href="#i-amigos"/></svg>Amistad</span></label>
+            </div></fieldset>
+        </form>
+
+        <div class="celular">
+          <div class="pantalla" id="pantalla">
+            <div class="isla"></div>
+            <div class="reloj" id="reloj" aria-hidden="true"><p id="dia"></p><strong id="hora"></strong></div>
+            <button class="notificacion vidrio" type="button" id="notificacion">
+              <span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span>
+              <b>Tú</b><span id="aviso-texto"></span>
+            </button>
+            <div class="chat" id="chat">
+              <span class="hora-chica" id="hora-chica" aria-hidden="true"></span>
+              <header><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg><span class="cara"><svg class="ico" aria-hidden="true"><use href="#i-persona"/></svg></span><b>Tú</b></header>
+              <ul>
+                <li><p class="globo" id="saludo"></p></li>
+                <li><span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span><p class="globo">Hice algo para ti</p></li>
+                <li><span class="puntos" aria-hidden="true"><i></i><i></i><i></i></span><button class="globo" type="button" id="link">
+                  <span class="mini-regalo" id="mini"><svg viewBox="0 0 200 150" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M62 140 C78 118 92 92 100 66 C70 4 8 4 20 46 C30 80 74 70 100 66 C126 70 170 80 180 46 C192 4 130 4 100 66 C108 92 122 118 138 140"/></svg></span>
+                  <b id="link-titulo"></b><small id="enlace"></small></button></li>
+              </ul>
+              <p class="escribir" aria-hidden="true">Mensaje</p>
+            </div>
+            <div class="regalo" id="regalo">
+              <div class="dentro" id="dentro">
+                <svg viewBox="0 0 200 150" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path id="lazo" pathLength="1" stroke-dasharray="1" d="M62 140 C78 118 92 92 100 66 C70 4 8 4 20 46 C30 80 74 70 100 66 C126 70 170 80 180 46 C192 4 130 4 100 66 C108 92 122 118 138 140"/></svg>
+                <strong id="grande"></strong><p id="mensaje"></p>
+              </div>
+            </div>
+            <button class="asa" type="button" id="asa" aria-label="Volver al chat" hidden></button>
+            <i class="dedo" id="dedo" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="nota vidrio">
+          <h2>Así le llega</h2>
+          <ol class="momentos" id="momentos">
+            <li><button type="button" value="0"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg>Recibe tu mensaje</button></li>
+            <li><button type="button" value="1"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg>Toca el link</button></li>
+            <li><button type="button" value="2"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg>Se abre su regalo</button></li>
+          </ol>
+          <button class="boton" type="button" id="control">Pausar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ancho seccion" id="regalos">
+      <h2>Elige el tuyo</h2>
+      <p>Cada regalo es una página completa. Tú pones los nombres, las palabras y las fotos.</p>
+      <div class="alerta" id="alerta" role="alert" hidden></div>
+      <nav class="categorias" id="categorias" aria-label="Categorías" hidden></nav>
+      <ul class="catalogo" id="lista" tabindex="0" aria-label="Regalos" hidden></ul>
+      <div class="vacio" id="vacio" hidden><h3>Estamos preparando los primeros regalos</h3><p>Vuelve pronto para verlos.</p></div>
+      <p class="ver-todo" id="ver-todo" hidden><a class="boton" href="#regalos">Ver todo el catálogo<svg class="ico" aria-hidden="true"><use href="#i-sigue"/></svg></a></p>
+    </section>
+
+    <section class="blanco" id="como"><div class="ancho seccion">
+      <h2>De tu idea a su celular</h2>
+      <ol class="pasos">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-lapiz"/></svg><h3>Personalízalo</h3><p>Llena los datos y mira cómo queda antes de pedirlo.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg><h3>Págalo</h3><p>Recibes un código para identificar tu pago. Cuando lo confirmamos, tu página se activa.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg><h3>Compártelo</h3><p>Envía el link por WhatsApp. Se abre en cualquier celular, sin instalar nada.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="ancho seccion preguntas">
+      <h2>Antes de regalar</h2>
+      <div>
+        <details open><summary>¿Puedo corregirlo después de pagar?</summary><p>Sí. Recibes un link secreto para cambiar textos y fotos mientras la página esté activa.</p></details>
+        <details><summary>¿Cuánto tiempo estará disponible?</summary><p>12 meses desde que confirmamos tu pago.</p></details>
+        <details><summary>¿Quién puede verlo?</summary><p>Quien tenga el link. No aparece en Google.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cierre">
+    <div class="vidrio"><h2>¿A quién vas a sorprender?</h2><a class="boton" href="#regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg>Ver regalos</a></div>
+  </footer>
+  <script src="animacion.js"></script>
+</body>
+</html>

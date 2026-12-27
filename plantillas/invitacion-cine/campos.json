@@ -1,0 +1,11 @@
+{
+  "nombre": { "etiqueta": "¿A quién invitas?", "ejemplo": "Ana" },
+  "de_parte_de": { "etiqueta": "¿De parte de quién?", "ejemplo": "Luis", "opcional": true },
+  "fecha": { "etiqueta": "Fecha de la función", "ejemplo": "2027-02-14" },
+  "hora": { "etiqueta": "Hora de la función", "ejemplo": "19:30" },
+  "cine": { "etiqueta": "Cine", "ejemplo": "Cine Centro" },
+  "sala": { "etiqueta": "Sala", "ejemplo": "4", "opcional": true, "limite": 12 },
+  "asiento": { "etiqueta": "Asiento", "ejemplo": "F12", "opcional": true, "limite": 12 },
+  "tu_whatsapp": { "etiqueta": "WhatsApp para su respuesta", "tipo": "whatsapp", "ejemplo": "51900000000", "opcional": true },
+  "titulo_en_el_boleto": { "etiqueta": "Título en el boleto", "ejemplo": "Invitada de honor", "opcional": true, "limite": 30 }
+}

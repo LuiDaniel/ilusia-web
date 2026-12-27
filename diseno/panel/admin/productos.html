@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos · Ilusia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio">
+    <a class="logo" href="/admin/productos">Ilusia</a>
+    <nav aria-label="Panel">
+      <a href="/admin/productos" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
+      <a href="/admin/pedidos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <div class="lado">
+      <a href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg><span>Ver tienda</span></a>
+      <button type="button" id="salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <div class="titulo">
+      <div><h1>Productos</h1><p class="suave" id="cuantos" role="status"></p></div>
+      <button class="boton" type="button" id="agregar"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg>Agregar producto</button>
+    </div>
+    <div class="herramientas">
+      <div class="filtros vidrio" id="filtros" role="group" aria-label="Estado"><button type="button" value="" aria-pressed="true">Activos</button><button type="button" value="publicado" aria-pressed="false">Publicados</button><button type="button" value="borrador" aria-pressed="false">Borradores</button><button type="button" value="oculto" aria-pressed="false">Ocultos</button><button type="button" value="archivado" aria-pressed="false">Archivados</button></div>
+      <div class="buscador"><svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg><label class="oculto" for="buscar">Buscar</label><input id="buscar" type="search" placeholder="Buscar por nombre"></div>
+    </div>
+    <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div id="lista"></div>
+  </main>
+  <script type="module" src="/js/admin-productos.js"></script>
+</body>
+</html>

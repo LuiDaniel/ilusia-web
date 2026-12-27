@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ilusia",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "send_metrics": false,
+  "secrets": { "required": ["CLAVE_PANEL", "SECRETO_SESION"] },
+  // Las pantallas: HTML, CSS y JavaScript.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/regalos"] },
+  // Cuánto dura una página desde que se confirma el pago.
+  "vars": { "DURACION_MESES": 12 },
+  // Limpieza diaria de pedidos sin pagar y páginas vencidas (hora UTC).
+  "triggers": { "crons": ["0 8 * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ilusia",
+      "database_id": "8c05faa1-9862-470d-a0bf-4486aaa20a03",
+      // El de la base local: si se cambia, los datos de prueba dejan de verse.
+      "preview_database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Fotos, videos y HTML. KV no pide tarjeta. Para pasar a R2, primero se copian los archivos con las mismas claves
+  // y después se agrega "r2_buckets": [{ "binding": "ARCHIVOS", "bucket_name": "ilusia-archivos" }] (src/almacen.ts).
+  "kv_namespaces": [{ "binding": "ARCHIVOS_KV", "id": "342983bda79b4e8fbc41865387600947" }]
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilusia: regalos digitales personalizados</title>
+  <meta name="description" content="Páginas web personalizadas para regalar: elige un detalle, ponle su nombre y envíalo con su propio link.">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body>
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="#"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="#" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+  <p class="tus-pedidos"><a class="vidrio" href="/mis-pedidos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>¿Buscas tu pedido? <b>Ver mis pedidos</b></span></a></p>
+
+  <main>
+    <section class="portada">
+      <div class="ancho intro">
+        <h1>Un regalo que se abre con un link</h1>
+        <p>Escribe su nombre y mira cómo le llega.</p>
+      </div>
+      <div class="ancho escena">
+        <form class="panel vidrio" id="datos">
+          <div><label for="nombre">¿Para quién es?</label><input id="nombre" type="text" maxlength="18" autocomplete="off" placeholder="Su nombre"></div>
+          <fieldset><legend>¿Cuál es el motivo?</legend>
+            <div class="opciones" id="opciones">
+              <label data-tono="ambar"><input type="radio" name="ocasion" value="aniversario"><span><svg class="ico" aria-hidden="true"><use href="#i-anillos"/></svg>Aniversario</span></label>
+              <label data-tono="rojo"><input type="radio" name="ocasion" value="amor" checked><span><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>Amor</span></label>
+              <label data-tono="rosa"><input type="radio" name="ocasion" value="perdon"><span><svg class="ico" aria-hidden="true"><use href="#i-flor"/></svg>Perdón</span></label>
+              <label data-tono="morado"><input type="radio" name="ocasion" value="casi"><span><svg class="ico" aria-hidden="true"><use href="#i-casi"/></svg>Casi algo</span></label>
+              <label data-tono="naranja"><input type="radio" name="ocasion" value="cumple"><span><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg>Cumpleaños</span></label>
+              <label data-tono="turquesa"><input type="radio" name="ocasion" value="amistad"><span><svg class="ico" aria-hidden="true"><use href="#i-amigos"/></svg>Amistad</span></label>
+              <label class="extra" data-tono="verde"><input type="radio" name="ocasion" value="familia"><span><svg class="ico" aria-hidden="true"><use href="#i-familia"/></svg>Familia</span></label>
+              <label class="extra" data-tono="naranja"><input type="radio" name="ocasion" value="cita"><span><svg class="ico" aria-hidden="true"><use href="#i-entrada"/></svg>Una cita</span></label>
+              <label class="extra" data-tono="rosa"><input type="radio" name="ocasion" value="mama"><span><svg class="ico" aria-hidden="true"><use href="#i-corona"/></svg>Mamá</span></label>
+              <label class="extra" data-tono="azul"><input type="radio" name="ocasion" value="papa"><span><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg>Papá</span></label>
+              <label class="extra" data-tono="turquesa"><input type="radio" name="ocasion" value="distancia"><span><svg class="ico" aria-hidden="true"><use href="#i-mundo"/></svg>A distancia</span></label>
+              <label class="extra" data-tono="morado"><input type="radio" name="ocasion" value="graduacion"><span><svg class="ico" aria-hidden="true"><use href="#i-birrete"/></svg>Graduación</span></label>
+              <p class="extra">Invitaciones</p>
+              <label class="extra" data-tono="rosa"><input type="radio" name="ocasion" value="boda"><span><svg class="ico" aria-hidden="true"><use href="#i-iglesia"/></svg>Boda</span></label>
+              <label class="extra" data-tono="morado"><input type="radio" name="ocasion" value="quince"><span><svg class="ico" aria-hidden="true"><use href="#i-brillo"/></svg>Quince años</span></label>
+              <label class="extra" data-tono="turquesa"><input type="radio" name="ocasion" value="baby"><span><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Baby shower</span></label>
+              <label class="extra" data-tono="rojo"><input type="radio" name="ocasion" value="fiesta"><span><svg class="ico" aria-hidden="true"><use href="#i-globo"/></svg>Fiesta</span></label>
+            </div>
+            <button class="mas-opciones" type="button" id="mas-opciones" aria-expanded="false" aria-controls="opciones"><span>Más opciones</span><svg class="ico" aria-hidden="true"><use href="#i-abrir"/></svg></button></fieldset>
+        </form>
+
+        <div class="celular">
+          <div class="pantalla" id="pantalla" data-momento="0">
+            <div class="isla"></div>
+            <div class="barrita" aria-hidden="true"><span id="hora-chica"></span><svg viewBox="0 0 46 13"><path d="M0 9h2.500v3H0zM4 6.500h2.500V12H4zM8 4h2.500v8H8zM12 1h2.500v11H12z"/><path d="M29 4.500a8 8 0 0 0-10 0l1.300 1.500a6 6 0 0 1 7.400 0zM26.800 7.200a4.500 4.500 0 0 0-5.600 0L24 10.700z"/><rect x="32" y="1.500" width="12" height="10" rx="2.800"/><path d="M44.700 4.800v3.400c.8-.3 1.300-1 1.300-1.700s-.5-1.400-1.300-1.700z"/></svg></div>
+            <div class="reloj" id="reloj" aria-hidden="true"><p id="dia"></p><strong id="hora"></strong></div>
+            <div class="accesos" id="accesos" aria-hidden="true"><span><svg class="ico"><use href="#i-linterna"/></svg></span><span><svg class="ico"><use href="#i-camara"/></svg></span></div>
+            <button class="notificacion vidrio" type="button" id="notificacion">
+              <span class="icono"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg></span>
+              <b class="contacto"></b><small>ahora</small><span id="aviso-texto"></span>
+            </button>
+
+            <div class="chat" id="chat">
+              <header><svg class="ico" aria-hidden="true"><use href="#i-volver"/></svg><span class="cara"><svg class="ico" aria-hidden="true"><use class="dibujo" href="#i-corazon"/></svg></span>
+                <div class="quien"><b class="contacto"></b><small id="linea">en línea</small></div>
+                <svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><svg class="ico" aria-hidden="true"><use href="#i-llamar"/></svg></header>
+              <div class="conversacion"><ul id="mensajes">
+                <li class="fecha-chat">Hoy</li>
+                <li class="otro pico"><p class="globo"><span id="saludo"></span><span class="meta"><span class="h"></span></span></p></li>
+                <li class="otro"><p class="globo">¿Tienes un minuto?<span class="meta"><span class="h"></span></span></p></li>
+                <li class="mio pico" data-palomas="1"><p class="globo">Sí, dime 😊<span class="meta"><span class="h"></span><svg class="palomas" viewBox="0 0 16 11" aria-hidden="true"><path d="m1 6 3 3.500L10.500 1.500"/><path d="m7.500 9.500L14.500 1.500"/></svg></span></p></li>
+                <li class="otro pico"><div class="globo voz" id="voz"><span class="cara"><svg class="ico" aria-hidden="true"><use class="dibujo" href="#i-corazon"/></svg></span><svg class="sonar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17a1 1 0 0 0 1.500.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500z"/></svg><span class="ondas" id="ondas" role="img" aria-label="Nota de voz"></span><span class="pie-voz"><span>0:07</span><span class="h"></span></span></div></li>
+                <li class="otro"><button class="globo" type="button" id="link">
+                  <span class="vista-link"><span class="mini-regalo" id="mini"><svg aria-hidden="true"><use href="#i-logo"/></svg></span>
+                  <b id="link-titulo"></b><small>Toca para abrir</small></span>
+                  <span class="texto-link"><span id="link-texto">Hice algo para ti 🎁</span> <u class="enlace-corto"></u><span class="meta"><span class="h"></span></span></span><span class="reaccion" id="reaccion" hidden>❤️</span></button></li>
+                <li class="mio pico" data-palomas="1"><p class="globo"><span id="respuesta"></span><span class="meta"><span class="h"></span><svg class="palomas" viewBox="0 0 16 11" aria-hidden="true"><path d="m1 6 3 3.500L10.500 1.500"/><path d="m7.500 9.500L14.500 1.500"/></svg></span></p></li>
+                <li class="otro pico" id="escribiendo"><span class="globo puntos" aria-hidden="true"><i></i><i></i><i></i></span></li>
+              </ul></div>
+              <div class="redactar" id="redactar" aria-hidden="true"><div class="hoja"><svg class="ico"><use href="#i-carita"/></svg><span class="escrito" id="escrito"></span><svg class="ico"><use href="#i-camara"/></svg></div>
+                <span class="mandar" id="mandar"><svg class="ico"><use href="#i-voz"/></svg><svg class="ico"><use href="#i-enviar"/></svg></span></div>
+            </div>
+
+            <div class="regalo" id="regalo">
+              <div class="dentro" id="dentro"><div class="ventana" id="ventana"><div class="sitio">
+                <div class="cubierta">
+                  <svg viewBox="2 10 177 177" fill="#fff" aria-hidden="true"><path d="M44 108H77C82.1 123.2 99.1 135.3 110 144.4C120.9 135.3 137.9 123.2 143 108H156a6 6 0 0 1 6 6V160a26 26 0 0 1-26 26H64a26 26 0 0 1-26-26V114a6 6 0 0 1 6-6Z"/><path class="tapon" d="M77 108C82.1 123.2 99.1 135.3 110 144.4C120.9 135.3 137.9 123.2 143 108Z"/><path class="sale" fill="#ff9a8d" d="M77 108C76 105.1 75.4 102.1 75.4 99C75.4 77.4 101.4 73.1 110 94.7C118.6 73.1 144.6 77.4 144.6 99C144.6 102.1 144 105.1 143 108Z"/><rect class="tapa" x="30" y="66" width="140" height="28" rx="9"/></svg>
+                  <small id="para">Para</small><strong id="grande"></strong>
+                  <button class="boton" type="button" id="abrir">Abrir mi regalo</button>
+                </div>
+                <div class="carta-abierta" id="carta">
+                  <div class="fotos" aria-hidden="true">
+                    <div class="polaroid"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f6c9a8"/><circle cx="50" cy="52" r="17" fill="#fff1d6"/><path d="M0 58h100v42H0z" fill="#8f86c4"/><path d="M36 66h28M30 75h40M40 84h20" stroke="#fff1d6" stroke-width="3" stroke-linecap="round"/></svg><span class="pie-foto"></span></div>
+                    <div class="polaroid"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#403a72"/><circle cx="70" cy="28" r="10" fill="#f7ecc8"/><path d="M0 78 28 44l19 22 17-18 36 34v18H0z" fill="#6f66ab"/><path d="M0 90 34 68l24 16 18-10 24 14v12H0z" fill="#2a2550"/><g fill="#fff"><circle cx="20" cy="20" r="1.400"/><circle cx="40" cy="30" r="1.200"/><circle cx="50" cy="14" r="1.400"/><circle cx="88" cy="46" r="1.200"/></g></svg><span class="pie-foto"></span></div>
+                    <div class="polaroid"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#efc4d2"/><path d="M0 74h100v26H0z" fill="#d79ab2"/><g fill="#5d4f8f"><circle cx="40" cy="42" r="9"/><path d="M24 100V72a16 16 0 0 1 32 0v28z"/></g><g fill="#fff6ee"><circle cx="61" cy="47" r="8"/><path d="M47 100V74a14 14 0 0 1 28 0v26z"/></g><path d="M52 24c-4-7-13-1-8 5l8 8 8-8c5-6-4-12-8-5z" fill="#c9527a"/></svg><span class="pie-foto"></span></div>
+                  </div>
+                  <p id="mensaje"></p>
+                  <p class="cuenta"><b id="numero"></b><span id="cuenta-texto"></span></p>
+                  <div class="cancion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg><span>Nuestra canción<span class="avance"></span></span><span class="barras"><i></i><i></i><i></i></span></div>
+                </div>
+              </div></div></div>
+            </div>
+            <button class="asa" type="button" id="asa" aria-label="Volver al chat" hidden><svg class="ico" aria-hidden="true"><use href="#i-candado"/></svg><span class="enlace-corto"></span><i class="carga"></i></button>
+            <i class="dedo" id="dedo" aria-hidden="true"></i><i class="raya" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="nota vidrio">
+          <h2>Así le llega</h2>
+          <ol class="momentos" id="momentos">
+            <li><button type="button" value="0"><svg class="ico" aria-hidden="true"><use href="#i-mensaje"/></svg>Recibe tu mensaje</button></li>
+            <li><button type="button" value="1"><svg class="ico" aria-hidden="true"><use href="#i-enlace"/></svg>Toca el link</button></li>
+            <li><button type="button" value="2"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg>Se abre su regalo</button></li>
+            <li><button type="button" value="3"><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>Te responde</button></li>
+          </ol>
+          <button class="boton" type="button" id="control">Pausar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ancho seccion" id="regalos">
+      <h2>Elige el tuyo</h2>
+      <p>Cada regalo es una página completa. Tú pones los nombres, las palabras y las fotos.</p>
+      <div class="alerta" id="alerta" role="alert" hidden></div>
+      <nav class="categorias cuadros" id="categorias" aria-label="Categorías" hidden></nav>
+      <ul class="catalogo" id="lista" tabindex="0" aria-label="Regalos" hidden></ul>
+      <div class="vacio" id="vacio" hidden><h3>Estamos preparando los primeros regalos</h3><p>Vuelve pronto para verlos.</p></div>
+      <p class="ver-todo" id="ver-todo" hidden><a class="boton" href="/regalos">Ver todo el catálogo<svg class="ico" aria-hidden="true"><use href="#i-sigue"/></svg></a></p>
+    </section>
+
+    <section class="blanco" id="como"><div class="ancho seccion">
+      <h2>De tu idea a su celular</h2>
+      <ol class="pasos">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-lapiz"/></svg><h3>Personalízalo</h3><p>Llena los datos y mira cómo queda antes de pedirlo.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg><h3>Págalo</h3><p>Recibes un código para identificar tu pago. Cuando lo confirmamos, tu página se activa.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg><h3>Compártelo</h3><p>Envía el link por WhatsApp. Se abre en cualquier celular, sin instalar nada.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="ancho seccion preguntas">
+      <h2>Antes de regalar</h2>
+      <div>
+        <details open><summary>¿Puedo corregirlo después de pagar?</summary><p>Sí. Recibes un link secreto para cambiar textos y fotos mientras la página esté activa.</p></details>
+        <details><summary>¿Y si me salgo de la página después de comprar?</summary><p>Tu pedido no se pierde. Vuelve a entrar desde el mismo celular y búscalo en <a href="/mis-pedidos">Mis pedidos</a>.</p></details>
+        <details><summary>¿Cuánto tiempo estará disponible?</summary><p>12 meses desde que confirmamos tu pago.</p></details>
+        <details><summary>¿Quién puede verlo?</summary><p>Quien tenga el link. No aparece en Google.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cierre">
+    <div class="vidrio"><h2>¿A quién vas a sorprender?</h2><a class="boton" href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg>Ver regalos</a></div>
+    <p class="contacto-pie">¿Ya compraste? <a href="/mis-pedidos">Ver mis pedidos</a></p>
+    <p class="contacto-pie" id="contacto" hidden>¿Tienes una duda? <a id="escribenos" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+    <nav class="legales" aria-label="Información legal"><a href="/libro-de-reclamaciones"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones</a><a href="/condiciones">Condiciones</a><a href="/privacidad">Privacidad</a></nav>
+  </footer>
+  <script type="module" src="/js/inicio.js"></script>
+</body>
+</html>

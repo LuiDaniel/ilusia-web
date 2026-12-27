@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es" data-fondo="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propuesta con vidrio · Ilusia</title>
+  <link rel="stylesheet" href="vidrio.css">
+</head>
+<body>
+  <script src="vidrio.js"></script>
+
+  <header class="barra vidrio">
+    <a class="logo" href="#">Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="#" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="catalogo-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="catalogo-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="ancho intro">
+        <h1>Un regalo que se abre con un link</h1>
+        <p>Escribe su nombre y mira cómo le llega.</p>
+      </div>
+      <div class="ancho escena">
+        <form class="panel vidrio" id="datos">
+          <div><label for="nombre">¿Para quién es?</label><input id="nombre" type="text" maxlength="18" autocomplete="off" placeholder="Su nombre"></div>
+          <fieldset><legend>¿Qué celebran?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="ocasion" value="amor" checked><span><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>Amor</span></label>
+              <label><input type="radio" name="ocasion" value="cumple"><span><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg>Cumpleaños</span></label>
+              <label><input type="radio" name="ocasion" value="familia"><span><svg class="ico" aria-hidden="true"><use href="#i-familia"/></svg>Familia</span></label>
+              <label><input type="radio" name="ocasion" value="amistad"><span><svg class="ico" aria-hidden="true"><use href="#i-amigos"/></svg>Amistad</span></label>
+            </div></fieldset>
+        </form>
+
+        <div class="celular">
+          <!-- Todo lo que hay dentro de .pantalla se podrá cambiar por la animación completa
+               (notificación, chat, link y regalo) o por un video vertical, sin tocar el resto. -->
+          <div class="pantalla" id="pantalla">
+            <div class="isla"></div>
+            <div class="reloj" id="reloj" aria-hidden="true"><p id="dia"></p><strong id="hora"></strong></div>
+            <button class="notificacion vidrio" type="button" id="notificacion">
+              <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11C8 3 2 6 5 10c1.500 2 5 1 7 1s5.500 1 7-1c3-4-3-7-7 1Zm0 0-4 9m4-9 4 9"/></svg></span>
+              <b>Mensaje de ti</b><span>Tengo algo para ti: ilusia.com/r/<span id="enlace"></span></span>
+            </button>
+            <p class="pista" id="pista" aria-hidden="true">Desliza hacia arriba</p>
+            <div class="regalo" id="regalo" aria-hidden="true">
+              <div class="dentro" id="dentro">
+                <svg viewBox="0 0 200 150" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path id="lazo" pathLength="1" stroke-dasharray="1" d="M62 140 C78 118 92 92 100 66 C70 4 8 4 20 46 C30 80 74 70 100 66 C126 70 170 80 180 46 C192 4 130 4 100 66 C108 92 122 118 138 140"/></svg>
+                <strong id="grande"></strong><p id="mensaje"></p>
+              </div>
+            </div>
+            <button class="asa" type="button" id="asa" aria-label="Cerrar el regalo" hidden></button>
+          </div>
+        </div>
+
+        <div class="nota vidrio">
+          <div><h2 id="nota-titulo"></h2><p id="nota-texto"></p></div>
+          <button class="boton" type="button" id="alternar"></button>
+          <p class="oculto" role="status" id="leido"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ancho seccion" id="regalos">
+      <h2>Elige el tuyo</h2>
+      <p>Cada regalo es una página completa. Tú pones los nombres, las palabras y las fotos.</p>
+      <!-- Las categorías salen de tus productos. Estas son de muestra. -->
+      <nav class="categorias" aria-label="Categorías"><a href="catalogo-vidrio.html?categoria=Amistad"><svg class="ico" aria-hidden="true"><use href="#i-amigos"/></svg>Amistad</a><a href="catalogo-vidrio.html?categoria=Cumpleaños"><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg>Cumpleaños</a><a href="catalogo-vidrio.html?categoria=Familia"><svg class="ico" aria-hidden="true"><use href="#i-familia"/></svg>Familia</a><a href="catalogo-vidrio.html?categoria=Invitaciones"><svg class="ico" aria-hidden="true"><use href="#i-entrada"/></svg>Invitaciones</a><a href="catalogo-vidrio.html?categoria=Románticos"><svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>Románticos</a></nav>
+      <ul class="catalogo" tabindex="0" aria-label="Regalos">
+        <li class="ficha"><div class="foto-ficha"><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg></div><div class="texto"><h3><a href="producto-vidrio.html">Nombre del producto</a></h3><p>Precio</p></div></li>
+        <li class="ficha"><div class="foto-ficha"><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg></div><div class="texto"><h3><a href="producto-vidrio.html">Nombre del producto</a></h3><p>Precio</p></div></li>
+        <li class="ficha"><div class="foto-ficha"><svg class="ico" aria-hidden="true"><use href="#i-foto"/></svg></div><div class="texto"><h3><a href="producto-vidrio.html">Nombre del producto</a></h3><p>Precio</p></div></li>
+      </ul>
+      <p class="ver-todo"><a class="boton" href="catalogo-vidrio.html">Ver todo el catálogo<svg class="ico" aria-hidden="true"><use href="#i-sigue"/></svg></a></p>
+    </section>
+
+    <section class="blanco" id="como"><div class="ancho seccion">
+      <h2>De tu idea a su celular</h2>
+      <ol class="pasos">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-lapiz"/></svg><h3>Personalízalo</h3><p>Llena los datos y mira cómo queda antes de pedirlo.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg><h3>Págalo</h3><p>Recibes un código para identificar tu pago. Cuando lo confirmamos, tu página se activa.</p></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-enviar"/></svg><h3>Compártelo</h3><p>Envía el link por WhatsApp. Se abre en cualquier celular, sin instalar nada.</p></li>
+      </ol>
+    </div></section>
+
+    <section class="ancho seccion preguntas">
+      <h2>Antes de regalar</h2>
+      <div>
+        <details open><summary>¿Puedo corregirlo después de pagar?</summary><p>Sí. Recibes un link secreto para cambiar textos y fotos mientras la página esté activa.</p></details>
+        <details><summary>¿Cuánto tiempo estará disponible?</summary><p>12 meses desde que confirmamos tu pago.</p></details>
+        <details><summary>¿Quién puede verlo?</summary><p>Quien tenga el link. No aparece en Google.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cierre">
+    <div class="vidrio"><h2>¿A quién vas a sorprender?</h2><a class="boton" href="catalogo-vidrio.html"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg>Ver regalos</a></div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const MENSAJES = {
+      amor: "Contigo, hasta los lunes me gustan.",
+      cumple: "Hoy el día entero lleva tu nombre.",
+      familia: "Todo lo bueno que soy empezó en casa.",
+      amistad: "Qué suerte la mía de haberte encontrado.",
+    };
+
+    /* ---------- Datos ---------- */
+    function escribir() {
+      const nombre = $("nombre").value.trim() || "Para ti";
+      const mostrado = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      const ocasion = document.querySelector("[name=ocasion]:checked").value;
+      $("grande").textContent = mostrado;
+      $("mensaje").textContent = MENSAJES[ocasion];
+      const palabra = Math.max(...mostrado.split(" ").map((x) => x.length));
+      $("regalo").style.setProperty("--ajuste", Math.min(1, 9 / palabra).toFixed(2));
+      $("enlace").textContent = nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    }
+
+    /* ---------- Apertura: un resorte sobre p (0 = notificación, 1 = regalo abierto) ---------- */
+    let p = 0, abierto = null;
+
+    function pintar() {
+      const n = $("notificacion"), s = $("pantalla");
+      const q = Math.min(1, Math.max(0, p));
+      const lado = (a) => `${(a * (1 - q)).toFixed(2)}px`;
+      // El regalo crece desde el lugar exacto de la notificación.
+      $("regalo").style.clipPath = `inset(${lado(n.offsetTop)} ${lado(12)} ${lado(s.clientHeight - n.offsetTop - n.offsetHeight)} ${lado(12)} round ${26 + 21 * q}px)`;
+      $("regalo").style.opacity = Math.min(1, q * 5);
+      n.style.opacity = 1 - Math.min(1, q * 4);
+      n.style.transform = p < 0 ? `translateY(${-p * 60}px)` : `scale(${1 + q * .04})`;
+      $("reloj").style.opacity = $("pista").style.opacity = 1 - Math.min(1, q * 2);
+      $("dentro").style.transform = `translateY(${((1 - p) * 90).toFixed(2)}px) scale(${(.82 + .18 * p).toFixed(4)})`;
+      $("lazo").style.strokeDashoffset = 1 - Math.min(1, Math.max(0, (q - .15) / .85));
+    }
+    function anunciar(si) {
+      if (abierto === si) return;
+      abierto = si;
+      $("alternar").textContent = si ? "Cerrar" : "Abrir el regalo";
+      $("nota-titulo").textContent = si ? "Así se abre" : "Así le llega";
+      $("nota-texto").textContent = si ? "Sin instalar nada. Desliza hacia abajo para volver." : "Un mensaje con su link. Deslízalo hacia arriba o tócalo.";
+      $("asa").hidden = !si;
+      $("notificacion").inert = si;
+      $("regalo").setAttribute("aria-hidden", !si);
+      $("leido").textContent = si ? `${$("grande").textContent}. ${$("mensaje").textContent}` : "";
+    }
+    const gesto = crearGesto({ recorrido: 280, pintar(x) { p = x; pintar(); }, alCambiar: anunciar });
+    const irA = gesto.irA, arrastrable = gesto.arrastrable;
+    arrastrable($("notificacion"));
+    arrastrable($("asa"));
+    $("alternar").addEventListener("click", () => irA(gesto.meta === 1 ? 0 : 1));
+
+    $("nombre").addEventListener("input", escribir);
+    document.querySelectorAll("[name=ocasion]").forEach((r) => r.addEventListener("change", escribir));
+    $("datos").addEventListener("submit", (e) => { e.preventDefault(); irA(1); });
+
+    const ahora = new Date();
+    $("hora").textContent = ahora.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", hour12: false });
+    $("dia").textContent = ahora.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
+
+    escribir();
+    anunciar(false);
+    pintar();
+    // Para revisar: #cumple-abierto
+    const [oc, abrir] = location.hash.slice(1).split("-");
+    const radio = document.querySelector(`[name=ocasion][value="${CSS.escape(oc)}"]`);
+    if (radio) { radio.checked = true; $("nombre").value = "Mariana"; escribir(); if (abrir) { gesto.poner(1); } }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opciones de logo · Ilusia</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; --a1: #6dbfc6; --tinta: #1d1d1f; --suave: #37373e; --letra: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+main { width: min(1160px, 100% - 40px); margin: 0 auto; padding: 56px 0 96px; }
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -.035em; }
+main > p { max-width: 60ch; margin: 14px 0 0; color: var(--suave); }
+ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+li { display: grid; gap: 22px; align-content: start; padding: 28px; border-radius: 32px; background: rgb(255 255 255 / .55); }
+h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.375rem; letter-spacing: -.015em; }
+h2 b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c1); color: #fff; font-size: 1.0625rem; }
+li p { margin: -12px 0 0; color: var(--suave); }
+.grande { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.marca { display: flex; align-items: center; gap: .28em; font-size: clamp(2.25rem, 4.6vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; color: #3b3160; }
+svg.m { flex: none; width: 1.12em; height: 1.12em; overflow: visible; }
+.app { display: grid; place-items: center; flex: none; width: 104px; height: 104px; border-radius: 25px; background: linear-gradient(155deg, #7a69b4, #43376f); color: #fff; box-shadow: 0 14px 30px -10px rgb(43 35 64 / .5); }
+.app svg { width: 64px; height: 64px; }
+.barra { display: flex; align-items: center; gap: 18px; height: 70px; padding: 0 10px 0 24px; border-radius: 99px; background: linear-gradient(135deg, #3a3152, #2e2646); color: #f5f5f7; }
+.barra .marca { font-size: 1.3125rem; color: inherit; letter-spacing: -.03em; }
+.barra .marca svg { color: #d9ccff; }
+.barra i { flex: 1; }
+.barra span { font-size: .875rem; font-weight: 550; color: #d5d0e2; }
+.barra em { display: grid; place-items: center; height: 48px; padding: 0 20px; border-radius: 99px; background: var(--a1); color: var(--tinta); font: 600 .9375rem/1 var(--letra); }
+.chicos { display: flex; align-items: center; gap: 18px; color: var(--suave); font-size: .9375rem; }
+.pestana { display: flex; align-items: center; gap: 9px; min-width: 0; height: 38px; padding: 0 16px 0 12px; border-radius: 12px 12px 0 0; background: #f4f2f8; color: var(--tinta); font-size: .8125rem; }
+.ficon { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #57498a; color: #fff; }
+.ficon svg { width: 13px; height: 13px; }
+.ficon.g { width: 32px; height: 32px; border-radius: 8px; } .ficon.g svg { width: 22px; height: 22px; }
+@media (max-width: 860px) { ol { grid-template-columns: minmax(0, 1fr); } li { padding: 22px; } .app { width: 84px; height: 84px; border-radius: 20px; } .app svg { width: 52px; height: 52px; } .barra > span:not(.marca) { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cuatro logos para Ilusia</h1>
+  <p>Cada uno se ve en grande, como icono de aplicación, en tu barra de menú y en la pestaña del navegador. Dime el número.</p>
+  <ol id="lista"></ol>
+</main>
+<script>
+// Todos usan currentColor: el mismo dibujo sirve en claro, en oscuro y en un solo color.
+const trazo = (d, w) => `<g fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
+const LOGOS = [
+  { nombre: "Lazo", texto: "La misma cinta que se dibuja al abrir el regalo en tu animación. Un solo trazo, fácil de recordar.",
+    marca: trazo('<path d="M15.500 43C19 37 22 31 24 24.500 16.500 9 1.500 9 4.500 19.500 7 28 17.500 25.500 24 24.500 30.500 25.500 41 28 43.500 19.500 46.500 9 31.500 9 24 24.500 26 31 29 37 32.500 43"/>', 5) },
+  { nombre: "Caja que se abre", texto: "El momento en que se levanta la tapa. Se entiende al instante como regalo.",
+    marca: '<g fill="currentColor"><path d="M7 25h14.500v20H12a5 5 0 0 1-5-5zM26.500 25H41v15a5 5 0 0 1-5 5h-9.500z"/><g transform="rotate(-15 24 14)"><path d="M6 11.500h15.500v8H6A2.500 2.500 0 0 1 3.500 17v-3A2.500 2.500 0 0 1 6 11.500zM26.500 11.500H42a2.500 2.500 0 0 1 2.500 2.500v3a2.500 2.500 0 0 1-2.500 2.500H26.500z"/></g></g>' },
+  { nombre: "Mensaje regalo", texto: "Un globo de chat envuelto con cinta. Es el más directo: un regalo que llega por mensaje.",
+    marca: '<mask id="cinta-ID"><path fill="#fff" d="M0 0h48v48H0z"/><path stroke="#000" stroke-width="4" d="M24 14v26M3 25h42"/></mask><path mask="url(#cinta-ID)" fill="currentColor" d="M11 14h26a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H20l-7.300 5.700A1.700 1.700 0 0 1 10 44.400V40a7 7 0 0 1-6-7V21a7 7 0 0 1 7-7z"/>' + trazo('<path d="M24 12.500C21.500 6 14.500 2.500 13 6c-1.300 3.800 5 6.500 11 6.500zM24 12.500C26.500 6 33.500 2.500 35 6c1.300 3.800-5 6.500-11 6.500z"/>', 3.4) },
+  { nombre: "Enlaces en corazón", texto: "Dos eslabones de link que se cruzan y forman un corazón. Habla de cariño y de cómo se entrega.",
+    marca: (() => {
+      const izq = '<rect x="-15.500" y="-8.500" width="31" height="17" rx="8.500" transform="translate(16.500 22.500) rotate(45)"/>';
+      const der = '<rect x="-15.500" y="-8.500" width="31" height="17" rx="8.500" transform="translate(31.500 22.500) rotate(-45)"/>';
+      // El eslabón derecho pasa por debajo arriba y por encima abajo: así se ven enlazados.
+      return `<mask id="cinta-ID"><path fill="#fff" d="M-6-6h60v60H-6z"/><g clip-path="inset(0 0 22px 0)"><g fill="none" stroke="#000" stroke-width="9">${izq}</g></g></mask>`
+        + `<g mask="url(#cinta-ID)">${trazo(der, 4.8)}</g>` + trazo(izq, 4.8);
+    })() },
+];
+let n = 0;
+const dibujo = (l) => `<svg class="m" viewBox="0 0 48 48" aria-hidden="true">${l.marca.replaceAll("cinta-ID", `cinta-${++n}`)}</svg>`;
+const completo = (l) => `<span class="marca">${dibujo(l)}Ilusia</span>`;
+document.getElementById("lista").innerHTML = LOGOS.map((l, i) => `<li>
+  <h2><b>${i + 1}</b>${l.nombre}</h2><p>${l.texto}</p>
+  <div class="grande">${completo(l)}<span class="app">${dibujo(l)}</span></div>
+  <div class="barra">${completo(l)}<i></i><span>Inicio</span><span>Regalos</span><em>Crear uno</em></div>
+  <div class="chicos"><span class="pestana"><span class="ficon">${dibujo(l)}</span>Ilusia: regalos digitales</span><span class="ficon g">${dibujo(l)}</span></div></li>`).join("");
+</script>
+</body>
+</html>

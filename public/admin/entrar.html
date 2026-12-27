@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Ilusia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <main class="entrada">
+    <form class="vidrio" id="formulario" novalidate>
+      <p class="logo"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</p>
+      <h1>Entrar al panel</h1>
+      <div class="campo"><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" autofocus></div>
+      <div class="alerta" id="alerta" role="alert" hidden></div>
+      <button class="boton" id="entrar">Entrar</button>
+    </form>
+  </main>
+  <script type="module" src="/js/admin-entrar.js"></script>
+</body>
+</html>

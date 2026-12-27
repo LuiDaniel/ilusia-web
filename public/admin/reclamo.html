@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoja de Reclamación · Ilusia</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/admin/productos"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</a>
+    <nav aria-label="Panel">
+      <a href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
+      <a href="/admin/pedidos" aria-current="true"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <div class="lado">
+      <a href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg><span>Ver tienda</span></a>
+      <button type="button" id="salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <a class="volver" href="/admin/reclamos"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg>Libro de Reclamaciones</a>
+    <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div id="contenido" hidden>
+      <div class="titulo"><div class="con-estado"><h1 id="titulo"></h1><span class="estado" id="estado"></span></div><button class="boton claro" type="button" id="imprimir">Imprimir o guardar en PDF</button></div>
+      <div class="pila atender">
+        <section class="bloque ahora" id="copia" hidden><div><h2>Pidió una copia</h2><p class="suave">Se abrirá tu correo con la hoja ya escrita. Solo revisa y envía.</p></div><div class="botones" id="copia-enviar"></div></section>
+        <form class="bloque ahora" id="responder"><div><h2>Responde a tu cliente</h2><p class="suave" id="plazo"></p></div>
+          <div class="campo"><label for="respuesta">Tu respuesta</label><textarea id="respuesta" maxlength="3000" required></textarea><p class="ayuda">Di qué vas a hacer y cuándo.</p></div>
+          <div class="botones"><button class="boton" id="guardar">Guardar respuesta</button></div></form>
+        <section class="bloque ahora" id="enviar-respuesta" hidden><div><h2>Envíale la respuesta</h2><p class="suave">Guardarla no la envía. Mándala por correo, que es donde la pidió, y conserva ese correo como prueba.</p></div><div class="botones" id="botones-respuesta"></div></section>
+        <div id="hoja"></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/js/admin-reclamo.js"></script>
+</body>
+</html>

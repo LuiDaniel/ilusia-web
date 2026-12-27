@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categorías en el celular · Ilusia</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; --a1: #6dbfc6; --tinta: #1d1d1f; --suave: #37373e; --pastilla: rgb(255 255 255 / .75); --suelta: cubic-bezier(.2, .9, .3, 1); --letra: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+main { width: min(1560px, 100% - 32px); margin: 0 auto; padding: 48px 0 96px; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+main > p { max-width: 60ch; margin-top: 12px; color: var(--suave); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.cuantas { display: flex; width: fit-content; gap: 4px; margin-top: 24px; padding: 5px; border-radius: 99px; background: rgb(255 255 255 / .6); }
+.cuantas button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: none; font-weight: 600; }
+.cuantas [aria-pressed="true"] { background: var(--c1); color: #fff; }
+.todas-op { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px 28px; margin-top: 44px; }
+@media (min-width: 780px) { .todas-op { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; } }
+@media (min-width: 1480px) { .todas-op { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } }
+.op { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 18px; min-width: 0; }
+.op > div:first-child { width: min(360px, 100%); min-height: 130px; }
+h2 { display: flex; align-items: center; gap: 12px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
+h2 b { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--c1); color: #fff; font-size: 1.125rem; }
+.op > div:first-child p { margin-top: 8px; color: var(--suave); font-size: 1rem; }
+.cel { position: relative; width: min(360px, 100%); height: 640px; padding: 9px; border-radius: 52px; background: #0b0b0c; box-shadow: inset 0 0 0 2px #46464b, 0 40px 80px -30px rgb(0 0 0 / .5); }
+.pant { position: relative; height: 100%; overflow: hidden; border-radius: 43px; background: linear-gradient(165deg, #e4e0ea, #d8d3e4 52%, #cbcadf); }
+.rollo { height: 100%; padding: 34px 16px 40px; overflow: hidden auto; scrollbar-width: none; }
+h3 { font-size: 1.875rem; line-height: 1.08; letter-spacing: -.035em; }
+.rollo > p { margin-top: 6px; color: var(--suave); }
+.zona { margin-top: 18px; }
+.cartas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; list-style: none; }
+.cartas li { padding: 8px; border-radius: 24px; background: rgb(255 255 255 / .62); }
+.cartas i { display: block; aspect-ratio: 3 / 4; border-radius: 17px; background: linear-gradient(160deg, #d3c9e6, #b8acd8); }
+.cartas span { display: block; height: 10px; width: 70%; margin: 12px 7px 0; border-radius: 9px; background: rgb(0 0 0 / .16); }
+.cartas span + span { width: 38%; margin: 8px 7px 8px; }
+
+.pas { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 99px; background: var(--pastilla); font-weight: 600; font-size: 1rem; white-space: nowrap; transition: transform .25s var(--suelta); }
+.pas:active { transform: scale(.95); }
+[aria-pressed="true"].pas { background: var(--c1); color: #fff; }
+/* 1 */
+.junto { display: flex; flex-wrap: wrap; gap: 8px; }
+.pas.mas { background: none; color: var(--c1); padding: 0 8px; }
+.gira { transform: rotate(180deg); }
+/* 2 */
+.cuadros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 4px; }
+.cuadros button { display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; font-size: .8125rem; font-weight: 600; line-height: 1.2; }
+.cuadros i { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 19px; background: var(--pastilla); transition: transform .25s var(--suelta); }
+.cuadros button:active i { transform: scale(.92); }
+.cuadros .ico { width: 25px; height: 25px; }
+.cuadros [aria-pressed="true"] i { background: var(--c1); color: #fff; }
+.cuadros [aria-pressed="true"] { color: var(--c1); }
+.cuadros .mas i { background: none; box-shadow: inset 0 0 0 1.500px rgb(93 79 143 / .45); color: var(--c1); }
+/* 3 */
+.elige { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 18px; border: 0; border-radius: 20px; background: var(--pastilla); font-weight: 650; text-align: left; }
+.elige span { flex: 1; } .elige small { display: block; color: var(--suave); font-size: .8125rem; font-weight: 500; line-height: 1.2; }
+.elige > .ico:first-child { color: var(--c1); }
+.velo { position: absolute; inset: 0; border: 0; background: rgb(0 0 0 / .42); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.hoja { position: absolute; inset: auto 0 0; max-height: 82%; overflow: auto; padding: 12px 12px 24px; border-radius: 34px 34px 43px 43px; background: #f4f1f8; transform: translateY(105%); visibility: hidden; transition: transform .42s var(--suelta), visibility 0s .42s; scrollbar-width: none; }
+.abierta .velo { opacity: 1; pointer-events: auto; } .abierta .hoja { transform: none; visibility: visible; transition-delay: 0s; }
+.hoja::before { content: ""; display: block; width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 9px; background: rgb(0 0 0 / .3); }
+.hoja button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0 14px; border: 0; border-radius: 16px; background: none; font-weight: 600; text-align: left; }
+.hoja button span { flex: 1; } .hoja .ok { visibility: hidden; }
+.hoja [aria-pressed="true"] { background: var(--c1); color: #fff; } .hoja [aria-pressed="true"] .ok { visibility: visible; }
+/* 4 */
+.tira { position: relative; margin-right: -16px; }
+.riel { display: flex; gap: 8px; overflow-x: auto; padding-right: 70px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 34px)); mask: linear-gradient(90deg, #000 calc(100% - 96px), transparent calc(100% - 34px)); }
+.fin .riel { -webkit-mask: none; mask: none; }
+.riel .pas { flex: none; }
+.flecha { position: absolute; top: 0; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--c1); color: #fff; box-shadow: 0 6px 16px -4px rgb(0 0 0 / .4); }
+.fin .flecha { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-todos" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-amigos" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-entrada" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"/></symbol><symbol id="i-corazon" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-anillos" viewBox="0 0 24 24"><circle cx="8.500" cy="15" r="6"/><circle cx="15.500" cy="15" r="6"/><path d="M6.500 4.500 8.500 2l2 2.500-2 2.500z"/></symbol><symbol id="i-torta" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></symbol><symbol id="i-familia" viewBox="0 0 24 24"><circle cx="7" cy="6" r="3"/><circle cx="17" cy="6" r="3"/><circle cx="12" cy="14.5" r="2.25"/><path d="M2 19v-2a4 4 0 0 1 4-4h.5M22 19v-2a4 4 0 0 0-4-4h-.5M8 21.5a4 4 0 0 1 8 0"/></symbol><symbol id="i-birrete" viewBox="0 0 24 24"><path d="M12 5 2 10l10 5 10-5ZM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></symbol><symbol id="i-corona" viewBox="0 0 24 24"><path d="m2.500 5.500 4.800 4L12 3l4.700 6.500 4.800-4L19 17H5ZM5 21h14"/></symbol><symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.500 12.900 17 22l-5-3-5 3 1.500-9.100"/></symbol><symbol id="i-abrir" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-listo" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-sigue" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol></svg>
+<main>
+  <h1>Categorías en el celular</h1>
+  <p>Toca las categorías para probarlas. Las cartas vacías son solo de relleno. Cambia la cantidad para ver cómo queda cada opción cuando tengas más.</p>
+  <div class="cuantas" role="group" aria-label="Cantidad de categorías"><button type="button" value="6" aria-pressed="true">Las de hoy</button><button type="button" value="12" aria-pressed="false">Si tuvieras 11</button></div>
+  <div class="todas-op" id="ops"></div>
+</main>
+<script>
+const CATS = [["Todos","todos"],["Amistades","amigos"],["Cine","entrada"],["Invitación","entrada"],["Pareja","corazon"],["Románticos","corazon"],["Aniversario","anillos"],["Cumpleaños","torta"],["Familia","familia"],["Graduación","birrete"],["Mamá","corona"],["Papá","medalla"]];
+const OPS = [["Todas a la vista","Se acomodan en filas y no hay que deslizar. Si son muchas, las demás van en “Más”."],["Cuadros con icono","Como las aplicaciones del celular. Se reconocen por el dibujo."],["Un botón que abre la lista","Ocupa muy poco. La lista sale desde abajo, con todas las categorías."],["Deslizar, pero que se note","Igual que hoy, con el borde difuminado y una flecha para avanzar."]];
+const ico = (n, c = "") => `<svg class="ico ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+document.getElementById("ops").innerHTML = OPS.map(([t, d], i) => `<section class="op"><div><h2><b>${i + 1}</b>${t}</h2><p>${d}</p></div><div class="cel"><div class="pant"><div class="rollo"><h3></h3><p>Elige una categoría</p><div class="zona"></div><ul class="cartas" aria-hidden="true">${"<li><i></i><span></span><span></span></li>".repeat(4)}</ul></div></div></div></section>`).join("");
+let total = 6;
+const estado = OPS.map(() => ({ cual: 0, abierto: false }));
+const boton = (e, i, clase, dentro) => `<button type="button" class="${clase}" data-i="${i}" aria-pressed="${e.cual === i}">${dentro}</button>`;
+const pas = (e, i) => boton(e, i, "pas", ico(CATS[i][1]) + CATS[i][0]);
+/* Si caben todas, no hace falta "Más". La elegida siempre queda a la vista. */
+function visibles(e, caben) {
+  const todos = CATS.slice(0, total).map((_, i) => i);
+  if (total <= caben || e.abierto) return todos;
+  const v = todos.slice(0, caben - 1);
+  if (!v.includes(e.cual)) v[v.length - 1] = e.cual;
+  return v;
+}
+const PINTAR = [
+  (e) => `<div class="junto">${visibles(e, 7).map((i) => pas(e, i)).join("")}${total > 7 ? `<button type="button" class="pas mas" data-mas aria-expanded="${e.abierto}">${e.abierto ? "Menos" : "Más"}${ico("abrir", e.abierto ? "gira" : "")}</button>` : ""}</div>`,
+  (e) => `<div class="cuadros">${visibles(e, 8).map((i) => boton(e, i, "", `<i>${ico(CATS[i][1])}</i>${CATS[i][0]}`)).join("")}${total > 8 ? `<button type="button" class="mas" data-mas aria-expanded="${e.abierto}"><i>${ico("abrir", e.abierto ? "gira" : "")}</i>${e.abierto ? "Menos" : "Más"}</button>` : ""}</div>`,
+  (e) => `<button type="button" class="elige" data-abrir>${ico(CATS[e.cual][1])}<span><small>Categoría</small>${CATS[e.cual][0]}</span>${ico("abrir")}</button>`,
+  (e) => `<div class="tira"><div class="riel">${CATS.slice(0, total).map((_, i) => pas(e, i)).join("")}</div><button type="button" class="flecha" data-avanza aria-label="Ver más categorías">${ico("sigue")}</button></div>`,
+];
+const seccion = (n) => document.querySelectorAll(".op")[n];
+function pintar(n) {
+  const s = seccion(n), e = estado[n], riel = s.querySelector(".riel")?.scrollLeft ?? 0;
+  s.querySelector("h3").textContent = e.cual ? CATS[e.cual][0] : "Todos los regalos";
+  s.querySelector(".zona").innerHTML = PINTAR[n](e);
+  if (n === 2) {
+    s.querySelectorAll(".velo, .hoja").forEach((x) => x.remove());
+    s.querySelector(".pant").insertAdjacentHTML("beforeend", `<button type="button" class="velo" data-cerrar tabindex="-1" aria-label="Cerrar"></button><div class="hoja">${CATS.slice(0, total).map(([t, i], k) => boton(e, k, "", `${ico(i)}<span>${t}</span>${ico("listo", "ok")}`)).join("")}</div>`);
+  }
+  if (n === 3) {
+    const r = s.querySelector(".riel"), fin = () => r.parentElement.classList.toggle("fin", r.scrollLeft + r.clientWidth >= r.scrollWidth - 4);
+    r.scrollLeft = riel; r.addEventListener("scroll", fin, { passive: true }); fin();
+  }
+}
+document.getElementById("ops").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const s = b.closest(".op"), n = [...document.querySelectorAll(".op")].indexOf(s), e = estado[n], pant = s.querySelector(".pant");
+  if (b.dataset.i) { e.cual = +b.dataset.i; if (n < 2) e.abierto = false; pant.classList.remove("abierta"); pintar(n); }
+  else if ("mas" in b.dataset) { e.abierto = !e.abierto; pintar(n); }
+  else if ("abrir" in b.dataset) pant.classList.add("abierta");
+  else if ("cerrar" in b.dataset) pant.classList.remove("abierta");
+  else if ("avanza" in b.dataset) s.querySelector(".riel").scrollBy({ left: 180, behavior: "smooth" });
+});
+document.querySelector(".cuantas").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  total = +b.value;
+  document.querySelectorAll(".cuantas button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  estado.forEach((e, n) => { e.cual = 0; e.abierto = false; seccion(n).querySelector(".pant").classList.remove("abierta"); pintar(n); });
+});
+OPS.forEach((_, n) => pintar(n));
+</script>
+</body>
+</html>

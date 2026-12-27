@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libro de Reclamaciones · Ilusia</title>
+  <meta name="description" content="Registra una queja o un reclamo sobre tu compra en Ilusia.">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body>
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Ilusia</a>
+    <nav aria-label="Principal">
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Inicio</span></a>
+      <a href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Regalos</span></a>
+      <a href="/#como"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg><span>Cómo funciona</span></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <a class="boton" href="/regalos"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Crear uno</span></a>
+  </header>
+
+  <main class="ancho pagina-catalogo legal">
+    <div id="registro">
+      <h1>Libro de Reclamaciones</h1>
+      <p class="suave">Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, esta tienda cuenta con un Libro de Reclamaciones a tu disposición. Registra aquí tu queja o reclamo.</p>
+      <dl class="quien"><div data-linea><dt>Responsable</dt><dd data-negocio="titular"></dd></div><div data-linea><dt>RUC</dt><dd data-negocio="ruc"></dd></div><div data-linea><dt>Dirección</dt><dd data-negocio="direccion"></dd></div><div data-linea><dt>Correo</dt><dd><a data-correo data-negocio="correo"></a></dd></div></dl>
+      <form class="formulario" id="formulario" novalidate>
+        <section class="bloque"><h2>Tus datos</h2>
+          <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" maxlength="100" autocomplete="name"><p data-error="nombre"></p></div>
+          <div class="par"><div class="campo"><label for="documento_tipo">Documento</label><select id="documento_tipo" name="documento_tipo"><option>DNI</option><option>RUC</option><option>Carné de extranjería</option><option>Pasaporte</option></select><p data-error="documento_tipo"></p></div>
+          <div class="campo"><label for="documento">Número</label><input id="documento" name="documento" maxlength="15" autocomplete="off"><p data-error="documento"></p></div></div>
+          <div class="campo"><label for="domicilio">Domicilio</label><input id="domicilio" name="domicilio" maxlength="200" autocomplete="street-address"><p data-error="domicilio"></p></div>
+          <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" maxlength="25" autocomplete="tel"><p data-error="telefono"></p></div>
+          <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" maxlength="120" autocomplete="email"><p class="ayuda">Aquí te enviaremos la respuesta.</p><p data-error="correo"></p></div>
+          <div class="campo casilla"><label><input type="checkbox" name="menor"><span>Soy menor de edad</span></label></div>
+          <div class="formulario" id="apoderado" hidden style="margin-top:0">
+            <div class="campo"><label for="apoderado_nombre">Nombre de tu madre, padre o apoderado</label><input id="apoderado_nombre" name="apoderado_nombre" maxlength="100" autocomplete="off"><p data-error="apoderado_nombre"></p></div>
+            <div class="campo"><label for="apoderado_domicilio">Su domicilio</label><input id="apoderado_domicilio" name="apoderado_domicilio" maxlength="200" autocomplete="off"><p data-error="apoderado_domicilio"></p></div>
+            <div class="campo"><label for="apoderado_telefono">Su teléfono</label><input id="apoderado_telefono" name="apoderado_telefono" type="tel" maxlength="25" autocomplete="off"><p data-error="apoderado_telefono"></p></div>
+            <div class="campo"><label for="apoderado_correo">Su correo</label><input id="apoderado_correo" name="apoderado_correo" type="email" maxlength="120" autocomplete="off"><p data-error="apoderado_correo"></p></div>
+          </div>
+        </section>
+        <section class="bloque"><h2>Lo que compraste</h2>
+          <fieldset class="campo elegir"><legend class="rotulo">¿Qué fue?</legend><div><label><input type="radio" name="bien" value="producto"><span><b>Producto</b></span></label><label><input type="radio" name="bien" value="servicio"><span><b>Servicio</b></span></label></div><p data-error="bien"></p></fieldset>
+          <div class="par"><div class="campo"><label for="pedido">Código de pedido <span>(opcional)</span></label><input id="pedido" name="pedido" maxlength="20" autocomplete="off"><p data-error="pedido"></p></div>
+          <div class="campo"><label for="monto">Monto en soles <span>(opcional)</span></label><input id="monto" name="monto" inputmode="decimal" maxlength="12" autocomplete="off"><p data-error="monto"></p></div></div>
+          <div class="campo"><label for="descripcion">Descríbelo</label><input id="descripcion" name="descripcion" maxlength="500" autocomplete="off"><p data-error="descripcion"></p></div>
+        </section>
+        <section class="bloque"><h2>Qué pasó</h2>
+          <fieldset class="campo elegir"><legend class="rotulo">¿Qué quieres registrar?</legend><div><label><input type="radio" name="tipo" value="reclamo"><span><b>Reclamo</b>No estás conforme con el producto o el servicio.</span></label><label><input type="radio" name="tipo" value="queja"><span><b>Queja</b>Algo te molestó en la atención, no en lo que compraste.</span></label></div><p data-error="tipo"></p></fieldset>
+          <div class="campo"><label for="detalle">Cuéntanos el detalle</label><textarea id="detalle" name="detalle" maxlength="3000"></textarea><p data-error="detalle"></p></div>
+          <div class="campo"><label for="solicitud">¿Qué solución pides?</label><textarea id="solicitud" name="solicitud" maxlength="1000"></textarea><p data-error="solicitud"></p></div>
+          <div class="campo casilla"><label><input type="checkbox" name="copia"><span>Quiero una copia en mi correo</span></label></div>
+          <div class="campo casilla"><label><input type="checkbox" name="conforme"><span>Confirmo que los datos de esta hoja son correctos</span></label><p data-error="conforme"></p></div>
+        </section>
+        <div class="alerta" id="alerta" role="alert" hidden></div>
+        <div class="enviar"><button class="boton" id="enviar">Registrar</button>
+          <p class="suave">Te responderemos en un plazo no mayor a 15 días hábiles, que no se puede extender. Registrar un reclamo no te impide acudir a otras vías ni es un requisito para denunciar ante el Indecopi.</p>
+          <p class="suave">Usamos estos datos solo para atender tu caso. <a href="/privacidad" target="_blank">Política de privacidad</a></p></div>
+      </form>
+    </div>
+    <div id="listo" hidden>
+      <h1 id="listo-titulo" tabindex="-1">Hoja registrada</h1>
+      <p class="suave" id="listo-texto"></p>
+      <div class="botones"><button class="boton" type="button" id="imprimir">Imprimir o guardar en PDF</button><button class="boton claro" type="button" id="copiar">Copiar texto</button></div>
+      <p class="suave">Guárdala ahora: por seguridad, esta página no la vuelve a mostrar.</p>
+      <div id="hoja"></div>
+    </div>
+  </main>
+  <footer><nav class="legales" aria-label="Información legal"><a href="/libro-de-reclamaciones"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones</a><a href="/condiciones">Condiciones</a><a href="/privacidad">Privacidad</a></nav></footer>
+  <script type="module" src="/js/libro.js"></script>
+</body>
+</html>
