@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { expect, it } from "vitest";
 import { CATEGORIAS } from "../public/js/categorias.js";
-import { MOMENTOS, delReino, enMomento } from "../public/js/momentos.js";
+import { MOMENTOS, conMomento, delReino, enMomento } from "../public/js/momentos.js";
 import { ORIGEN, pedir } from "./ayuda";
 
 const abrir = async (ruta: string) => {
@@ -101,6 +101,10 @@ it("El Reino abre su página, con su imagen al compartir y una escena por moment
   const p = { categorias: ["Medieval", "Perdón"] };
   expect([delReino(p), delReino({ categorias: ["Perdón"] })]).toEqual([true, false]);
   expect(MOMENTOS.filter((m) => enMomento(p, m)).map((m) => m.id)).toEqual(["perdoname"]);
+  const [juntos] = MOMENTOS;
+  expect(conMomento(["Medieval"], juntos, true)).toEqual(["Medieval", "Románticos"]);
+  expect(conMomento(["Medieval", "Pareja"], juntos, true)).toEqual(["Medieval", "Pareja"]);
+  expect(conMomento(["Románticos", "Medieval", "Pareja"], juntos, false)).toEqual(["Medieval"]);
 });
 
 it("una dirección inexistente muestra la página 404 y la API responde JSON", async () => {

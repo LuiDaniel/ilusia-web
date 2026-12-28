@@ -12,3 +12,7 @@ export const MOMENTOS = [
 ];
 export const delReino = (p) => p.categorias.includes("Medieval");
 export const enMomento = (p, m) => m.categorias.some((c) => p.categorias.includes(c));
+/** Las categorías después de poner o quitar un momento: al ponerlo entra la primera de las suyas; al quitarlo salen todas. */
+export const conMomento = (categorias, m, poner) => poner
+  ? (enMomento({ categorias }, m) ? categorias : [...categorias, m.categorias[0]])
+  : categorias.filter((c) => !m.categorias.includes(c));

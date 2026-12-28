@@ -4,6 +4,7 @@ import { GRUPOS } from "./categorias.js";
 import { deArrastre, deInput, preparar } from "./carpeta.js";
 import { leerFicha } from "./ficha.js";
 import { reducir } from "./foto.js";
+import { MOMENTOS, conMomento, delReino, enMomento } from "./momentos.js";
 
 const TIPOS = { texto: "Texto corto", texto_largo: "Texto largo", fecha: "Fecha", hora: "Hora", foto: "Foto", audio: "Música", color: "Color", enlace: "Enlace", whatsapp: "WhatsApp" };
 const ICONO_TIPO = { texto: "lapiz", texto_largo: "mensaje", fecha: "fecha", hora: "hora", foto: "foto", audio: "nota", color: "color", enlace: "enlace", whatsapp: "llamar" };
@@ -32,12 +33,23 @@ const MAXIMO = 8;
 $("grupos").innerHTML = GRUPOS.map((g) => `<div role="group" aria-label="${g.titulo}"><p>${g.titulo}</p><div>${g.categorias
   .map(([nombre, dibujo, tono]) => `<label data-tono="${tono}"><input type="checkbox" value="${nombre}"><span>${icono(dibujo)}${nombre}</span></label>`).join("")}</div></div>`).join("");
 const casillas = [...$("grupos").querySelectorAll("input")];
+// Con "Medieval" marcada salen los momentos de El Reino por su nombre. No se guardan aparte: marcan y desmarcan sus categorías.
+$("grupos").firstElementChild.insertAdjacentHTML("beforeend", `<div id="momentos" role="group" aria-labelledby="momentos-titulo" hidden><p id="momentos-titulo">¿En qué momentos sale?</p><div>${MOMENTOS
+  .map((m) => `<label><input type="checkbox" value="${m.id}"><span>${m.nombre}</span></label>`).join("")}</div><p class="nota" id="momentos-ayuda" role="status"></p></div>`);
+const casillasMomento = [...$("momentos").querySelectorAll("input")];
 const leerCategorias = () => casillas.filter((x) => x.checked).map((x) => x.value);
 function marcarCategorias(lista = leerCategorias()) {
   for (const x of casillas) { x.checked = lista.includes(x.value); x.disabled = lista.length >= MAXIMO && !x.checked; }
   $("categorias-ayuda").textContent = lista.length >= MAXIMO ? `Ya marcaste ${MAXIMO}, el máximo. Quita una para poner otra.` : `Marca hasta ${MAXIMO}. Llevas ${lista.length}.`;
+  const producto = { categorias: lista };
+  $("momentos").hidden = !delReino(producto);
+  casillasMomento.forEach((x, i) => { x.checked = enMomento(producto, MOMENTOS[i]); x.disabled = lista.length >= MAXIMO && !x.checked; });
+  $("momentos-ayuda").textContent = casillasMomento.some((x) => x.checked) ? "Cada momento marca su categoría en la lista de abajo." : "Elige al menos uno para que salga en su carta del reino.";
 }
-$("grupos").addEventListener("change", () => marcarCategorias());
+$("grupos").addEventListener("change", (e) => {
+  const i = casillasMomento.indexOf(e.target);
+  marcarCategorias(i < 0 ? undefined : conMomento(leerCategorias(), MOMENTOS[i], e.target.checked));
+});
 
 /* ---------- Pintar ---------- */
 
