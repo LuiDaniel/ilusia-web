@@ -43,15 +43,20 @@ export function extensionDeAudio(datos: ArrayBuffer): "mp3" | "m4a" | null {
   return null;
 }
 
-export async function servir(env: Env, clave: string, nombre: string, peticion: Request, cache = "public, max-age=31536000, immutable"): Promise<Response> {
-  // Los celulares piden el audio y el video por partes. Se atiende un solo tramo.
+/** Los celulares piden el audio y el video por partes. Se atiende un solo tramo; sin tramo pedido, undefined. */
+export function tramoPedido(peticion: Request): ((tam: number) => Tramo | null) | undefined {
   const [, desde = "", hasta = ""] = /^bytes=(\d*)-(\d*)$/.exec(peticion.headers.get("Range") ?? "") ?? [];
-  const elegir = (tam: number): Tramo | null => {
+  if (!desde && !hasta) return undefined;
+  return (tam) => {
     const inicio = desde ? Number(desde) : Math.max(0, tam - Number(hasta));
     const fin = desde && hasta ? Math.min(Number(hasta), tam - 1) : tam - 1;
     return inicio > fin ? null : { offset: inicio, length: fin - inicio + 1 };
   };
-  const objeto = await almacen(env).leer(clave, desde || hasta ? elegir : undefined);
+}
+const rango = ({ offset, length }: Tramo, tam: number) => `bytes ${offset}-${offset + length - 1}/${tam}`;
+
+export async function servir(env: Env, clave: string, nombre: string, peticion: Request, cache = "public, max-age=31536000, immutable"): Promise<Response> {
+  const objeto = await almacen(env).leer(clave, tramoPedido(peticion));
   if (!objeto) throw noEncontrado("Ese archivo");
   const parte = objeto.tramo;
   if (parte === null) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${objeto.tam}` } });
@@ -66,7 +71,7 @@ export async function servir(env: Env, clave: string, nombre: string, peticion: 
     "Content-Security-Policy": AISLAMIENTO,
     "X-Content-Type-Options": "nosniff",
   });
-  if (parte) cabeceras.set("Content-Range", `bytes ${parte.offset}-${parte.offset + parte.length - 1}/${objeto.tam}`);
+  if (parte) cabeceras.set("Content-Range", rango(parte, objeto.tam));
   return new Response(objeto.cuerpo, { status: parte ? 206 : 200, headers: cabeceras });
 }
 
@@ -86,6 +91,19 @@ archivos.get("/portadas/:id/:nombre", (c) => {
   const { id, nombre } = c.req.param();
   if (!/^[0-9a-f-]+$/.test(id) || !/^[0-9a-f-]+\.(jpg|png|webp)$/.test(nombre)) throw noEncontrado("Ese archivo");
   return servir(c.env, `productos/${id}/portada/${nombre}`, nombre, c.req.raw);
+});
+
+// Los videos de la propia tienda (public/video). Cloudflare los entrega enteros y el iPhone solo reproduce los que llegan por partes.
+archivos.get("/video/:nombre", async (c) => {
+  const r = await c.env.ASSETS.fetch(new URL(c.req.path, c.req.url));
+  if (r.status !== 200 || !r.headers.get("Content-Type")?.startsWith("video/")) throw noEncontrado("Ese video");
+  const cabeceras = new Headers({ "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" });
+  const elegir = tramoPedido(c.req.raw);
+  if (!elegir) return new Response(r.body, { headers: cabeceras });
+  const datos = await r.arrayBuffer(), tramo = elegir(datos.byteLength);
+  if (!tramo) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${datos.byteLength}` } });
+  cabeceras.set("Content-Range", rango(tramo, datos.byteLength));
+  return new Response(datos.slice(tramo.offset, tramo.offset + tramo.length), { status: 206, headers: cabeceras });
 });
 
 export async function borrarCarpeta(env: Env, prefix: string) {

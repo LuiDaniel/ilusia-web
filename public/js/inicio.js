@@ -3,6 +3,7 @@ import { NEGOCIO } from "./config.js";
 import { carta } from "./cartas.js";
 import { categoriasDe, iconoDe, tonoDe } from "./categorias.js";
 import "./tarjeta.js";
+import "./reino.js";
 
 /* Animación del celular: notificación, chat, link, regalo y respuesta. */
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -351,7 +352,7 @@ const DESTACADOS = 3;
 try {
   const { productos } = await api("GET", "/tienda/productos");
   const categorias = categoriasDe(productos);
-  $("categorias").innerHTML = categorias.map((c) => `<a href="/regalos?categoria=${encodeURIComponent(c)}" data-tono="${tonoDe(c)}">${icono(iconoDe(c))}${escapar(c)}</a>`).join("")
+  $("categorias").innerHTML = categorias.map((c) => `<a href="${c === "Medieval" ? "/reino" : `/regalos?categoria=${encodeURIComponent(c)}`}" data-tono="${tonoDe(c)}">${icono(iconoDe(c))}${escapar(c)}</a>`).join("")
     + (categorias.length > 8 ? `<a class="mas" href="/regalos">${icono("mas")}Más</a>` : ""); // solo en el celular: ahí se ven 7 y este
   $("categorias").hidden = !categorias.length;
   $("lista").innerHTML = productos.slice(0, DESTACADOS).map((p) => carta(p, "h3")).join("");

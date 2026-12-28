@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="/img/icono-180.png">
   <link rel="stylesheet" href="/css/tienda.css">
   <link rel="stylesheet" href="/css/vip.css">
+  <link rel="stylesheet" href="/css/reino.css">
   <link rel="expect" href="#barra" blocking="render">
 </head>
 <body>
@@ -31,6 +32,11 @@
   <main>
     <section class="portada">
       <div class="ancho intro">
+        <a class="reino-mini" href="/reino">
+          <span class="mini-foto"><img src="/img/reino-mini.webp" width="720" height="960" alt=""></span>
+          <span class="mini-texto"><img class="mini-titulo" src="/img/reino-titulo.webp" width="480" height="133" alt="El reino"> <em>Amores de leyenda</em> <span class="mini-entrar"><img src="/img/reino-entrar.webp" width="420" height="128" alt="Entrar"></span></span>
+          <span class="mini-adornos" aria-hidden="true"><img class="hiedra-abajo" src="/img/reino-mini-abajo.webp" alt=""><img class="hiedra-arriba" src="/img/reino-mini-arriba.webp" alt=""><img class="mini-flecha" src="/img/reino-mini-flecha.webp" alt=""></span>
+        </a>
         <h1>Un regalo que se abre con un link</h1>
         <p>Escribe su nombre y mira cómo le llega.</p>
       </div>
@@ -137,6 +143,24 @@
       <ul class="catalogo" id="lista" tabindex="0" aria-label="Regalos" hidden></ul>
       <div class="vacio" id="vacio" hidden><h3>Estamos preparando los primeros regalos</h3><p>Vuelve pronto para verlos.</p></div>
       <p class="ver-todo" id="ver-todo" hidden><a class="boton" href="/regalos">Ver todo el catálogo<svg class="ico" aria-hidden="true"><use href="#i-sigue"/></svg></a></p>
+    </section>
+
+    <section class="ancho reino" aria-labelledby="reino-titulo">
+      <div class="reino-fondo">
+        <video id="reino-video" poster="/img/reino.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source src="/video/reino-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+          <source src="/video/reino.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="reino-adornos">
+        <img class="hiedra-abajo" src="/img/reino-hiedra-abajo.webp" alt="" loading="lazy">
+        <img class="hiedra-arriba" src="/img/reino-hiedra-arriba.webp" alt="" loading="lazy">
+        <picture><source media="(max-width: 760px)" srcset="/img/reino-flecha.webp"><img class="reino-flechas" src="/img/reino-flechas.webp" alt="" loading="lazy"></picture>
+      </div>
+      <div class="reino-texto"><h2 id="reino-titulo">Érase una vez, ustedes dos</h2>
+        <p>Caballeros, damas y mundos mágicos para contar su historia.</p>
+        <a class="entrar" href="/reino"><span class="tecla"><img src="/img/reino-boton.webp" width="900" height="386" alt="Entrar al reino" loading="lazy"></span></a></div>
+      <button class="reino-pausa" type="button" id="reino-pausa" aria-label="Pausar el video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pausa" d="M8 5v14M16 5v14"/><path class="sigue" d="M8 5v14l11-7Z"/></svg></button>
     </section>
 
     <section class="ancho vip corta" aria-labelledby="vip-titulo">

@@ -566,6 +566,14 @@ dialog h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
 [data-tono] .ico { color: var(--fuerte); transition: color .15s; }
 [data-tono] input:checked + span .ico, .filtros [data-tono][aria-pressed="true"] .ico, .categorias a[data-tono]:hover .ico { color: #fff; }
 
+/* Medieval lleva al caballero flechado de fondo: en la píldora entera, o solo en el cuadro del icono en el celular. */
+[data-tono="reino"] { --h: 60; --caballero: linear-gradient(rgb(8 12 14 / .1), rgb(8 12 14 / .3)), url("/img/reino-icono.webp") 50% 50% / cover; --fuerte: #fff3dc; }
+@media (min-width: 761px) {
+  .cuadros > [data-tono="reino"][data-tono], .cuadros > [data-tono="reino"][data-tono]:hover { background: linear-gradient(90deg, rgb(8 12 14 / .5), rgb(8 12 14 / .42) 60%, rgb(8 12 14 / .2)), url("/img/reino-icono.webp") 50% 13% / cover; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .9); }
+  .cuadros > [data-tono="reino"][data-tono] .ico { color: #fff3dc; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .8)); }
+  .cuadros > [data-tono="reino"][aria-pressed="true"] { box-shadow: inset 0 0 0 3px #ffcf7d; }
+}
+
 /* ---------- Categorías: en el celular, cuadros con icono como los de las aplicaciones ---------- */
 .pagina-catalogo .filtros { flex-wrap: wrap; border-radius: 28px; }
 .cuadros .mas { display: none; }
@@ -577,6 +585,8 @@ dialog h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
   .cuadros.cuadros > button[data-tono][aria-pressed="true"] { color: var(--c1); }
   .cuadros.cuadros > [data-tono]:is([aria-pressed="true"], a:active) .ico { background: var(--c1); color: #fff; }
   .cuadros.cuadros > a[data-tono]:hover:not(:active) .ico { color: var(--fuerte); }
+  .cuadros.cuadros.cuadros > [data-tono="reino"][data-tono] .ico { background: var(--caballero); color: #fff; stroke-width: 1.6; /* claro sobre oscuro parece más grueso */ box-shadow: 0 6px 14px -6px rgb(10 16 18 / .8); }
+  .cuadros.cuadros.cuadros > [data-tono="reino"][aria-pressed="true"] .ico { box-shadow: 0 0 0 3px var(--c1); }
   .cuadros.cuadros > .mas { color: var(--c1); }
   .cuadros .mas .ico { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 50%, transparent); }
   .cuadros .mas[aria-expanded="true"] .ico { rotate: 180deg; }

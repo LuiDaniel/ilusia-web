@@ -32,6 +32,9 @@
 
 /* En el inicio y el catálogo toda la tarjeta lleva al servicio. */
 .vip .boton.oro.todo::after { content: ""; position: absolute; inset: 0; border-radius: 44px; }
+/* Aquí solo cambia el color: con transform o filter, el área tocable se encoge al tamaño del botón y el toque se pierde. */
+.vip .boton.oro.todo:is(:hover, :active) { transform: none; filter: none; background: linear-gradient(#fff0a6, #ffcc45); }
+.vip .boton.oro.todo:active { background: linear-gradient(#f3d976, #efb01f); }
 .vip .boton.oro.todo:focus-visible { outline: none; }
 .vip:has(.todo:focus-visible) { outline: 3px solid var(--c1); outline-offset: 4px; }
 .pagina-catalogo > .vip { margin-top: 88px; }

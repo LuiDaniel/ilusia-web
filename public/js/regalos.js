@@ -33,6 +33,7 @@ $("filtros").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b?.classList.contains("mas")) return verTodas(b.getAttribute("aria-expanded") !== "true");
   if (!b || b.value === actual) return;
+  if (b.value === "Medieval") return location.assign("/reino"); // tiene su propia página
   actual = b.value;
   verTodas(false);
   marcar(); // el botón responde al instante; las cartas se acomodan después
@@ -49,7 +50,8 @@ try {
   ({ productos } = await api("GET", "/tienda/productos"));
   const categorias = categoriasDe(productos);
   const pedida = new URLSearchParams(location.search).get("categoria");
-  if (categorias.includes(pedida)) actual = pedida;
+  if (pedida === "Medieval") location.replace("/reino");
+  else if (categorias.includes(pedida)) actual = pedida;
   $("lista").innerHTML = productos.map((p, i) => carta(p, "h2", `style="view-transition-name:p${i}"`)).join("");
   $("filtros").innerHTML = ["", ...categorias].map((c) => `<button type="button" value="${escapar(c)}" data-tono="${tonoDe(c)}">${c ? icono(iconoDe(c)) + escapar(c) : `${icono("todos")}Todos`}</button>`).join("")
     + (categorias.length >= CUADROS ? `<button class="mas" type="button" aria-expanded="false">${icono("abrir")}<span>Más</span></button>` : "");

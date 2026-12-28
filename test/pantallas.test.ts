@@ -1,5 +1,7 @@
 import { env } from "cloudflare:workers";
 import { expect, it } from "vitest";
+import { CATEGORIAS } from "../public/js/categorias.js";
+import { MOMENTOS, delReino, enMomento } from "../public/js/momentos.js";
 import { ORIGEN, pedir } from "./ayuda";
 
 const abrir = async (ruta: string) => {
@@ -48,7 +50,7 @@ it("robots.txt deja entrar a los buscadores y señala el mapa del sitio", async 
 
 it("todas las páginas de la tienda llevan el link al Libro de Reclamaciones", async () => {
   const link = 'href="/libro-de-reclamaciones"';
-  for (const ruta of ["/", "/regalos", "/vip", "/p/algo", "/crear/algo", "/editar/algo", "/no-existe"]) {
+  for (const ruta of ["/", "/regalos", "/reino", "/vip", "/p/algo", "/crear/algo", "/editar/algo", "/no-existe"]) {
     const { texto } = await abrir(ruta);
     expect(texto, ruta).toContain(link);
     expect(texto, ruta).toContain('class="opcion-vip" href="/vip"');
@@ -67,6 +69,38 @@ it("la tarjeta del servicio VIP está en el inicio y en el catálogo", async () 
   for (const ruta of ["/", "/regalos"]) expect((await abrir(ruta)).texto, ruta).toContain('href="/vip"');
   expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${ORIGEN}/vip</loc>`);
   expect(await (await env.ASSETS.fetch(`${ORIGEN}/condiciones`)).text()).toContain('id="vip"');
+});
+
+it("el cuadro medieval está en el inicio y su video llega por partes, como lo pide el iPhone", async () => {
+  const { texto } = await abrir("/");
+  const videos = [...texto.matchAll(/<source src="([^"]+)"/g)].map((m) => m[1]!);
+  expect(videos).toHaveLength(2);
+  for (const video of videos) {
+    const entero = await pedir(video);
+    const bytes = new Uint8Array(await entero.arrayBuffer());
+    expect([entero.status, entero.headers.get("Content-Type"), entero.headers.get("Accept-Ranges")]).toEqual([200, "video/mp4", "bytes"]);
+    const parte = await pedir(video, { headers: { Range: "bytes=4-7" } });
+    expect([parte.status, parte.headers.get("Content-Range"), await parte.text()]).toEqual([206, `bytes 4-7/${bytes.length}`, "ftyp"]);
+    expect((await pedir(video, { headers: { Range: `bytes=${bytes.length}-` } })).status).toBe(416);
+  }
+  expect((await pedir("/video/no-existe.mp4")).status).toBe(404);
+});
+
+it("El Reino abre su página, con su imagen al compartir y una escena por momento", async () => {
+  const { estado, texto } = await abrir("/reino?momento=perdoname");
+  expect(estado).toBe(200);
+  expect(texto).toContain('/js/mundo.js"');
+  expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-reino.jpg">`);
+  expect(texto).toContain(`<link rel="canonical" href="${ORIGEN}/reino">`);
+  expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${ORIGEN}/reino</loc>`);
+  expect((await abrir("/")).texto.match(/href="\/reino"/g)).toHaveLength(2);
+  for (const m of MOMENTOS) {
+    for (const c of m.categorias) expect(CATEGORIAS, m.nombre).toContain(c);
+    expect((await env.ASSETS.fetch(`${ORIGEN}/img/momento-${m.id}.webp`)).status, m.nombre).toBe(200);
+  }
+  const p = { categorias: ["Medieval", "Perdón"] };
+  expect([delReino(p), delReino({ categorias: ["Perdón"] })]).toEqual([true, false]);
+  expect(MOMENTOS.filter((m) => enMomento(p, m)).map((m) => m.id)).toEqual(["perdoname"]);
 });
 
 it("una dirección inexistente muestra la página 404 y la API responde JSON", async () => {

@@ -53,6 +53,11 @@ app.get("/regalos", async (c) => conTarjeta(c, await pantalla("/regalos")(c), {
   titulo: "Regalos digitales e invitaciones personalizadas · Ilusia",
   descripcion: "Elige un regalo digital, ponle su nombre, sus fotos y tus palabras, y envíalo por WhatsApp con su propio link.",
 }));
+app.get("/reino", async (c) => conTarjeta(c, await pantalla("/reino")(c), {
+  titulo: "El Reino: regalos de caballeros y damas para tu pareja · Ilusia", nombre: "El Reino: amores de leyenda",
+  descripcion: "Regalos digitales medievales para cada momento de su historia: un aniversario, un perdón, una propuesta o la distancia.",
+  imagen: "/img/compartir-reino.jpg",
+}));
 app.get("/vip", async (c) => conTarjeta(c, await pantalla("/vip")(c), {
   titulo: "Servicio VIP: una página web hecha solo para esa persona · Ilusia", nombre: "Una página que nadie más tendrá",
   descripcion: "Cuéntanos tu idea y la diseñamos desde cero: un regalo digital o una invitación única, con su propio link.",
