@@ -81,7 +81,8 @@
 .vip.corta h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.12; }
 .vip.corta .vip-texto > p { grid-column: 1; max-width: none; margin-top: 6px; font-size: 1.0625rem; text-wrap: balance; }
 .vip.corta .vip-accion { grid-area: 1 / 2 / span 2; margin-top: 0; }
-.vip.corta .vip-accion span, .vip.corta .duena { display: none; }
+.vip.corta .duena { display: none; }
+.vip.corta [data-vip-precio] { color: #ffdc62; font-weight: 650; white-space: nowrap; }
 .vip.corta .tarjeta-oro { border-radius: 14px; }
 .vip.corta .tarjeta-oro::after { border-radius: 9px; }
 .vip.corta .marca { font-size: 9.5cqi; }
