@@ -42,7 +42,7 @@ No necesita sesión.
 |---|---|
 | `GET /productos` | Catálogo |
 | `GET /productos/:slug` | Detalle con los campos del formulario |
-| `GET /productos/:slug/demo` | HTML con los datos de ejemplo |
+| `GET /productos/:slug/demo` | HTML con los datos de ejemplo y marca de agua |
 | `POST /productos/:slug/vista` | Recibe los textos en JSON y devuelve el HTML con marca de agua |
 | `POST /productos/:slug/pedidos` | Crea el pedido. Devuelve `pedido`, `codigo`, `clave` y `link_editar` |
 

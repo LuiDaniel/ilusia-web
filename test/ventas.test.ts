@@ -130,7 +130,7 @@ it("la tienda solo muestra lo publicado y nada interno", async () => {
   expect((await ver("/api/tienda/productos/secreto")).estado).toBe(404);
   expect((await ver("/api/tienda/productos/secreto/demo")).estado).toBe(404);
   expect(JSON.parse((await ver("/api/tienda/productos/regalo")).texto).campos).toHaveLength(3);
-  expect((await ver("/api/tienda/productos/regalo/demo")).texto).not.toContain("VISTA PREVIA");
+  expect((await ver("/api/tienda/productos/regalo/demo")).texto).toContain("VISTA PREVIA"); // que nadie grabe la demo limpia
 });
 
 it("la vista en vivo usa ejemplos para lo que falta y lleva marca de agua", async () => {

@@ -62,7 +62,7 @@ tienda.get("/productos/:slug", async (c) => {
 
 tienda.get("/productos/:slug/demo", async (c) => {
   const { v } = await enVenta(c.env, c.req.param("slug"));
-  return mostrarVersion(c.env, v, valoresDeEjemplo(v.campos));
+  return mostrarVersion(c.env, v, valoresDeEjemplo(v.campos), { marcaDeAgua: true });
 });
 
 // Vista en vivo mientras el cliente escribe: lo que falta o está mal se muestra con el ejemplo.

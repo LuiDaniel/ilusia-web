@@ -122,6 +122,7 @@ Los productos se muestran aislados del resto de Ilusia por seguridad. Por eso:
 
 - No funcionan `localStorage`, `sessionStorage` ni las cookies.
 - No funcionan los reproductores incrustados de YouTube o Spotify. En su lugar, usa un enlace con `target="_blank"` o un `.mp3` propio.
+- La demo lleva una marca de agua encima. `requestFullscreen()`, `showModal()` y los videos sin `playsinline` la taparían: no los uses.
 - Los enlaces internos como `href="#seccion"` no funcionan. Para moverse dentro de la página se usa `scrollIntoView()`.
 
 - La dirección de la página no es la de sus archivos. En JavaScript se usa `document.baseURI`, no `location.href`, para armar rutas. Los datos llegan por los campos, no por el link (`?n=Ana`).

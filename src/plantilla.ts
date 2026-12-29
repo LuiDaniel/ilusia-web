@@ -75,7 +75,14 @@ function enlaceSeguro(valor: string) {
   return esquema === "data" && /^\s*data:image\//i.test(valor);
 }
 
-const MARCA_DE_AGUA = `<div aria-hidden="true" style="position:fixed!important;inset:0!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;pointer-events:none!important;overflow:hidden!important"><span style="font:700 14vmin/1 sans-serif!important;color:#fff!important;-webkit-text-stroke:2px #000!important;opacity:.4!important;transform:rotate(-24deg)!important;white-space:nowrap!important">VISTA PREVIA</span></div>`;
+const TIENDA = "Ilusia";
+/**
+ * Va encima de todo y en el centro, para que no se pueda recortar de una grabación de pantalla.
+ * `all:initial` y los !important evitan que los estilos del producto la escondan; los toques la atraviesan.
+ */
+const MARCA_DE_AGUA = `<div aria-hidden="true" style="all:initial!important;position:fixed!important;inset:0!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;pointer-events:none!important;user-select:none!important;overflow:hidden!important">`
+  + `<span style="all:initial!important;display:block!important;text-align:center!important;white-space:nowrap!important;pointer-events:none!important;transform:rotate(-24deg)!important;opacity:.46!important;font:800 ${Math.min(26, Math.round(150 / TIENDA.length))}vmin/1 system-ui,sans-serif!important;letter-spacing:-.03em!important;color:#fff!important;-webkit-text-stroke:.016em rgb(0 0 0/.75)!important;text-shadow:0 0 .1em rgb(0 0 0/.8)!important">${TIENDA}`
+  + `<span style="all:initial!important;display:block!important;text-align:center!important;pointer-events:none!important;margin-top:.7em!important;font:700 5.4vmin/1 system-ui,sans-serif!important;letter-spacing:.3em!important;text-indent:.3em!important;color:#fff!important;text-shadow:0 0 .25em rgb(0 0 0/.9)!important">VISTA PREVIA</span></span></div>`;
 
 export function rellenar(html: string, valores: Record<string, string>, base: string, { marcaDeAgua = false } = {}): Response {
   const { lugar, alEntrar } = seguirCodigo();
