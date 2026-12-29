@@ -41,5 +41,6 @@ Ninguna bloquea el diseño del panel.
 | Moneda de los precios: soles (S/), decidida el 26/12/2026 | Hecho |
 | Marca: caja con corazón en morado y coral, decidida el 26/12/2026 | Hecho |
 | Duración de una página vendida (puesta en 12 meses; se cambia en `wrangler.jsonc`) | Fase 5 |
-| Medio de pago (propuesta: QR o transferencia, confirmado a mano) | Fase 4 |
+| Yape y Plin: se coordinan por WhatsApp y se confirman a mano, decidido el 28/12/2026 | Hecho |
+| Tarjetas y otros países: Mercado Pago, decidido el 28/12/2026 | Falta la cuenta y sus claves |
 | Dominio propio | Antes de la primera venta |

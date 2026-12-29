@@ -4,8 +4,10 @@
 
 1. El cliente elige un producto publicado, lo personaliza y ve la vista previa con marca de agua.
 2. Envía el pedido con su nombre y WhatsApp. Recibe un **código de pedido** (por ejemplo `K7M2QX`) y un **link secreto para editar**.
-3. Paga por fuera y te avisa con ese código.
-4. Confirmas el pago en el panel. El link para compartir se activa y empieza a contar su duración.
+3. Paga de una de estas formas:
+   - **Yape o Plin:** te escribe por WhatsApp con ese código y tú le dices a dónde pagar. Cuando llega el dinero, lo confirmas en el panel.
+   - **Tarjeta:** paga en la página de Mercado Pago y se confirma solo.
+4. Al confirmarse, el link para compartir se activa y empieza a contar su duración.
 
 ```
 pedido:  pendiente ──confirmar──▶ pagado
@@ -63,6 +65,7 @@ Lleva la cabecera `Authorization: Bearer <clave>`.
 |---|---|
 | `GET` | Estado, contacto, campos, datos y `link` si ya está activa |
 | `GET /vista` | HTML de la página, con marca de agua si no está pagada |
+| `POST /tarjeta` `{ "correo": "" }` | Abre el pago en Mercado Pago y devuelve su dirección en `url` |
 | `PUT` | Guarda. Igual que el pedido, sin contacto. Se conservan las fotos y canciones no enviadas; `quitar=<campo>` elimina una |
 
 ## API de pedidos — `/api/admin/pedidos`
@@ -78,6 +81,28 @@ Exige sesión del panel.
 | `POST /:id/pagina` `{ "estado": "bloqueada" }` | Desactiva el link, o lo reactiva con `activa` |
 | `POST /:id/renovar` | Suma otro plazo |
 | `POST /:id/clave` | Crea un link de edición nuevo y anula el anterior |
+
+## Tarjeta: Mercado Pago
+
+Usa Checkout Pro con la API de Orders (`src/pagos.ts`). La tienda nunca ve la tarjeta.
+
+**Está apagado hasta que existan sus dos claves.** Se guardan como secretos de Cloudflare, nunca en el código:
+
+| Secreto | De dónde sale, en [Tus integraciones](https://www.mercadopago.com.pe/developers/panel/app) |
+|---|---|
+| `MP_TOKEN` | Credenciales → Producción → *Access Token* |
+| `MP_FIRMA` | Configuración de Webhooks → *Clave secreta*, después de guardar la dirección de los avisos |
+
+1. Crea la aplicación con **Checkout Pro** y tipo de API **Orders**.
+2. En Webhooks, modo **Producción**, pon `https://<tu dirección>/api/pagos/mercadopago` y marca solo **Order (Mercado Pago)**.
+3. Guarda cada clave con `npx wrangler secret put MP_TOKEN` y `npx wrangler secret put MP_FIRMA`. Para apagar la tarjeta, borra cualquiera de las dos con `npx wrangler secret delete`.
+
+Las credenciales de **prueba** van solo en `.dev.vars`, en tu computadora (`node scripts/tarjeta-prueba.mjs` las guarda sin mostrarlas): en la tienda real, cualquiera podría "pagar" con una tarjeta de prueba. Para que `npm run dev` las lea, agrega `"MP_TOKEN", "MP_FIRMA"` a `secrets.required` en `wrangler.jsonc` solo mientras pruebas: si se quedan ahí y faltan en Cloudflare, no deja publicar. Paga desde una ventana de incógnito, sin entrar a Mercado Pago.
+
+- **El link se activa solo si lo confirma la API de Mercado Pago**, en soles y por el total. El aviso solo trae el número de orden; si no llega, se pregunta cuando el cliente vuelve a su pedido.
+- **Lo que no cuadra** (pagó dos veces, pagó de menos, se devolvió el dinero) queda en la nota del pedido, en el panel. Ningún aviso bloquea un link por su cuenta.
+- **No ofrece** Yape ni PagoEfectivo: Yape se cobra por WhatsApp, sin comisión.
+- **`SIN_TARJETA`**, en `wrangler.jsonc`, lista los productos que no se cobran con tarjeta. Está la invitación de Avengers, porque las pasarelas suelen prohibir vender marcas ajenas.
 
 ## Cómo lo usan las pantallas
 

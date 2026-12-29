@@ -11,7 +11,8 @@
   "workers_dev": true,
   "preview_urls": false,
   // Cuánto dura una página desde que se confirma el pago.
-  "vars": { "DURACION_MESES": 12 },
+  // SIN_TARJETA: productos (su dirección en /p/...) que solo se pagan con Yape o Plin, por ejemplo los que usan marcas ajenas.
+  "vars": { "DURACION_MESES": 12, "SIN_TARJETA": ["invitacion-avengers-doomsday"] },
   // Limpieza diaria de pedidos sin pagar y páginas vencidas (hora UTC).
   "triggers": { "crons": ["0 8 * * *"] },
   "d1_databases": [

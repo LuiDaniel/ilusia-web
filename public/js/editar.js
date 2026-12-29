@@ -2,10 +2,13 @@ import { $, api, avisar, crearCelular, ErrorApi, escapar, fecha, linkCopiable, m
 import { NEGOCIO } from "./config.js";
 import { crearFormulario } from "./formulario.js";
 import { crearHoja } from "./hoja.js";
-import { recordarPedido } from "./mis-pedidos.js";
+import { leerPedidos, recordarPedido } from "./mis-pedidos.js";
 
 const ruta = `/editar/${encodeURIComponent(parteDeRuta(1))}`;
-const clave = location.hash.slice(1);
+// Al volver de Mercado Pago el link viene sin su clave: la recuerda este navegador.
+const vuelta = new URLSearchParams(location.search).get("status");
+const clave = location.hash.slice(1) || leerPedidos().find((p) => p.codigo === parteDeRuta(1))?.clave || "";
+if (clave && (vuelta || !location.hash)) history.replaceState(null, "", `${location.pathname}#${clave}`);
 const vista = crearCelular($("vista"), { conGrande: true });
 let formulario;
 let cambiado = false;
@@ -18,28 +21,30 @@ function guardarLink(r, recordado) {
   ${linkCopiable(location.href, "Link para editar")}</section>`;
 }
 
-/** Yape y Plin con su botón para copiar. Si comparten número, van juntos. */
-function numerosDePago() {
-  const cifras = (n) => String(n ?? "").replace(/\D/g, "").replace(/^51(?=9\d{8}$)/, "");
-  const yape = cifras(NEGOCIO.yape), plin = cifras(NEGOCIO.plin);
-  const lista = yape && yape === plin ? [["Yape o Plin", yape]] : [["Yape", yape], ["Plin", plin]].filter(([, n]) => n);
-  if (!lista.length) return "";
-  return `<ul class="pagos">${lista.map(([nombre, n]) => `<li><span>${nombre}</span><b>${n.replace(/(\d{3})(?=\d)/g, "$1 ")}</b>
-    <button class="boton claro" type="button" data-copiar="${n}" aria-label="Copiar el número de ${nombre}">Copiar</button></li>`).join("")}</ul>
-    ${NEGOCIO.titular ? `<p>A nombre de <strong>${escapar(NEGOCIO.titular)}</strong></p>` : ""}`;
+const conTarjeta = `<form class="medio" id="tarjeta" novalidate><h3>Con tarjeta</h3>
+  <div class="campo"><label for="correo">Tu correo</label><input id="correo" type="email" maxlength="128" autocomplete="email" inputmode="email" aria-describedby="correo-ayuda alerta-tarjeta">
+    <p class="ayuda" id="correo-ayuda">Lo pide Mercado Pago. Ahí escribes tu tarjeta; nosotros no la vemos.</p></div>
+  <div class="alerta" id="alerta-tarjeta" role="alert" hidden></div>
+  <div><button class="boton claro"><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg>Pagar con tarjeta</button></div>
+  <p class="suave">Tu link se activa apenas se aprueba el pago.</p></form>`;
+
+/** Yape y Plin se coordinan por WhatsApp: ahí se le dice al cliente a dónde pagar. */
+function conYape(r) {
+  if (!NEGOCIO.whatsapp) return "<p>Te escribiremos por WhatsApp para coordinar el pago.</p>";
+  const mensaje = `Hola, quiero pagar con Yape o Plin mi pedido ${r.pedido} (${r.producto}). Total: ${precio(r.precio)}.`;
+  return `<div class="medio">${r.tarjeta ? "<h3>Con Yape o Plin</h3>" : ""}<p>Escríbenos por WhatsApp y te decimos a dónde pagar. El mensaje ya lleva tu código.</p>
+    <div><a class="boton" target="_blank" rel="noopener" href="${escapar(whatsapp(mensaje, NEGOCIO.whatsapp))}">${icono("mensaje")}Pagar con Yape o Plin</a></div>
+    <p class="suave">Cuando confirmemos tu pago, aquí aparecerá el link para compartir.</p></div>`;
 }
 
 function pagar(r) {
-  const mensaje = `Hola, hice el pedido ${r.pedido} (${r.producto}) y quiero enviar mi comprobante de pago.`;
-  return `<section class="bloque"><h2>Falta el pago</h2>
+  const enRevision = r.cobro === "revision";
+  return `<section class="bloque"><h2>${enRevision ? "Estamos esperando tu pago" : "Falta el pago"}</h2>
     <div><p class="suave">Tu código de pedido</p><p class="codigo">${escapar(r.pedido)}</p></div>
     <p class="precio">Total: ${precio(r.precio)}</p>
-    ${numerosDePago()}
-    ${NEGOCIO.datosDePago ? `<p style="white-space:pre-line">${escapar(NEGOCIO.datosDePago)}</p>` : ""}
-    ${NEGOCIO.qr ? `<img class="qr" src="${escapar(NEGOCIO.qr)}" alt="Código QR para pagar">` : ""}
-    ${NEGOCIO.whatsapp ? `<p>Cuando pagues, envíanos la captura con tu código. Cuando lo confirmemos, aquí aparecerá el link para compartir.</p>
-      <div><a class="boton" target="_blank" rel="noopener" href="${escapar(whatsapp(mensaje, NEGOCIO.whatsapp))}">Enviar comprobante</a></div>`
-      : `<p>Te escribiremos por WhatsApp para coordinar el pago. Cuando lo confirmemos, aquí aparecerá el link para compartir.</p>`}</section>`;
+    ${enRevision ? "<p>Mercado Pago está revisando tu pago con tarjeta. No pagues de nuevo: cuando lo apruebe, aquí aparecerá el link para compartir.</p>"
+      : (r.cobro === "fallo" ? '<p class="alerta">Tu pago con tarjeta no se aprobó. Prueba con otra tarjeta o paga con Yape o Plin.</p>' : "")
+        + conYape(r) + (r.tarjeta ? conTarjeta : "")}</section>`;
 }
 
 const listo = (r) => `<section class="bloque"><h2>Este es el link para compartir</h2>${linkCopiable(r.link, "Link para compartir")}
@@ -50,7 +55,15 @@ const listo = (r) => `<section class="bloque"><h2>Este es el link para compartir
 const actualizarVista = async () => vista.html(await api("GET", `${ruta}/vista`, { clave }));
 
 try {
-  const r = await api("GET", ruta, { clave });
+  if (vuelta && !clave) throw new ErrorApi(0, { mensaje: "Para ver tu regalo, abre el link secreto que guardaste al hacer el pedido. Si no lo tienes, escríbenos por WhatsApp y te damos otro." });
+  let r = await api("GET", ruta, { clave });
+  // Mercado Pago puede tardar unos segundos en registrar un pago que ya aprobó.
+  for (let i = 0; vuelta === "approved" && !r.link && i < 5; i++) {
+    avisar("Confirmando tu pago…", { fijo: true });
+    await new Promise((listo) => setTimeout(listo, 3000));
+    r = await api("GET", ruta, { clave });
+  }
+  if (vuelta === "approved") quitarAviso();
   $("titulo").textContent = r.estado === "pagado" ? "Tu regalo está listo" : r.estado === "rechazado" ? "No pudimos confirmar tu pago" : "Recibimos tu pedido";
   const recordado = recordarPedido({ codigo: parteDeRuta(1), clave, pedido: r.pedido, producto: r.producto });
   $("resumen").innerHTML = (r.link ? listo(r) : pagar(r)) + guardarLink(r, recordado);
@@ -65,6 +78,13 @@ try {
   mostrarError($("alerta-carga"), e);
 }
 
+$("resumen").addEventListener("submit", (e) => {
+  e.preventDefault();
+  ocupado(e.target.querySelector("button"), $("alerta-tarjeta"), async () => {
+    const { url } = await api("POST", `${ruta}/tarjeta`, { clave, json: { correo: $("correo").value } });
+    location.assign(url);
+  });
+});
 $("formulario").addEventListener("submit", (e) => {
   e.preventDefault();
   const faltantes = formulario.faltantes();

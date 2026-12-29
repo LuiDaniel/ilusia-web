@@ -1,10 +1,13 @@
 import { Hono } from "hono";
+import { z } from "zod";
 import { servir } from "./archivos";
 import { conImagen } from "./compartir";
 import { paraCliente } from "./campos";
 import { borrarArchivos, carpeta, esArchivo, guardarArchivos, recibirDatos, valoresParaMostrar } from "./datos";
 import { ErrorPanel, noEncontrado } from "./errores";
-import { sha256 } from "./util";
+import { contarEnvio } from "./limite";
+import { abrirCobro, aceptaTarjeta, revisarCobro } from "./pagos";
+import { leerJson, sha256, validar } from "./util";
 import { leerVersion, mostrarVersion } from "./versiones";
 
 export type Pagina = {
@@ -66,20 +69,38 @@ async function conClave(env: Env, codigo: string, autorizacion: string | undefin
 }
 
 editar.get("/:codigo", async (c) => {
-  const p = await conClave(c.env, c.req.param("codigo"), c.req.header("Authorization"));
-  const [v, orientacion, pedido] = await Promise.all([
+  const autorizacion = c.req.header("Authorization");
+  let p = await conClave(c.env, c.req.param("codigo"), autorizacion);
+  let cobro = "";
+  if (p.estado === "pendiente") {
+    const orden = await c.env.DB.prepare("SELECT cobro FROM pedidos WHERE id = ?").bind(p.pedido_id).first<string>("cobro");
+    // Si Mercado Pago no responde, la página se muestra igual.
+    if (orden) cobro = await revisarCobro(c.env, orden).catch((e) => { console.error(e); return ""; });
+    if (orden) p = await conClave(c.env, p.codigo, autorizacion);
+  }
+  const [v, orientacion, tarjeta, pedido] = await Promise.all([
     leerVersion(c.env, p.producto_id, p.version),
     orientacionDe(c.env, p.producto_id),
+    aceptaTarjeta(c.env, p.producto_id),
     c.env.DB.prepare("SELECT codigo, producto_nombre, precio, estado, contacto FROM pedidos WHERE id = ?").bind(p.pedido_id)
       .first<{ codigo: string; producto_nombre: string; precio: number; estado: string; contacto: string }>(),
   ]);
   if (!v || !pedido) throw noEncontrado("Esa página");
   return c.json({
     pedido: pedido.codigo, producto: pedido.producto_nombre, precio: pedido.precio, estado: pedido.estado,
+    tarjeta, cobro, // si puede pagar con tarjeta y cómo va el pago que abrió: "", "revision" o "fallo"
     contacto: pedido.contacto, // para que el cliente se envíe su link a su propio WhatsApp
     link: p.estado === "activa" ? `${new URL(c.req.url).origin}/r/${p.codigo}` : null,
     vence_en: p.vence_en, orientacion, campos: paraCliente(v.campos), datos: valoresParaMostrar(v, p.id, JSON.parse(p.datos)),
   });
+});
+
+editar.post("/:codigo/tarjeta", async (c) => {
+  const p = await conClave(c.env, c.req.param("codigo"), c.req.header("Authorization"));
+  const { correo } = validar(z.object({ correo: z.string("Escribe tu correo.").trim().max(128, "Ese correo es muy largo.").pipe(z.email("Escribe un correo válido.")) }), await leerJson(c.req));
+  await contarEnvio(c.env, `tarjeta:${c.req.header("CF-Connecting-IP") ?? "local"}`, "Hiciste muchos intentos seguidos. Vuelve a probar en una hora.");
+  // Vuelve sin la clave de edición: Mercado Pago no tiene por qué verla. El navegador la recuerda (Mis pedidos).
+  return c.json({ url: await abrirCobro(c.env, p.pedido_id, correo, `${new URL(c.req.url).origin}/editar/${p.codigo}`) });
 });
 
 editar.get("/:codigo/vista", async (c) => {

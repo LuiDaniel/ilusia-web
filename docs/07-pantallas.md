@@ -21,7 +21,7 @@ Las pantallas están en `public/`: HTML, CSS y JavaScript sin compilar.
 
 ## Datos del negocio
 
-En `public/js/config.js` van la moneda, tu WhatsApp, tu RUC, dirección y correo, tus números de Yape y Plin, el titular y el QR. Lo que esté vacío no se muestra. En `vipDesde` va desde cuánto cuesta el servicio VIP; vacío, dice "Precio según tu idea". Todo ese archivo es público: no pongas nada secreto.
+En `public/js/config.js` van la moneda, tu WhatsApp, y tu nombre, RUC, dirección y correo, que salen en las páginas legales. Yape y Plin no van aquí: se coordinan por WhatsApp. Lo que esté vacío no se muestra. En `vipDesde` va desde cuánto cuesta el servicio VIP; vacío, dice "Precio según tu idea". Todo ese archivo es público: no pongas nada secreto.
 
 ## Compartir y Google
 

@@ -21,7 +21,7 @@ function ahora(g, vencida) {
   const externo = (clase, url, texto) => `<a class="boton ${clase}" target="_blank" rel="noopener" href="${escapar(url)}">${texto}</a>`;
   const escribir = externo("claro", whatsapp(`Hola ${p.cliente}, te escribimos de Iluzes por tu pedido ${p.codigo}.`, p.contacto), `${icono("mensaje")}Escribir por WhatsApp`);
   const bloque = (titulo, texto, botones) => `<div><h2>${titulo}</h2><p class="suave">${texto}</p></div><div class="botones">${botones}</div>`;
-  if (g && p.estado === "pendiente") return bloque(`¿Ya recibiste ${precio(p.precio)}?`, "Al confirmar el pago, el link del regalo se activa en ese momento.", boton("confirmar", `${icono("listo")}Confirmar pago`) + escribir + boton("rechazar", "Rechazar", "peligro"));
+  if (g && p.estado === "pendiente") return bloque(`¿Ya recibiste ${precio(p.precio)}?`, "Confirma aquí solo Yape y Plin: los pagos con tarjeta se confirman solos. El link del regalo se activa en ese momento.", boton("confirmar", `${icono("listo")}Confirmar pago`) + escribir + boton("rechazar", "Rechazar", "peligro"));
   if (g && p.estado === "rechazado") return bloque("Lo rechazaste", "Si el pago llegó después, todavía puedes confirmarlo.", boton("confirmar", `${icono("listo")}Confirmar pago`) + escribir);
   if (g?.estado === "activa" && !vencida) {
     const mensaje = `Hola ${p.cliente}, tu regalo ya está listo. Este es el link para compartirlo: ${g.link}`;
@@ -45,7 +45,7 @@ function pintar(nuevo) {
   $("datos-pedido").innerHTML = filas([
     ["Producto", p.producto_id ? `<a href="/admin/productos/${p.producto_id}">${escapar(p.producto_nombre)}</a>` : escapar(p.producto_nombre)],
     ["Precio", precio(p.precio)], ["Cliente", escapar(p.cliente)], ["WhatsApp", escapar(p.contacto)],
-    ["Recibido", fecha(p.creado_en, true)], [NOMBRE_ESTADO[p.estado], p.resuelto_en && fecha(p.resuelto_en, true)], ["Nota", escapar(p.nota)],
+    ["Recibido", fecha(p.creado_en, true)], [NOMBRE_ESTADO[p.estado], p.resuelto_en && fecha(p.resuelto_en, true)], ["Se pagó con", p.pagado_con && `Tarjeta, en Mercado Pago (${escapar(p.pagado_con)})`], ["Nota", escapar(p.nota)],
   ]);
   $("datos-pagina").innerHTML = g ? filas(g.campos.map((c) => [c.etiqueta, valor(c)])) || "<dd>Este producto no tiene campos.</dd>" : "<dd>Los datos ya se borraron.</dd>";
 

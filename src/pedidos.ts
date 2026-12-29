@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { valoresParaMostrar } from "./datos";
 import { ErrorPanel, noEncontrado } from "./errores";
+import { confirmarPago, sumarDuracion } from "./pagos";
 import { mostrarPagina, orientacionDe, type Pagina } from "./paginas";
 import { azar, leerJson, sha256, sinTildes, validar } from "./util";
 import { leerVersion } from "./versiones";
@@ -11,6 +12,7 @@ const ESTADOS = ["pendiente", "pagado", "rechazado", "cancelado"];
 type Pedido = {
   id: string; codigo: string; producto_id: string | null; producto_nombre: string; precio: number;
   cliente: string; contacto: string; estado: string; nota: string; creado_en: string; resuelto_en: string | null;
+  cobro: string; pagado_con: string;
 };
 
 async function buscar(env: Env, id: string): Promise<Pedido> {
@@ -37,12 +39,6 @@ async function detalle(env: Env, id: string, origen: string) {
 }
 const origen = (c: { req: { url: string } }) => new URL(c.req.url).origin;
 
-function sumarDuracion(env: Env, desde: Date) {
-  const vence = new Date(desde);
-  vence.setUTCMonth(vence.getUTCMonth() + env.DURACION_MESES);
-  return vence.toISOString();
-}
-
 export const pedidos = new Hono<{ Bindings: Env }>();
 
 /** Hasta 100 por respuesta; con ?antes=<creado_en del último> se piden los siguientes. */
@@ -64,17 +60,10 @@ pedidos.get("/:id/vista", async (c) => {
   return mostrarPagina(c.env, p);
 });
 
-/** El dinero llegó: activa el link y empieza a contar la duración. También corrige un rechazo por error. */
+/** Confirma a mano un pago por Yape o Plin. También corrige un rechazo por error. */
 pedidos.post("/:id/confirmar", async (c) => {
   const { id } = await buscar(c.env, c.req.param("id"));
-  const ahora = new Date();
-  const [r] = await c.env.DB.batch([
-    c.env.DB.prepare(`UPDATE pedidos SET estado = 'pagado', nota = '', resuelto_en = ?2
-      WHERE id = ?1 AND estado IN ('pendiente','rechazado') AND EXISTS (SELECT 1 FROM paginas WHERE pedido_id = ?1)`).bind(id, ahora.toISOString()),
-    c.env.DB.prepare(`UPDATE paginas SET estado = 'activa', vence_en = ?2 WHERE pedido_id = ?1 AND estado = 'pendiente'
-      AND EXISTS (SELECT 1 FROM pedidos WHERE id = ?1 AND estado = 'pagado')`).bind(id, sumarDuracion(c.env, ahora)),
-  ]);
-  if (!r!.meta.changes) throw new ErrorPanel(409, "cambio_no_permitido", "Este pedido ya está pagado o fue cancelado.");
+  if (!(await confirmarPago(c.env, id))) throw new ErrorPanel(409, "cambio_no_permitido", "Este pedido ya está pagado o fue cancelado.");
   return c.json(await detalle(c.env, id, origen(c)));
 });
 

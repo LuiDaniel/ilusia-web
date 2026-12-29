@@ -9,6 +9,8 @@ export default defineConfig({
         bindings: {
           CLAVE_PANEL: "clave-solo-para-pruebas",
           SECRETO_SESION: "secreto-solo-para-pruebas",
+          MP_TOKEN: "token-solo-para-pruebas",
+          MP_FIRMA: "firma-solo-para-pruebas",
           MIGRACIONES: await readD1Migrations("./migrations"),
         },
       },

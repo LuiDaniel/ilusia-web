@@ -476,12 +476,10 @@ details p { max-width: 58ch; padding-bottom: 22px; color: var(--suave); }
 .copiable { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .copiable input { margin-top: 0; }
 .codigo { font: 700 2.25rem/1.1 ui-monospace, Consolas, monospace; letter-spacing: .08em; }
-.pagos { display: grid; gap: 10px; list-style: none; }
-.pagos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 14px 14px 14px 20px; border-radius: 20px; background: var(--campo); }
-.pagos span { color: var(--suave); font-size: .9375rem; line-height: 1.3; }
-.pagos b { grid-row: 2; font-size: 1.375rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.pagos .boton { grid-area: 1 / 2 / 3; }
-.qr { width: 280px; max-width: 100%; border-radius: 20px; }
+/* Cada forma de pagar */
+.medio { display: grid; gap: 16px; }
+.medio h3 { font-size: 1.1875rem; }
+.medio + .medio { padding-top: 22px; border-top: 1px solid var(--borde); }
 
 /* ---------- Avisos ---------- */
 .alerta { padding: 16px 20px; border-radius: 20px; background: #fae3e7; color: #7a1022; }
