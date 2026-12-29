@@ -9,7 +9,7 @@ export async function entrar() {
   const cookie = r.headers.get("Set-Cookie")!.split(";")[0]!;
   const api = async (metodo: string, ruta: string, cuerpo?: unknown) => {
     const crudo = cuerpo instanceof FormData || cuerpo instanceof Uint8Array;
-    const respuesta = await pedir(`/api/admin/${/^(pedidos|reclamos)/.test(ruta) ? ruta : `productos${ruta}`}`, {
+    const respuesta = await pedir(`/api/admin/${/^(pedidos|reclamos|avisos)/.test(ruta) ? ruta : `productos${ruta}`}`, {
       method: metodo,
       headers: { Cookie: cookie, Origin: ORIGEN },
       ...(cuerpo === undefined ? {} : { body: crudo ? (cuerpo as BodyInit) : JSON.stringify(cuerpo) }),

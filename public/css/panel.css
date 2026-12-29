@@ -24,7 +24,7 @@
 /* ---------- Título, filtros y buscador ---------- */
 .titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 26px; }
 .titulo .suave { margin-top: 4px; }
-.titulo .con-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-width: 0; }
+:is(.titulo, .bloque) .con-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-width: 0; }
 .gestion .volver { margin-bottom: 6px; }
 .herramientas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
 .gestion .filtros { position: static; margin: 0; }
@@ -72,7 +72,7 @@ code { font: 600 .9375rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: 
 .pila { display: grid; gap: 18px; align-content: start; min-width: 0; }
 .gestion .bloque { gap: 18px; padding: 26px; border-radius: 28px; min-width: 0; }
 .gestion .bloque h2 { font-size: 1.3125rem; }
-.bloque > div > h2 + p { margin-top: 4px; }
+.bloque > div > :is(h2, .con-estado) + p { margin-top: 4px; }
 .lateral { position: sticky; top: 108px; }
 .muestra { display: grid; justify-items: center; gap: 20px; padding: 26px; border-radius: 40px; background: linear-gradient(160deg, color-mix(in srgb, var(--c3) 70%, transparent), color-mix(in srgb, var(--c2) 75%, transparent)); }
 .muestra .celular { zoom: min(1, calc((100svh - 250px) / 640px)); }

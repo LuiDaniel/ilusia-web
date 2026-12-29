@@ -1,0 +1,14 @@
+{
+  "name": "Panel de Iluzes",
+  "short_name": "Mi Iluzes",
+  "lang": "es",
+  "start_url": "/admin/pedidos",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#e6e1ee",
+  "theme_color": "#403851",
+  "icons": [
+    { "src": "/img/icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/img/icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

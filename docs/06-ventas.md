@@ -104,6 +104,13 @@ Las credenciales de **prueba** van solo en `.dev.vars`, en tu computadora (`node
 - **No ofrece** Yape ni PagoEfectivo: Yape se cobra por WhatsApp, sin comisión.
 - **`SIN_TARJETA`**, en `wrangler.jsonc`, lista los productos que no se cobran con tarjeta. Está la invitación de Avengers, porque las pasarelas suelen prohibir vender marcas ajenas.
 
+## Avisos de ventas
+
+`src/avisos.ts` avisa de cada pedido nuevo, de cada pago con tarjeta y de los pagos que hay que revisar. Llevan el producto, el total y el código, **nunca el nombre ni el teléfono del cliente**, porque pasan por servicios ajenos. Si un aviso falla, el pedido igual se guarda.
+
+- **Notificaciones del navegador:** se activan en el panel, en Pedidos → Avisos, una vez en cada celular o computadora. En iPhone, primero hay que agregar el panel a la pantalla de inicio. Van cifradas y no necesitan ninguna cuenta: la llave de la tienda se crea sola y se guarda en `ajustes`. Si se borra, hay que volver a activarlas en cada dispositivo.
+- **Telegram:** en Telegram, escríbele `/newbot` a **@BotFather**, guarda la clave que te da con `npx wrangler secret put TELEGRAM_TOKEN` y toca Conectar Telegram en la misma página. Solo se conecta el chat que abre el link del panel, aunque otra persona encuentre el bot.
+
 ## Cómo lo usan las pantallas
 
 - La vista en vivo y la de edición se piden con `fetch` y se muestran en un `<iframe srcdoc>` con `sandbox`. **Nunca sin `sandbox`.**

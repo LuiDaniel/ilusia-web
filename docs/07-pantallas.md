@@ -18,6 +18,7 @@ Las pantallas están en `public/`: HTML, CSS y JavaScript sin compilar.
 | `/admin/productos`, `/:id` | `admin/productos.html`, `admin/producto.html` | Lista y edición |
 | `/admin/reclamos`, `/:id` | `admin/reclamos.html`, `admin/reclamo.html` | Libro de Reclamaciones: lista, respuesta y copia. Se entra desde Pedidos |
 | `/admin/pedidos`, `/:id` | `admin/pedidos.html`, `admin/pedido.html` | Lista, pago y página del cliente |
+| `/admin/avisos` | `admin/avisos.html` | Avisos de ventas: activar las notificaciones de ese dispositivo y conectar Telegram. Se entra desde Pedidos |
 
 ## Datos del negocio
 

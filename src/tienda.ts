@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
+import { avisarVenta, soles } from "./avisos";
 import { paraCliente, validarDatos, valoresDeEjemplo } from "./campos";
 import { borrarArchivos, guardarArchivos, recibirDatos } from "./datos";
 import { noEncontrado } from "./errores";
@@ -96,6 +97,7 @@ tienda.post("/productos/:slug/pedidos", async (c) => {
     await borrarArchivos(c.env, paginaId, nuevas.map((n) => n.nombre)).catch(() => {});
     throw e;
   }
+  avisarVenta(c.env, { titulo: `Nuevo pedido: ${soles(p.precio)}`, texto: `${p.nombre}, código ${pedido}. Falta el pago.`, ruta: `/admin/pedidos/${pedidoId}` });
   const { origin } = new URL(c.req.url);
   return c.json({
     pedido, producto: p.nombre, precio: p.precio, estado: "pendiente", codigo, clave,

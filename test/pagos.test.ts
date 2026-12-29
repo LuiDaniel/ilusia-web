@@ -5,7 +5,7 @@ import { entrar, formulario, ORIGEN, pagina, pedir, PNG } from "./ayuda";
 
 // Mercado Pago de mentira: guarda las órdenes aquí y responde como su API. Ninguna prueba sale a internet.
 type Orden = Record<string, any>;
-let ordenes: Record<string, Orden>, enviadas: Orden[], caido: boolean;
+let ordenes: Record<string, Orden>, enviadas: Orden[], mensajes: string[], caido: boolean;
 let api: Awaited<ReturnType<typeof entrar>>["api"];
 
 async function publicar(nombre: string) {
@@ -20,9 +20,13 @@ beforeAll(async () => {
   await publicar("Invitacion Avengers Doomsday"); // está en SIN_TARJETA
 });
 beforeEach(() => {
-  ordenes = {}; enviadas = []; caido = false;
+  ordenes = {}; enviadas = []; mensajes = []; caido = false;
   vi.spyOn(globalThis, "fetch").mockImplementation(async (url, o) => {
     const { pathname, host } = new URL(String(url));
+    if (host === "api.telegram.org") {
+      mensajes.push(JSON.parse(String(o!.body)).text);
+      return Response.json({ ok: true, result: {} });
+    }
     expect(host).toBe("api.mercadopago.com");
     expect(new Headers(o?.headers).get("Authorization")).toBe("Bearer token-solo-para-pruebas");
     if (caido) return new Response("caído", { status: 503 });
@@ -139,6 +143,26 @@ it("avisa en el panel si pagan dos veces o si se devuelve el dinero", async () =
   await avisar("ORD2");
   expect((await w.panel()).nota).toMatch(/devolvió/);
   expect(await abre(w.codigo)).toBe(200); // decide la persona, no el aviso
+});
+
+it("le escribe a quien vende una sola vez por cada pago", async () => {
+  await env.DB.prepare("INSERT INTO avisos (destino, tipo, datos, creado_en) VALUES ('77', 'telegram', ?, '')").bind(JSON.stringify({ origen: ORIGEN })).run();
+  const v = await comprar();
+  await v.pagar();
+  pagada("ORD1");
+  for (let i = 0; i < 3; i++) await avisar("ORD1");
+  await v.conClave("GET");
+  const link = `${ORIGEN}/admin/pedidos/${v.id}`;
+  await vi.waitFor(() => expect(mensajes).toEqual([
+    `Nuevo pedido: S/ 69.00\nTarjeta, código ${v.pedido}. Falta el pago.\n${link}`,
+    `Te pagaron S/ 69.00 con tarjeta\nTarjeta, código ${v.pedido}. Su link ya está activo.\n${link}`,
+  ]));
+
+  ordenes.ORD1!.status = "charged_back";
+  for (let i = 0; i < 3; i++) await avisar("ORD1");
+  await vi.waitFor(() => expect(mensajes).toHaveLength(3));
+  expect(mensajes[2]).toMatch(/^Revisa un pago con tarjeta\n.*reclamó a su banco/);
+  await env.DB.prepare("DELETE FROM avisos").run();
 });
 
 it("si Mercado Pago falla, la página sigue abriendo", async () => {

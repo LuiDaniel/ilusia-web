@@ -66,6 +66,18 @@ Tipos: `texto`, `texto_largo`, `fecha`, `hora`, `foto`, `audio`, `color`, `enlac
 
 Los campos de la hoja están en `src/reclamos.ts` y siguen el Anexo 1 del D.S. 011-2011-PCM. El plazo cuenta 15 días de lunes a viernes; no conoce los feriados, así que nunca da una fecha posterior a la real. La limpieza diaria borra las respondidas que pasan los dos años.
 
+## Avisos de ventas
+
+Con contraseña, bajo `/api/admin/avisos`. El envío está en `src/avisos.ts`.
+
+| Petición | Qué hace |
+|---|---|
+| `GET /` | Llave pública para suscribirse, cuántos navegadores hay y si Telegram está `sin_bot`, `sin_conectar` o `conectado` |
+| `POST /navegador` | Guarda la suscripción del navegador y le envía el primer aviso. `/navegador/quitar` la borra |
+| `POST /telegram/enlace` | Da el link que abre el bot, con un código que sirve una vez |
+| `POST /telegram/conectar` | Busca ese código en los mensajes del bot y guarda el chat. `/telegram/quitar` lo borra |
+| `POST /prueba` | Envía un aviso a todos y dice cuántos llegaron |
+
 ## Errores
 
 ```json

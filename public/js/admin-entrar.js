@@ -7,5 +7,5 @@ $("formulario").addEventListener("submit", async (e) => {
   if (!bien) { $("clave").select(); return; }
   const volver = new URLSearchParams(location.search).get("volver") ?? "";
   // Solo se vuelve a pantallas del propio panel.
-  location.replace(/^\/admin\/(productos|pedidos)(\/[\w-]+)?$/.test(volver) ? volver : "/admin/productos");
+  location.replace(/^\/admin\/(productos|pedidos|reclamos|avisos)(\/[\w-]+)?$/.test(volver) ? volver : "/admin/productos");
 });

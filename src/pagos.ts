@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { avisarVenta, soles } from "./avisos";
 import { ErrorPanel, noEncontrado } from "./errores";
 
 const ORDENES = "https://api.mercadopago.com/v1/orders";
@@ -54,18 +55,26 @@ const consultar = (env: Env, orden: string) => mercadoPago(env, `/${encodeURICom
 
 /** Lleva a nuestro pedido lo que dice Mercado Pago. Se puede repetir: el resultado es el mismo. */
 async function aplicar(env: Env, o: Orden) {
-  const p = await env.DB.prepare("SELECT id, precio, pagado_con FROM pedidos WHERE id = ?").bind(o.external_reference ?? "")
-    .first<{ id: string; precio: number; pagado_con: string }>();
+  const p = await env.DB.prepare("SELECT id, codigo, producto_nombre, precio, pagado_con FROM pedidos WHERE id = ?").bind(o.external_reference ?? "")
+    .first<{ id: string; codigo: string; producto_nombre: string; precio: number; pagado_con: string }>();
   if (!p) return;
+  const ruta = `/admin/pedidos/${p.id}`;
+  // Esto se repite cada vez que se consulta la orden: solo se avisa cuando la nota es nueva.
+  const anotar = async (nota: string) => {
+    const r = await env.DB.prepare("UPDATE pedidos SET nota = ?1 WHERE id = ?2 AND nota <> ?1").bind(nota, p.id).run();
+    if (r.meta.changes) avisarVenta(env, { titulo: "Revisa un pago con tarjeta", texto: `Pedido ${p.codigo}. ${nota}`, ruta });
+  };
   if (o.status === "processed" && o.status_detail === "accredited") {
     const completo = (o.currency ?? "PEN") === "PEN" && Math.round(Number(o.total_paid_amount) * 100) >= p.precio;
-    if (completo && (await confirmarPago(env, p.id, o.id))) return;
-    // Pagó dos veces, pagó de menos o el pedido ya se había cancelado. La condición evita avisar si otro aviso lo confirmó antes.
-    await env.DB.prepare("UPDATE pedidos SET nota = ? WHERE id = ? AND pagado_con <> ?")
-      .bind(`Llegó un pago con tarjeta que no se usó (${o.id}). Revísalo en Mercado Pago y devuélvelo si corresponde.`, p.id, o.id).run();
+    if (completo && (await confirmarPago(env, p.id, o.id))) {
+      return avisarVenta(env, { titulo: `Te pagaron ${soles(p.precio)} con tarjeta`, texto: `${p.producto_nombre}, código ${p.codigo}. Su link ya está activo.`, ruta });
+    }
+    // Se vuelve a leer: otro aviso pudo confirmar este mismo pago hace un instante.
+    const usada = await env.DB.prepare("SELECT pagado_con FROM pedidos WHERE id = ?").bind(p.id).first<string>("pagado_con");
+    // Pagó dos veces, pagó de menos o el pedido ya se había cancelado.
+    if (usada !== o.id) await anotar(`Llegó un pago con tarjeta que no se usó (${o.id}). Revísalo en Mercado Pago y devuélvelo si corresponde.`);
   } else if (p.pagado_con === o.id && (["refunded", "charged_back"].includes(o.status) || o.status_detail === "partially_refunded")) {
-    await env.DB.prepare("UPDATE pedidos SET nota = ? WHERE id = ?")
-      .bind("Mercado Pago devolvió este pago o el cliente lo reclamó a su banco. Si corresponde, bloquea el link.", p.id).run();
+    await anotar("Mercado Pago devolvió este pago o el cliente lo reclamó a su banco. Si corresponde, bloquea el link.");
   }
 }
 

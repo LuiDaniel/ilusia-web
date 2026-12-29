@@ -1,6 +1,7 @@
 import { Hono, type Context } from "hono";
 import { acceso, conSesion, mismoOrigen } from "./acceso";
 import { archivos } from "./archivos";
+import { avisos } from "./avisos";
 import { buscadores, conTarjeta } from "./compartir";
 import { ErrorPanel } from "./errores";
 import { limpiar } from "./limpieza";
@@ -26,6 +27,8 @@ app.use("/api/admin/pedidos/*", conSesion);
 app.route("/api/admin/pedidos", pedidos);
 app.use("/api/admin/reclamos/*", conSesion);
 app.route("/api/admin/reclamos", reclamos);
+app.use("/api/admin/avisos/*", conSesion);
+app.route("/api/admin/avisos", avisos);
 app.route("/api/pagos", pagos);
 app.route("/api/libro", libro);
 app.route("/api/tienda", tienda);
