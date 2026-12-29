@@ -1,4 +1,4 @@
-# Ilusia
+# Iluzes
 
 Tienda de detalles digitales: páginas web personalizables (invitaciones, cartas, sorpresas) que el cliente compra y comparte con un link propio.
 
@@ -6,7 +6,7 @@ Tienda de detalles digitales: páginas web personalizables (invitaciones, cartas
 
 ## Idea central
 
-Ilusia es una sola aplicación, no una web por cliente.
+Iluzes es una sola aplicación, no una web por cliente.
 
 - **Producto:** una página HTML con espacios para personalizar. La sube el administrador desde el panel.
 - **Página vendida:** un producto más los datos de un cliente, con su propio link. Es un registro en la base de datos.

@@ -49,7 +49,7 @@ $("lista").addEventListener("click", async (e) => {
 });
 if (NEGOCIO.whatsapp) {
   for (const a of document.querySelectorAll("[data-ayuda]")) {
-    a.href = whatsapp("Hola, no encuentro mi pedido de Ilusia. ¿Me ayudas?", NEGOCIO.whatsapp);
+    a.href = whatsapp("Hola, no encuentro mi pedido de Iluzes. ¿Me ayudas?", NEGOCIO.whatsapp);
     a.hidden = false;
   }
 }

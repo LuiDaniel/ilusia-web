@@ -77,7 +77,7 @@ function recibir(nuevo, { datos = false, conCampos = false } = {}) {
     pintarCampos();
   }
   $("titulo").textContent = p.nombre;
-  document.title = `${p.nombre} · Ilusia`;
+  document.title = `${p.nombre} · Iluzes`;
   $("estado").textContent = NOMBRE_ESTADO[p.estado];
   $("estado").className = `estado ${p.estado}`;
   $("cambiar").textContent = { borrador: "Publicar", publicado: "Ocultar", oculto: "Publicar", archivado: "Restaurar" }[p.estado];
@@ -247,7 +247,7 @@ async function nuevaVersion({ archivos = [], quitar = [], omitidos = [] }) {
   for (const c of nuevo.campos) if (c.tipo === "audio" && d.agregados.includes(c.nombre)) abiertos.add(c.nombre);
   recibir(nuevo, { conCampos: true });
   $("omitidos").hidden = !omitidos.length;
-  $("omitidos").textContent = `No se subieron, porque Ilusia no usa ese tipo de archivo: ${omitidos.slice(0, 8).join(", ")}${omitidos.length > 8 ? ` y ${omitidos.length - 8} más` : ""}.`;
+  $("omitidos").textContent = `No se subieron, porque Iluzes no usa ese tipo de archivo: ${omitidos.slice(0, 8).join(", ")}${omitidos.length > 8 ? ` y ${omitidos.length - 8} más` : ""}.`;
   actualizarVista();
   avisar(`Versión ${p.version_actual} guardada`);
   return true;
@@ -418,7 +418,7 @@ function nombreDeCarpeta(elegidos) {
 }
 
 if (parteDeRuta(2) === "nuevo") {
-  document.title = "Producto nuevo · Ilusia";
+  document.title = "Producto nuevo · Iluzes";
   $("nuevo").hidden = false;
   crearZona($("zona-nuevo"), [$("subir-nuevo")], (leer) => ocupado($("subir-nuevo"), $("alerta"), async () => {
     const elegidos = await leer();

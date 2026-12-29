@@ -19,7 +19,7 @@ function valor({ nombre, tipo }) {
 /** Lo que toca hacer con el pedido según su estado. */
 function ahora(g, vencida) {
   const externo = (clase, url, texto) => `<a class="boton ${clase}" target="_blank" rel="noopener" href="${escapar(url)}">${texto}</a>`;
-  const escribir = externo("claro", whatsapp(`Hola ${p.cliente}, te escribimos de Ilusia por tu pedido ${p.codigo}.`, p.contacto), `${icono("mensaje")}Escribir por WhatsApp`);
+  const escribir = externo("claro", whatsapp(`Hola ${p.cliente}, te escribimos de Iluzes por tu pedido ${p.codigo}.`, p.contacto), `${icono("mensaje")}Escribir por WhatsApp`);
   const bloque = (titulo, texto, botones) => `<div><h2>${titulo}</h2><p class="suave">${texto}</p></div><div class="botones">${botones}</div>`;
   if (g && p.estado === "pendiente") return bloque(`¿Ya recibiste ${precio(p.precio)}?`, "Al confirmar el pago, el link del regalo se activa en ese momento.", boton("confirmar", `${icono("listo")}Confirmar pago`) + escribir + boton("rechazar", "Rechazar", "peligro"));
   if (g && p.estado === "rechazado") return bloque("Lo rechazaste", "Si el pago llegó después, todavía puedes confirmarlo.", boton("confirmar", `${icono("listo")}Confirmar pago`) + escribir);
@@ -39,7 +39,7 @@ function pintar(nuevo) {
   p = nuevo;
   const g = p.pagina;
   $("titulo").textContent = `Pedido ${p.codigo}`;
-  document.title = `Pedido ${p.codigo} · Ilusia`;
+  document.title = `Pedido ${p.codigo} · Iluzes`;
   $("estado").textContent = NOMBRE_ESTADO[p.estado];
   $("estado").className = `estado ${p.estado}`;
   $("datos-pedido").innerHTML = filas([

@@ -75,7 +75,7 @@ function enlaceSeguro(valor: string) {
   return esquema === "data" && /^\s*data:image\//i.test(valor);
 }
 
-const TIENDA = "Ilusia";
+const TIENDA = "Iluzes";
 /**
  * Va encima de todo y en el centro, para que no se pueda recortar de una grabación de pantalla.
  * `all:initial` y los !important evitan que los estilos del producto la escondan; los toques la atraviesan.

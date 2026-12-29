@@ -8,7 +8,7 @@ export const soloFecha = (dia) => fecha(`${dia}T12:00:00`);
 /** La hoja completa, por partes. Sirve para verla, imprimirla y enviarla como texto. */
 function partes(r) {
   return [
-    ["Proveedor", [["Nombre", NEGOCIO.titular], ["RUC", NEGOCIO.ruc], ["Dirección", NEGOCIO.direccion], ["Tienda", `Ilusia, ${location.host}`]]],
+    ["Proveedor", [["Nombre", NEGOCIO.titular], ["RUC", NEGOCIO.ruc], ["Dirección", NEGOCIO.direccion], ["Tienda", `Iluzes, ${location.host}`]]],
     ["1. Consumidor", [["Nombre", r.nombre], ["Documento", `${r.documento_tipo} ${r.documento}`], ["Domicilio", r.domicilio], ["Teléfono", r.telefono], ["Correo", r.correo],
       ...(r.menor ? [["Madre, padre o apoderado", r.apoderado_nombre], ["Su domicilio", r.apoderado_domicilio], ["Su teléfono", r.apoderado_telefono], ["Su correo", r.apoderado_correo]] : [])]],
     ["2. Lo que contrató", [["Tipo", mayuscula(r.bien)], ["Código de pedido", r.pedido], ["Monto reclamado", r.monto && precio(Math.round(Number(r.monto) * 100))], ["Descripción", r.descripcion]]],

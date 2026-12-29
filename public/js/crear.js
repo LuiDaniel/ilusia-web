@@ -30,7 +30,7 @@ const alCambiar = () => { tocado = true; clearTimeout(espera); espera = setTimeo
 
 try {
   const p = await api("GET", `/tienda/productos/${slug}`);
-  document.title = `Personalizar ${p.nombre} · Ilusia`;
+  document.title = `Personalizar ${p.nombre} · Iluzes`;
   $("producto").textContent = `${p.nombre}, ${precio(p.precio)}`;
   $("resumen-barra").textContent = p.nombre;
   $("volver").href = `/p/${slug}`;

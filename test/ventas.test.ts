@@ -55,7 +55,7 @@ it("un celular de Perú sin código de país se guarda con +51", async () => {
 
 it("el link de un producto lleva su nombre y portada para compartirlo", async () => {
   const { texto } = await ver("/p/regalo");
-  expect(texto).toContain("<title>Regalo · Ilusia</title>");
+  expect(texto).toContain("<title>Regalo · Iluzes</title>");
   expect(texto).toMatch(/<meta property="og:image" content="https:\/\/ilusia\.test\/portadas\/[^"]+">/);
   const datos = JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/.exec(texto)![1]!);
   expect(datos).toMatchObject({ "@type": "Product", name: "Regalo", offers: { price: "25.00", priceCurrency: "PEN", url: `${ORIGEN}/p/regalo` } });
@@ -105,7 +105,7 @@ it("el link de un regalo lleva imagen al compartirlo y no sale en Google", async
   await api("POST", `pedidos/${id}/confirmar`);
   const { estado, texto, cabeceras } = await ver(`/r/${codigo}`);
   expect(estado).toBe(200);
-  expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir.jpg">`);
+  expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-iluzes.jpg">`);
   expect(cabeceras.get("X-Robots-Tag")).toBe("noindex");
   expect(cabeceras.get("Content-Security-Policy")).toContain("sandbox");
 });

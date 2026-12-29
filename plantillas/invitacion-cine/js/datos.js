@@ -1,7 +1,7 @@
-/* Datos que escribe el cliente en Ilusia. Llegan en el elemento #datos del index.html. */
+/* Datos que escribe el cliente en Iluzes. Llegan en el elemento #datos del index.html. */
 (() => {
   const d = document.getElementById('datos').dataset;
-  // Si abres la página sin pasar por Ilusia, las marcas {{...}} siguen sin llenar: se toman como vacías.
+  // Si abres la página sin pasar por Iluzes, las marcas {{...}} siguen sin llenar: se toman como vacías.
   const dato = (nombre) => { const v = (d[nombre] || '').trim(); return v.includes('{{') ? '' : v; };
   const C = window.CONFIG;
   C.nombre = dato('nombre');

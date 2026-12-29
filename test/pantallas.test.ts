@@ -27,12 +27,12 @@ it("el inicio y el catálogo llevan imagen para compartir y el icono existe", as
     const r = await abrir(ruta!);
     expect(r.estado).toBe(200);
     expect(r.texto).toContain(`/js/${script}.js"`);
-    expect(r.texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir.jpg">`);
+    expect(r.texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-iluzes.jpg">`);
     expect(r.texto).toContain('<meta property="og:image:width" content="1200">');
     expect(r.texto).toContain(`<link rel="canonical" href="${ORIGEN}${ruta}">`);
     expect(r.texto.match(/<meta name="description"/g)).toHaveLength(1);
   }
-  for (const archivo of ["icono.svg", "icono-180.png", "compartir.jpg"]) {
+  for (const archivo of ["icono.svg", "icono-180.png", "compartir-iluzes.jpg"]) {
     expect((await env.ASSETS.fetch(`${ORIGEN}/img/${archivo}`)).headers.get("Content-Type")).toMatch(/^image/);
   }
 });

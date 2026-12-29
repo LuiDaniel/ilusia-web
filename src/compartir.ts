@@ -5,7 +5,7 @@ import { enVentaParaMapa } from "./tienda";
 
 type Contexto = Context<{ Bindings: Env }>;
 /** Mide 1200 × 630. Si cambia el dibujo, conviene cambiar el nombre: WhatsApp recuerda la anterior. */
-const IMAGEN = "/img/compartir.jpg";
+const IMAGEN = "/img/compartir-iluzes.jpg";
 const CON_MEDIDAS = { "og:image:type": "image/jpeg", "og:image:width": "1200", "og:image:height": "630" };
 
 const etiqueta = (nombre: string, valor: string) =>
@@ -19,7 +19,7 @@ export function conTarjeta(c: Contexto, r: Response, t: Tarjeta) {
   const direccion = origin + pathname; // sin "?categoria=": para Google es una sola página
   const metas = {
     description: t.descripcion,
-    "og:type": "website", "og:site_name": "Ilusia", "og:locale": "es_PE", "og:url": direccion,
+    "og:type": "website", "og:site_name": "Iluzes", "og:locale": "es_PE", "og:url": direccion,
     "og:title": t.nombre ?? t.titulo, "og:description": t.descripcion,
     "og:image": new URL(t.imagen ?? IMAGEN, origin).href, ...(t.imagen ? {} : CON_MEDIDAS), "og:image:alt": t.nombre ?? t.titulo,
     "twitter:card": "summary_large_image",
@@ -35,7 +35,7 @@ export function conTarjeta(c: Contexto, r: Response, t: Tarjeta) {
     .transform(r);
 }
 
-/** El link de un regalo: si su HTML no trae imagen para compartir, lleva la de Ilusia. */
+/** El link de un regalo: si su HTML no trae imagen para compartir, lleva la de Iluzes. */
 export function conImagen(c: Contexto, r: Response, carpeta: string) {
   const { origin } = new URL(c.req.url);
   let tiene = false;

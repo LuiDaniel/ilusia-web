@@ -1,5 +1,5 @@
 /* Estilo de la tienda. El panel suma panel.css encima. */
-/* Paleta de Ilusia: lila de base (c1 fuerte, c2 medio, c3 claro) y turquesa de contraste. */
+/* Paleta de Iluzes: lila de base (c1 fuerte, c2 medio, c3 claro) y turquesa de contraste. */
 :root { --c1: #5d4f8f; --c2: #a195cc; --c3: #ddd3ec; }
 /* El turquesa es solo para los botones; el texto encima siempre es oscuro. */
 :root { --a1: #6dbfc6; --sobre-acento: #1d1d1f; }

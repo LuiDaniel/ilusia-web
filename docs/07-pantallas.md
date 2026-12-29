@@ -25,7 +25,7 @@ En `public/js/config.js` van la moneda, tu WhatsApp, tu RUC, dirección y correo
 
 ## Compartir y Google
 
-- **Al compartir:** `src/compartir.ts` pone la imagen, el título y el texto que muestran WhatsApp y las redes. El inicio y el catálogo usan `public/img/compartir.jpg`; cada producto, su portada; y cada regalo vendido, la imagen de su HTML o, si no trae, la de Ilusia.
+- **Al compartir:** `src/compartir.ts` pone la imagen, el título y el texto que muestran WhatsApp y las redes. El inicio y el catálogo usan `public/img/compartir-iluzes.jpg`; cada producto, su portada; y cada regalo vendido, la imagen de su HTML o, si no trae, la de Iluzes.
 - **WhatsApp recuerda la vista previa** de un link ya compartido. Si cambia la imagen, conviene cambiar también el nombre del archivo.
 - **Portadas:** el panel las reduce a menos de 500 KB antes de subirlas, porque WhatsApp no muestra las muy pesadas.
 - **Google:** `/sitemap.xml` se actualiza solo con lo que está a la venta. Cada producto lleva su precio en datos que Google entiende. El panel, los pedidos y los regalos vendidos llevan `noindex`.

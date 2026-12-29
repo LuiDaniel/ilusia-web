@@ -2,7 +2,7 @@
 
 ## Panel de productos
 
-Un panel privado donde el administrador agrega y gestiona sus propios productos sin tocar el código de Ilusia.
+Un panel privado donde el administrador agrega y gestiona sus propios productos sin tocar el código de Iluzes.
 
 **Incluye**
 

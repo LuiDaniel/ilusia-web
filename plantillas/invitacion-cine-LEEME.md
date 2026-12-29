@@ -1,6 +1,6 @@
 # Invitación al cine
 
-La carpeta `invitacion-cine` está lista para subir a Ilusia. Es una copia adaptada de tu repositorio.
+La carpeta `invitacion-cine` está lista para subir a Iluzes. Es una copia adaptada de tu repositorio.
 
 ## Subirla
 

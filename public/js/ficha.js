@@ -19,7 +19,7 @@ const DATOS = {
     if (!Array.isArray(v) || v.some((c) => typeof c !== "string")) return { error: 'va como lista, por ejemplo ["Pareja", "Música"]' };
     const nombres = v.map((c) => [c, CATEGORIAS.find((x) => simple(x) === simple(c))]);
     const raras = nombres.filter(([, x]) => !x).map(([c]) => `"${c}"`);
-    if (raras.length) return { error: `${raras.join(", ")} no está en la lista de categorías de Ilusia` };
+    if (raras.length) return { error: `${raras.join(", ")} no está en la lista de categorías de Iluzes` };
     const valor = [...new Set(nombres.map(([, x]) => x))];
     return valor.length > 8 ? { error: "admite hasta 8" } : { valor };
   }],

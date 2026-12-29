@@ -29,7 +29,7 @@ export async function mostrarPagina(env: Env, p: Pagina, marcaDeAgua = false) {
 /* ---------- Lo que ve la persona que recibe el regalo ---------- */
 
 const aviso = (titulo: string, texto: string, estado: number) => new Response(
-  `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} · Ilusia</title><link rel="icon" href="/img/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tienda.css"></head>`
+  `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} · Iluzes</title><link rel="icon" href="/img/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tienda.css"></head>`
   + `<body><main class="ancho perdida"><h1>${titulo}</h1><p class="suave">${texto}</p></main></body></html>`,
   { status: estado, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 

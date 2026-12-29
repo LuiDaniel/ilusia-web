@@ -21,7 +21,7 @@ for (const id of Object.keys(PEDIDOS)) $(id).addEventListener("input", () => mar
 function mensaje() {
   const [a, m, d] = valor("fecha").split("-").map(Number);
   const fecha = a ? new Date(a, m - 1, d).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }) : "";
-  return ["Hola, quiero una página VIP de Ilusia.", "",
+  return ["Hola, quiero una página VIP de Iluzes.", "",
     ...[["Soy", valor("cliente")], ["Ocasión", valor("ocasion")], ["Para", valor("para")], ["Fecha", fecha],
       ["Presupuesto", valor("presupuesto") && `${NEGOCIO.moneda} ${valor("presupuesto").replace(/^S\/\.?\s*/i, "")}`]].filter(([, v]) => v).map(([t, v]) => `*${t}:* ${v}`),
     "", "*Mi idea:*", valor("historia")].join("\n");

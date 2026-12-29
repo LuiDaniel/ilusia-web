@@ -4,7 +4,7 @@ Un producto es una página HTML normal. Lo que el cliente podrá personalizar se
 
 ## Ejemplo mínimo
 
-Este ejemplo solo muestra el formato; no es un producto de Ilusia.
+Este ejemplo solo muestra el formato; no es un producto de Iluzes.
 
 ```html
 <!doctype html>
@@ -118,7 +118,7 @@ En el panel se elige o se arrastra la carpeta completa. Su raíz es donde está 
 
 ## Limitaciones
 
-Los productos se muestran aislados del resto de Ilusia por seguridad. Por eso:
+Los productos se muestran aislados del resto de Iluzes por seguridad. Por eso:
 
 - No funcionan `localStorage`, `sessionStorage` ni las cookies.
 - No funcionan los reproductores incrustados de YouTube o Spotify. En su lugar, usa un enlace con `target="_blank"` o un `.mp3` propio.

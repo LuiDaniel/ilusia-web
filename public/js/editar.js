@@ -11,7 +11,7 @@ let formulario;
 let cambiado = false;
 
 function guardarLink(r, recordado) {
-  const texto = `Mi pedido ${r.pedido} en Ilusia (${r.producto}). Con este link lo veo y lo edito, es solo para mí: ${location.href}`;
+  const texto = `Mi pedido ${r.pedido} en Iluzes (${r.producto}). Con este link lo veo y lo edito, es solo para mí: ${location.href}`;
   return `<section class="bloque"><h2>No pierdas tu pedido</h2>
   <p>${recordado ? 'Si te sales, lo encuentras en <a href="/mis-pedidos">Mis pedidos</a>, en este mismo dispositivo. ' : ""}Para abrirlo desde cualquier otro, guarda este link. Es secreto: no se lo envíes a quien recibirá el regalo.</p>
   <div><a class="boton claro" target="_blank" rel="noopener" href="${escapar(whatsapp(texto, r.contacto))}">Guardar en mi WhatsApp</a></div>

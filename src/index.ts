@@ -41,25 +41,25 @@ const pantalla = (archivo: string) => async (c: Context<{ Bindings: Env }>) => {
 app.get("/", async (c) => {
   const { origin } = new URL(c.req.url);
   return conTarjeta(c, await pantalla("/")(c), {
-    titulo: "Ilusia: regalos digitales personalizados en Perú", nombre: "Ilusia: un regalo que se abre con un link",
+    titulo: "Iluzes: regalos digitales personalizados en Perú", nombre: "Iluzes: un regalo que se abre con un link",
     descripcion: "Regala una página web hecha para esa persona: invitaciones, cartas y sorpresas con su nombre, sus fotos y tus palabras. Se envía por WhatsApp.",
     datos: { "@graph": [
-      { "@type": "Organization", "@id": `${origin}/#ilusia`, name: "Ilusia", url: `${origin}/`, logo: `${origin}/img/icono-180.png` },
-      { "@type": "WebSite", name: "Ilusia", url: `${origin}/`, inLanguage: "es-PE", publisher: { "@id": `${origin}/#ilusia` } },
+      { "@type": "Organization", "@id": `${origin}/#iluzes`, name: "Iluzes", url: `${origin}/`, logo: `${origin}/img/icono-180.png` },
+      { "@type": "WebSite", name: "Iluzes", url: `${origin}/`, inLanguage: "es-PE", publisher: { "@id": `${origin}/#iluzes` } },
     ] },
   });
 });
 app.get("/regalos", async (c) => conTarjeta(c, await pantalla("/regalos")(c), {
-  titulo: "Regalos digitales e invitaciones personalizadas · Ilusia",
+  titulo: "Regalos digitales e invitaciones personalizadas · Iluzes",
   descripcion: "Elige un regalo digital, ponle su nombre, sus fotos y tus palabras, y envíalo por WhatsApp con su propio link.",
 }));
 app.get("/reino", async (c) => conTarjeta(c, await pantalla("/reino")(c), {
-  titulo: "El Reino: regalos de caballeros y damas para tu pareja · Ilusia", nombre: "El Reino: amores de leyenda",
+  titulo: "El Reino: regalos de caballeros y damas para tu pareja · Iluzes", nombre: "El Reino: amores de leyenda",
   descripcion: "Regalos digitales medievales para cada momento de su historia: un aniversario, un perdón, una propuesta o la distancia.",
   imagen: "/img/compartir-reino.jpg",
 }));
 app.get("/vip", async (c) => conTarjeta(c, await pantalla("/vip")(c), {
-  titulo: "Servicio VIP: una página web hecha solo para esa persona · Ilusia", nombre: "Una página que nadie más tendrá",
+  titulo: "Servicio VIP: una página web hecha solo para esa persona · Iluzes", nombre: "Una página que nadie más tendrá",
   descripcion: "Cuéntanos tu idea y la diseñamos desde cero: un regalo digital o una invitación única, con su propio link.",
 }));
 app.get("/p/:slug", async (c) => {
@@ -69,7 +69,7 @@ app.get("/p/:slug", async (c) => {
   const { origin, pathname } = new URL(c.req.url);
   const descripcion = p.descripcion || `${p.nombre}: personalízalo con tus datos y envíalo por WhatsApp con su propio link.`;
   return conTarjeta(c, r, {
-    titulo: `${p.nombre} · Ilusia`, nombre: p.nombre, descripcion, imagen: p.portada,
+    titulo: `${p.nombre} · Iluzes`, nombre: p.nombre, descripcion, imagen: p.portada,
     datos: {
       "@type": "Product", name: p.nombre, description: descripcion, image: origin + p.portada,
       offers: { "@type": "Offer", url: origin + pathname, price: (p.precio / 100).toFixed(2), priceCurrency: "PEN", availability: "https://schema.org/InStock" },
