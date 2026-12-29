@@ -9,7 +9,7 @@ Las pantallas están en `public/`: HTML, CSS y JavaScript sin compilar.
 | `/reino`, `/reino?momento=X` | `reino.html` | El Reino: la tienda medieval, con ocho momentos para parejas |
 | `/vip` | `vip.html` | Servicio VIP: páginas hechas desde cero. El formulario arma el mensaje y lo abre en WhatsApp; no guarda nada |
 | `/p/:slug` | `producto.html` | Detalle y demo |
-| `/crear/:slug` | `crear.html` | Personalizar con vista en vivo y enviar el pedido |
+| `/crear/:slug` | `crear.html` | Personalizar con vista en vivo y continuar al pago |
 | `/editar/:codigo#clave` | `editar.html` | Estado del pedido, pago, link para compartir y cambios |
 | `/mis-pedidos` | `mis-pedidos.html` | Los pedidos hechos en ese dispositivo, sin usuarios ni contraseña. Se guardan en el navegador (`mis-pedidos.js`) |
 | `/libro-de-reclamaciones` | `libro-de-reclamaciones.html` | Registrar un reclamo o una queja y guardar la hoja en PDF |
