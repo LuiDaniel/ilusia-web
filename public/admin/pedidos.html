@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pedidos · Iluzes</title>
+  <title>Pedidos · Diluzes</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/icono-180.png">
@@ -14,8 +14,9 @@
 <body class="gestion">
   <script src="/js/piezas.js"></script>
   <header class="barra vidrio" id="barra">
-    <a class="logo" href="/admin/productos"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Iluzes</a>
+    <a class="logo" href="/admin/resumen"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Diluzes</a>
     <nav aria-label="Panel">
+      <a href="/admin/resumen"><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg><span>Resumen</span></a>
       <a href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
       <a href="/admin/pedidos" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
       <i class="luz" aria-hidden="true"></i>
@@ -27,7 +28,7 @@
   </header>
 
   <main class="ancho">
-    <div class="titulo"><div><h1>Pedidos</h1><p class="suave" id="cuantos" role="status"></p></div><div class="botones"><a class="boton claro" href="/admin/avisos"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg>Avisos</a><a class="boton claro" href="/admin/reclamos"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones<b class="cuenta" id="por-responder" hidden></b></a></div></div>
+    <div class="titulo"><div><h1>Pedidos</h1><p class="suave" id="cuantos" role="status"></p></div><div class="botones"><a class="boton claro" href="/admin/avisos"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg>Avisos</a><a class="boton claro" href="/admin/yape"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg>QR de Yape</a><a class="boton claro" href="/admin/reclamos"><svg class="ico" aria-hidden="true"><use href="#i-libro"/></svg>Libro de Reclamaciones<b class="cuenta" id="por-responder" hidden></b></a></div></div>
     <div class="herramientas">
       <div class="filtros vidrio" id="filtros" role="group" aria-label="Estado"><button type="button" value="" aria-pressed="true">Todos</button><button type="button" value="pendiente" aria-pressed="false">Pendientes</button><button type="button" value="pagado" aria-pressed="false">Pagados</button><button type="button" value="rechazado" aria-pressed="false">Rechazados</button><button type="button" value="cancelado" aria-pressed="false">Cancelados</button></div>
       <div class="buscador"><svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg><label class="oculto" for="buscar">Buscar</label><input id="buscar" type="search" placeholder="Código, cliente o teléfono"></div>

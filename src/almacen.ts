@@ -6,6 +6,8 @@ type Contenido = ArrayBuffer | Blob | ReadableStream;
 /** `tramo` es null si se pidió una parte que no existe; ahí `cuerpo` también lo es. */
 export type Leido = { tam: number; etag: string; tramo: Tramo | null | undefined; cuerpo: ReadableStream | ArrayBuffer | null };
 
+export type Listado = { clave: string; subido: number; tam: number };
+
 export interface Almacen {
   /** Tamaño real, o null si el archivo no existe. */
   tam(clave: string): Promise<number | null>;
@@ -13,7 +15,7 @@ export interface Almacen {
   leer(clave: string, elegir?: (tam: number) => Tramo | null | undefined): Promise<Leido | null>;
   guardar(clave: string, contenido: Contenido): Promise<void>;
   borrar(claves: string[]): Promise<void>;
-  listar(prefijo: string): Promise<{ clave: string; subido: number }[]>;
+  listar(prefijo: string): Promise<Listado[]>;
 }
 
 const enR2 = (r2: R2Bucket): Almacen => ({
@@ -30,11 +32,11 @@ const enR2 = (r2: R2Bucket): Almacen => ({
     for (let i = 0; i < claves.length; i += 1000) await r2.delete(claves.slice(i, i + 1000));
   },
   async listar(prefix) {
-    const todos: { clave: string; subido: number }[] = [];
+    const todos: Listado[] = [];
     let cursor: string | undefined;
     do {
       const lote = await r2.list({ prefix, ...(cursor ? { cursor } : {}) });
-      todos.push(...lote.objects.map((o) => ({ clave: o.key, subido: o.uploaded.getTime() })));
+      todos.push(...lote.objects.map((o) => ({ clave: o.key, subido: o.uploaded.getTime(), tam: o.size })));
       cursor = lote.truncated ? lote.cursor : undefined;
     } while (cursor);
     return todos;
@@ -70,11 +72,11 @@ const enKV = (kv: KVNamespace): Almacen => ({
   },
   borrar: async (claves) => { await Promise.all(claves.map((c) => kv.delete(c))); },
   async listar(prefix) {
-    const todos: { clave: string; subido: number }[] = [];
+    const todos: Listado[] = [];
     let cursor: string | undefined;
     do {
       const lote = await kv.list<Ficha>({ prefix, ...(cursor ? { cursor } : {}) });
-      todos.push(...lote.keys.map((k) => ({ clave: k.name, subido: k.metadata?.subido ?? 0 })));
+      todos.push(...lote.keys.map((k) => ({ clave: k.name, subido: k.metadata?.subido ?? 0, tam: k.metadata?.tam ?? 0 })));
       cursor = lote.list_complete ? undefined : lote.cursor;
     } while (cursor);
     return todos;

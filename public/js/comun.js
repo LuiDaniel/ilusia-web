@@ -4,8 +4,9 @@ export const $ = (id) => document.getElementById(id);
 export const escapar = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const parteDeRuta = (n) => decodeURIComponent(location.pathname.split("/").filter(Boolean)[n] ?? "");
 
-export const precio = (centavos) => centavos == null ? "Sin precio"
-  : `${NEGOCIO.moneda} ${(centavos / 100).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`.trim();
+export const dinero = (centavos) =>
+  `${NEGOCIO.moneda} ${(centavos / 100).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`.trim();
+export const precio = (centavos) => centavos == null ? "Sin precio" : centavos === 0 ? "Gratis" : dinero(centavos);
 export const fecha = (iso, conHora = false) => new Date(iso).toLocaleString("es",
   { day: "numeric", month: "short", year: "numeric", ...(conHora ? { hour: "2-digit", minute: "2-digit" } : {}) });
 export const whatsapp = (texto, numero = "") => `https://wa.me/${numero.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;

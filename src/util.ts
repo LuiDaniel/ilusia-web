@@ -10,6 +10,9 @@ export function validar<T extends z.ZodType>(esquema: T, datos: unknown): z.outp
 export const leerJson = (peticion: { json(): Promise<unknown> }) =>
   peticion.json().catch(() => { throw new ErrorPanel(400, "datos", "La petición no es un JSON válido."); });
 
+/** AAAA-MM-DD en hora de Perú (UTC-5, sin cambio de hora). `menos` cuenta días hacia atrás. */
+export const diaEnPeru = (menos = 0) => new Date(Date.now() - (5 + 24 * menos) * 3600 * 1000).toISOString().slice(0, 10);
+
 export const sinTildes = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export const aSlug = (t: string, largo: number) =>

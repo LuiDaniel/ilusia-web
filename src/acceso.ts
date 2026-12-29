@@ -34,7 +34,7 @@ async function crearSesion(c: Context<App>) {
   setCookie(c, COOKIE, `${vence}.${texto}`, { path: "/", httpOnly: true, secure: true, sameSite: "Strict", maxAge: DURACION });
 }
 
-async function haySesion(c: Context<App>) {
+export async function haySesion(c: Context<App>) {
   const [vence, firma] = (getCookie(c, COOKIE) ?? "").split(".");
   if (!vence || !firma || !/^\d+$/.test(vence) || Number(vence) * 1000 < Date.now()) return false;
   try {

@@ -4,8 +4,10 @@ import { escapar } from "./plantilla";
 import { enVentaParaMapa } from "./tienda";
 
 type Contexto = Context<{ Bindings: Env }>;
+/** La única dirección que se le da a Google: la tienda también abre con www y en workers.dev, y no deben competir. */
+export const OFICIAL = "https://diluzes.com";
 /** Mide 1200 × 630. Si cambia el dibujo, conviene cambiar el nombre: WhatsApp recuerda la anterior. */
-const IMAGEN = "/img/compartir-iluzes.jpg";
+const IMAGEN = "/img/compartir-diluzes.jpg";
 const CON_MEDIDAS = { "og:image:type": "image/jpeg", "og:image:width": "1200", "og:image:height": "630" };
 
 const etiqueta = (nombre: string, valor: string) =>
@@ -16,10 +18,10 @@ export type Tarjeta = { titulo: string; nombre?: string; descripcion: string; im
 /** Completa el <head> de una página pública. Las direcciones van completas porque así las piden. */
 export function conTarjeta(c: Contexto, r: Response, t: Tarjeta) {
   const { origin, pathname } = new URL(c.req.url);
-  const direccion = origin + pathname; // sin "?categoria=": para Google es una sola página
+  const direccion = OFICIAL + pathname; // sin "?categoria=": para Google es una sola página
   const metas = {
     description: t.descripcion,
-    "og:type": "website", "og:site_name": "Iluzes", "og:locale": "es_PE", "og:url": direccion,
+    "og:type": "website", "og:site_name": "Diluzes", "og:locale": "es_PE", "og:url": direccion,
     "og:title": t.nombre ?? t.titulo, "og:description": t.descripcion,
     "og:image": new URL(t.imagen ?? IMAGEN, origin).href, ...(t.imagen ? {} : CON_MEDIDAS), "og:image:alt": t.nombre ?? t.titulo,
     "twitter:card": "summary_large_image",
@@ -35,7 +37,7 @@ export function conTarjeta(c: Contexto, r: Response, t: Tarjeta) {
     .transform(r);
 }
 
-/** El link de un regalo: si su HTML no trae imagen para compartir, lleva la de Iluzes. */
+/** El link de un regalo: si su HTML no trae imagen para compartir, lleva la de Diluzes. */
 export function conImagen(c: Contexto, r: Response, carpeta: string) {
   const { origin } = new URL(c.req.url);
   let tiene = false;
@@ -62,14 +64,13 @@ export function conImagen(c: Contexto, r: Response, carpeta: string) {
 export const buscadores = new Hono<{ Bindings: Env }>();
 
 // Lo privado no se nombra aquí: lleva "noindex", y Google solo puede leerlo si se le deja entrar.
-buscadores.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\n\nSitemap: ${new URL("/sitemap.xml", c.req.url).href}\n`));
+buscadores.get("/robots.txt", (c) => c.text(`User-agent: *\nAllow: /\n\nSitemap: ${OFICIAL}/sitemap.xml\n`));
 
 buscadores.get("/sitemap.xml", async (c) => {
-  const { origin } = new URL(c.req.url);
   const paginas = [
     { ruta: "/" }, { ruta: "/regalos" }, { ruta: "/reino" }, { ruta: "/vip" },
     ...(await enVentaParaMapa(c.env)).map((p) => ({ ruta: `/p/${encodeURIComponent(p.slug)}`, fecha: p.actualizado_en.slice(0, 10) })),
   ] as { ruta: string; fecha?: string }[];
-  const urls = paginas.map((p) => `<url><loc>${escapar(origin + p.ruta)}</loc>${p.fecha ? `<lastmod>${p.fecha}</lastmod>` : ""}</url>`);
+  const urls = paginas.map((p) => `<url><loc>${escapar(OFICIAL + p.ruta)}</loc>${p.fecha ? `<lastmod>${p.fecha}</lastmod>` : ""}</url>`);
   return c.body(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`, 200, { "Content-Type": "application/xml; charset=utf-8" });
 });

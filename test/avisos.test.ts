@@ -140,7 +140,7 @@ it("conecta Telegram solo con el chat que trae el código del panel", async () =
   let chats: object[] = [], envio = 200;
   responder = ({ pathname }) => {
     expect(pathname).toMatch(/^\/botbot-solo-para-pruebas\//);
-    return pathname.endsWith("/getMe") ? Response.json({ ok: true, result: { username: "iluzes_bot" } })
+    return pathname.endsWith("/getMe") ? Response.json({ ok: true, result: { username: "diluzes_bot" } })
       : pathname.endsWith("/getUpdates") ? Response.json({ ok: true, result: chats }) : Response.json({ ok: envio === 200 }, { status: envio });
   };
   const mensaje = (id: number, text: string, type = "private") => ({ update_id: id, message: { text, chat: { id, type } } });
@@ -149,7 +149,7 @@ it("conecta Telegram solo con el chat que trae el código del panel", async () =
   expect((await api("POST", "avisos/telegram/conectar")).estado).toBe(409); // aún no hay código
 
   const { url } = (await api("POST", "avisos/telegram/enlace")).datos;
-  const codigo = url.match(/^https:\/\/t\.me\/iluzes_bot\?start=(\w{24})$/)[1];
+  const codigo = url.match(/^https:\/\/t\.me\/diluzes_bot\?start=(\w{24})$/)[1];
   chats = [mensaje(5, "/start"), mensaje(6, "/start otro"), mensaje(-8, `/start ${codigo}`, "group")];
   expect((await api("POST", "avisos/telegram/conectar")).datos.error.codigo).toBe("sin_mensaje");
   chats.push(mensaje(9, `/start ${codigo}`));

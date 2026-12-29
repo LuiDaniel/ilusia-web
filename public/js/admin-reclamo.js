@@ -11,7 +11,7 @@ const enlace = (clase, url, texto) => `<a class="boton ${clase}" href="${escapar
 function pintar(nuevo) {
   r = nuevo;
   $("titulo").textContent = `Hoja ${r.numero}`;
-  document.title = `Hoja ${r.numero} · Iluzes`;
+  document.title = `Hoja ${r.numero} · Diluzes`;
   $("estado").textContent = r.respondido_en ? "Respondido" : "Por responder";
   $("estado").className = `estado ${r.respondido_en ? "pagado" : "pendiente"}`;
   $("hoja").innerHTML = pintarHoja(r);
@@ -23,7 +23,7 @@ function pintar(nuevo) {
     $("plazo").textContent = `Tienes hasta el ${soloFecha(r.responder_hasta)}. Son 15 días hábiles y la ley no permite pasarse.`;
     return;
   }
-  const mensaje = `Hola ${r.nombre}:\n\nRespondemos a tu ${r.tipo} N.º ${r.numero}.\n\n${r.respuesta}\n\nIluzes`;
+  const mensaje = `Hola ${r.nombre}:\n\nRespondemos a tu ${r.tipo} N.º ${r.numero}.\n\n${r.respuesta}\n\nDiluzes`;
   $("botones-respuesta").innerHTML = enlace("", correo(`Respuesta a tu ${r.tipo} ${r.numero}`, mensaje), `${icono("sobre")}Enviar por correo`)
     + enlace("claro", whatsapp(mensaje, r.telefono), `${icono("mensaje")}Avisar por WhatsApp`)
     + `<button class="boton claro" type="button" data-copiar="${escapar(mensaje)}">Copiar respuesta</button>`;

@@ -1,6 +1,6 @@
 {
-  "name": "Panel de Iluzes",
-  "short_name": "Mi Iluzes",
+  "name": "Panel de Diluzes",
+  "short_name": "Mi Diluzes",
   "lang": "es",
   "start_url": "/admin/pedidos",
   "scope": "/admin/",

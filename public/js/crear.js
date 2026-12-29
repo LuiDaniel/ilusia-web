@@ -30,10 +30,14 @@ const alCambiar = () => { tocado = true; clearTimeout(espera); espera = setTimeo
 
 try {
   const p = await api("GET", `/tienda/productos/${slug}`);
-  document.title = `Personalizar ${p.nombre} · Iluzes`;
+  document.title = `Personalizar ${p.nombre} · Diluzes`;
   $("producto").textContent = `${p.nombre}, ${precio(p.precio)}`;
   $("resumen-barra").textContent = p.nombre;
   $("volver").href = `/p/${slug}`;
+  if (p.precio === 0) {
+    $("enviar").innerHTML = `${icono("regalo")}Crear mi regalo gratis`;
+    $("nota-pago").textContent = "No te pediremos ningún pago. En el siguiente paso recibes el link para compartir, y después aún puedes corregir tu regalo.";
+  }
   formulario = crearFormulario($("campos"), p.campos, {}, alCambiar);
   vista.orientar(p.orientacion);
   $("contenido").hidden = false;

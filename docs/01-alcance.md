@@ -2,7 +2,7 @@
 
 ## Panel de productos
 
-Un panel privado donde el administrador agrega y gestiona sus propios productos sin tocar el código de Iluzes.
+Un panel privado donde el administrador agrega y gestiona sus propios productos sin tocar el código de Diluzes.
 
 **Incluye**
 
@@ -41,6 +41,8 @@ Ninguna bloquea el diseño del panel.
 | Moneda de los precios: soles (S/), decidida el 26/12/2026 | Hecho |
 | Marca: caja con corazón en morado y coral, decidida el 26/12/2026 | Hecho |
 | Duración de una página vendida (puesta en 12 meses; se cambia en `wrangler.jsonc`) | Fase 5 |
-| Yape y Plin: se coordinan por WhatsApp y se confirman a mano, decidido el 28/12/2026 | Hecho |
+| Yape y Plin: el cliente paga con el QR que se sube en el panel, envía la captura por WhatsApp y se confirma a mano. Solo se muestra el QR, decidido el 29/12/2026 | Hecho |
+| Regalos gratis (precio 0): su link se activa sin pedir pago | Hecho |
+| Resumen del panel: ventas, visitas, productos y espacio usado | Hecho |
 | Tarjetas y otros países: Mercado Pago, decidido el 28/12/2026 | Falta la cuenta y sus claves |
 | Dominio propio | Antes de la primera venta |

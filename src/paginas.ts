@@ -9,6 +9,8 @@ import { contarEnvio } from "./limite";
 import { abrirCobro, aceptaTarjeta, revisarCobro } from "./pagos";
 import { leerJson, sha256, validar } from "./util";
 import { leerVersion, mostrarVersion } from "./versiones";
+import { contarRegalo } from "./visitas";
+import { qrDeYape } from "./yape";
 
 export type Pagina = {
   id: string; codigo: string; pedido_id: string; producto_id: string; version: number; datos: string;
@@ -32,7 +34,7 @@ export async function mostrarPagina(env: Env, p: Pagina, marcaDeAgua = false) {
 /* ---------- Lo que ve la persona que recibe el regalo ---------- */
 
 const aviso = (titulo: string, texto: string, estado: number) => new Response(
-  `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} · Iluzes</title><link rel="icon" href="/img/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tienda.css"></head>`
+  `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} · Diluzes</title><link rel="icon" href="/img/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/tienda.css"></head>`
   + `<body><main class="ancho perdida"><h1>${titulo}</h1><p class="suave">${texto}</p></main></body></html>`,
   { status: estado, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
@@ -42,6 +44,7 @@ publico.get("/r/:codigo", async (c) => {
   const p = await c.env.DB.prepare("SELECT * FROM paginas WHERE codigo = ?").bind(c.req.param("codigo")).first<Pagina>();
   if (!p || p.estado !== "activa") return aviso("No encontramos esta página", "Revisa que el link esté completo o pídeselo de nuevo a quien te lo envió.", 404);
   if (vencida(p)) return aviso("Esta página ya venció", "Quien te la envió puede escribirnos para renovarla.", 410);
+  contarRegalo(c, p.producto_id);
   return conImagen(c, await mostrarPagina(c.env, p), `/archivos/${p.producto_id}/v${p.version}/`);
 });
 
@@ -78,10 +81,11 @@ editar.get("/:codigo", async (c) => {
     if (orden) cobro = await revisarCobro(c.env, orden).catch((e) => { console.error(e); return ""; });
     if (orden) p = await conClave(c.env, p.codigo, autorizacion);
   }
-  const [v, orientacion, tarjeta, pedido] = await Promise.all([
+  const [v, orientacion, tarjeta, yape, pedido] = await Promise.all([
     leerVersion(c.env, p.producto_id, p.version),
     orientacionDe(c.env, p.producto_id),
     aceptaTarjeta(c.env, p.producto_id),
+    qrDeYape(c.env),
     c.env.DB.prepare("SELECT codigo, producto_nombre, precio, estado, contacto FROM pedidos WHERE id = ?").bind(p.pedido_id)
       .first<{ codigo: string; producto_nombre: string; precio: number; estado: string; contacto: string }>(),
   ]);
@@ -89,6 +93,7 @@ editar.get("/:codigo", async (c) => {
   return c.json({
     pedido: pedido.codigo, producto: pedido.producto_nombre, precio: pedido.precio, estado: pedido.estado,
     tarjeta, cobro, // si puede pagar con tarjeta y cómo va el pago que abrió: "", "revision" o "fallo"
+    yape, // la imagen del QR, o null si todavía no se subió: ahí el pago se coordina por WhatsApp
     contacto: pedido.contacto, // para que el cliente se envíe su link a su propio WhatsApp
     link: p.estado === "activa" ? `${new URL(c.req.url).origin}/r/${p.codigo}` : null,
     vence_en: p.vence_en, orientacion, campos: paraCliente(v.campos), datos: valoresParaMostrar(v, p.id, JSON.parse(p.datos)),

@@ -1,4 +1,4 @@
-import { escapar, fecha, precio } from "./comun.js";
+import { dinero, escapar, fecha } from "./comun.js";
 import { NEGOCIO } from "./config.js";
 
 const mayuscula = (t) => t[0].toUpperCase() + t.slice(1);
@@ -8,10 +8,10 @@ export const soloFecha = (dia) => fecha(`${dia}T12:00:00`);
 /** La hoja completa, por partes. Sirve para verla, imprimirla y enviarla como texto. */
 function partes(r) {
   return [
-    ["Proveedor", [["Nombre", NEGOCIO.titular], ["RUC", NEGOCIO.ruc], ["Dirección", NEGOCIO.direccion], ["Tienda", `Iluzes, ${location.host}`]]],
+    ["Proveedor", [["Nombre", NEGOCIO.titular], ["RUC", NEGOCIO.ruc], ["Dirección", NEGOCIO.direccion], ["Tienda", `Diluzes, ${location.host}`]]],
     ["1. Consumidor", [["Nombre", r.nombre], ["Documento", `${r.documento_tipo} ${r.documento}`], ["Domicilio", r.domicilio], ["Teléfono", r.telefono], ["Correo", r.correo],
       ...(r.menor ? [["Madre, padre o apoderado", r.apoderado_nombre], ["Su domicilio", r.apoderado_domicilio], ["Su teléfono", r.apoderado_telefono], ["Su correo", r.apoderado_correo]] : [])]],
-    ["2. Lo que contrató", [["Tipo", mayuscula(r.bien)], ["Código de pedido", r.pedido], ["Monto reclamado", r.monto && precio(Math.round(Number(r.monto) * 100))], ["Descripción", r.descripcion]]],
+    ["2. Lo que contrató", [["Tipo", mayuscula(r.bien)], ["Código de pedido", r.pedido], ["Monto reclamado", r.monto && dinero(Math.round(Number(r.monto) * 100))], ["Descripción", r.descripcion]]],
     [`3. Detalle ${r.tipo === "queja" ? "de la queja" : "del reclamo"}`, [["Tipo", mayuscula(r.tipo)], ["Qué pasó", r.detalle], ["Qué pide", r.solicitud], ["Conformidad", "El consumidor confirmó en la página que los datos de esta hoja son correctos."]]],
     ["4. Respuesta del proveedor", r.respondido_en ? [["Fecha", fecha(r.respondido_en)], ["Respuesta", r.respuesta]] : [["Estado", `Pendiente. Se responderá a más tardar el ${soloFecha(r.responder_hasta)}.`]]],
   ].map(([titulo, datos]) => [titulo, datos.filter(([, v]) => v)]);

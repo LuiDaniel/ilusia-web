@@ -78,6 +78,19 @@ Con contraseña, bajo `/api/admin/avisos`. El envío está en `src/avisos.ts`.
 | `POST /telegram/conectar` | Busca ese código en los mensajes del bot y guarda el chat. `/telegram/quitar` lo borra |
 | `POST /prueba` | Envía un aviso a todos y dice cuántos llegaron |
 
+## Resumen, QR de Yape y visitas
+
+| Petición | Qué hace |
+|---|---|
+| `GET /resumen?dias=30` | Todo lo del resumen. `dias`: 7, 30, 90, 365 o 0 (todo). Los montos van en centavos |
+| `GET /resumen/espacio` | Lo que ocupan los archivos y la base. Va aparte porque recorre todos los archivos |
+| `GET /yape` | `{ "qr": "/yape/….jpg" }`, o `null` si no se subió |
+| `PUT /yape` | El cuerpo es la imagen: JPG, PNG o WebP, hasta 2 MB. Reemplaza la anterior |
+| `DELETE /yape` | Quita el QR |
+| `POST /api/visita` `{ "ruta": "/p/x", "de": "www.google.com", "campana": "" }` | Pública. La envía cada página al abrirse (`piezas.js`). Responde 204, cuente o no |
+
+La tabla `visitas` guarda solo totales por día (`src/visitas.ts`): página, producto, de dónde llegó, región y tipo de equipo. No guarda IP ni usa cookies. `LIMITE_VISITAS`, en `wrangler.jsonc`, frena a quien envíe más de 60 por minuto.
+
 ## Errores
 
 ```json

@@ -12,7 +12,7 @@
   const FROM = C.deParte;
   const START_SCENE = Math.max(0, Math.min(6, parseInt(qs.get('escena') || '0', 10) || 0));
 
-  // Iluzes muestra la página aislada: sin esto, el navegador no deja usar imágenes ni audios en los efectos.
+  // Diluzes muestra la página aislada: sin esto, el navegador no deja usar imágenes ni audios en los efectos.
   const compartido = (m) => { if (location.protocol !== 'file:') m.crossOrigin = 'anonymous'; return m; };
 
   const $ = (s) => document.querySelector(s);
@@ -2667,7 +2667,7 @@
     const end = new Date(d.getTime() + 3 * 3600e3);
     const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     const lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Iluzes//ES', 'BEGIN:VEVENT',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Diluzes//ES', 'BEGIN:VEVENT',
       `UID:cita-${Date.now()}@invitacion`, `DTSTAMP:${stamp}`,
       `DTSTART:${fmt(d)}`, `DTEND:${fmt(end)}`,
       `SUMMARY:🎬 ${icsEsc(C.pelicula)}`,

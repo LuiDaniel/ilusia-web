@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR de Yape · Diluzes</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/admin/resumen"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Diluzes</a>
+    <nav aria-label="Panel">
+      <a href="/admin/resumen"><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg><span>Resumen</span></a>
+      <a href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
+      <a href="/admin/pedidos" aria-current="true"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <div class="lado">
+      <a href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg><span>Ver tienda</span></a>
+      <button type="button" id="salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <a class="volver" href="/admin/pedidos"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg>Pedidos</a>
+    <div class="titulo"><div><h1>QR de Yape</h1><p class="suave">Tu cliente lo ve al terminar su pedido, junto al total que debe pagar.</p></div></div>
+    <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div class="bloque qr-panel" id="contenido" hidden>
+      <div class="subir-portada subir-qr"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><span>Subir tu QR</span><small>JPG, PNG o WebP</small>
+        <img id="qr" alt="Tu QR de Yape" hidden><span class="cambiar" id="cambiar" hidden><svg class="ico" aria-hidden="true"><use href="#i-subir"/></svg>Cambiar</span>
+        <input type="file" id="archivo" accept="image/jpeg,image/png,image/webp" aria-label="Subir la imagen de tu QR de Yape"></div>
+      <div class="pila">
+        <div><div class="con-estado"><h2 id="titulo-estado"></h2><span class="estado" id="estado"></span></div><p class="suave" id="texto"></p></div>
+        <ol class="pasos-qr"><li>Abre Yape en tu celular y entra a <b>tu QR</b>.</li><li>Guarda la imagen o haz una captura, y recórtala para que se vea solo el QR.</li><li>Súbela aquí. Después, escanéala con otro celular para comprobar que sale tu nombre.</li></ol>
+        <p class="suave chico">Tu número no aparece en la página. Lo único que se muestra es esta imagen.</p>
+        <div class="botones"><button class="boton peligro" type="button" id="quitar" hidden>Quitar QR</button></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/js/admin-yape.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumen · Diluzes</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="stylesheet" href="/css/tienda.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="expect" href="#barra" blocking="render">
+</head>
+<body class="gestion">
+  <script src="/js/piezas.js"></script>
+  <header class="barra vidrio" id="barra">
+    <a class="logo" href="/admin/resumen"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Diluzes</a>
+    <nav aria-label="Panel">
+      <a href="/admin/resumen" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg><span>Resumen</span></a>
+      <a href="/admin/productos"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
+      <a href="/admin/pedidos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
+      <i class="luz" aria-hidden="true"></i>
+    </nav>
+    <div class="lado">
+      <a href="/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tienda"/></svg><span>Ver tienda</span></a>
+      <button type="button" id="salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+    </div>
+  </header>
+
+  <main class="ancho resumen">
+    <div class="titulo"><div><h1>Resumen</h1><p class="suave" id="hoy" role="status">Cargando…</p></div></div>
+    <div class="alerta" id="alerta" role="alert" hidden></div>
+    <div id="contenido" hidden>
+      <ul class="por-hacer" id="por-hacer" aria-label="Por hacer" hidden></ul>
+      <div class="herramientas">
+        <div class="filtros vidrio" id="periodos" role="group" aria-label="Fechas"><button type="button" value="7">7 días</button><button type="button" value="30">30 días</button><button type="button" value="90">90 días</button><button type="button" value="365">12 meses</button><button type="button" value="0">Todo</button></div>
+      </div>
+
+      <div class="tablero" id="tablero">
+        <section class="bloque doble"><div><h2>Ingresos</h2><p class="cifra-grande" id="ingresos"></p><p class="suave" id="ingresos-antes"></p></div><div id="grafico-ingresos"></div></section>
+        <div class="cifras" id="cifras"></div>
+        <section class="bloque doble"><div><h2>Visitas a tu tienda</h2><p class="cifra" id="visitas"></p><p class="suave" id="visitas-antes"></p></div><div id="grafico-visitas"></div></section>
+        <section class="bloque"><div><h2>De mirar a comprar</h2><p class="suave chico" id="embudo-nota"></p></div><ul class="lista-barras" id="embudo"></ul></section>
+        <details class="bloque entero" id="numeros"><summary><h2>Ver los números por fecha</h2><svg class="ico" aria-hidden="true"><use href="#i-abrir"/></svg></summary><div class="desliza" id="tabla-fechas" tabindex="0" role="region" aria-label="Números por fecha"></div></details>
+        <section class="bloque"><h2>Cómo te pagaron</h2><ul class="lista-barras" id="pagos"></ul><p class="suave chico">Es lo que pagó el cliente, antes de la comisión de Mercado Pago.</p></section>
+        <section class="bloque"><h2>En qué quedaron los pedidos</h2><ul class="lista-barras" id="estados"></ul></section>
+        <section class="bloque"><h2>Desde dónde llegan</h2><ul class="lista-barras" id="origenes"></ul></section>
+        <section class="bloque"><h2>Qué páginas ven</h2><ul class="lista-barras" id="paginas"></ul></section>
+        <section class="bloque"><h2>De qué lugar son</h2><ul class="lista-barras" id="lugares"></ul></section>
+        <section class="bloque"><h2>Con qué entran</h2><ul class="lista-barras" id="equipos"></ul></section>
+        <section class="bloque entero"><h2>Tus productos</h2><div id="productos"></div></section>
+      </div>
+
+      <div class="titulo aparte"><div><h2>Ahora mismo</h2><p class="suave">Esta parte no cambia con las fechas de arriba.</p></div></div>
+      <div class="tablero">
+        <section class="bloque doble" id="espacio" aria-busy="true"><h2>Espacio en Cloudflare</h2><p class="suave">Midiendo tus archivos…</p></section>
+        <section class="bloque"><h2>Tu tienda</h2><dl class="pares" id="tienda"></dl></section>
+        <section class="bloque entero"><div class="con-estado separado"><h2>Últimos pedidos</h2><a href="/admin/pedidos">Ver todos</a></div><div id="recientes"></div></section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/js/admin-resumen.js"></script>
+</body>
+</html>

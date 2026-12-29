@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Producto · Iluzes</title>
+  <title>Producto · Diluzes</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/icono-180.png">
@@ -14,8 +14,9 @@
 <body class="gestion">
   <script src="/js/piezas.js"></script>
   <header class="barra vidrio" id="barra">
-    <a class="logo" href="/admin/productos"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Iluzes</a>
+    <a class="logo" href="/admin/resumen"><svg class="emblema" aria-hidden="true"><use href="#i-logo"/></svg>Diluzes</a>
     <nav aria-label="Panel">
+      <a href="/admin/resumen"><svg class="ico" aria-hidden="true"><use href="#i-grafico"/></svg><span>Resumen</span></a>
       <a href="/admin/productos" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-regalo"/></svg><span>Productos</span></a>
       <a href="/admin/pedidos"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span>Pedidos</span><b class="globito" id="pendientes" hidden></b></a>
       <i class="luz" aria-hidden="true"></i>
@@ -52,7 +53,7 @@
               <input id="portada" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Portada: imagen vertical JPG, PNG o WebP, ideal 900 por 1200"></div>
             <div class="pila">
               <div class="campo"><label for="nombre">Nombre</label><input id="nombre" maxlength="60" autocomplete="off"></div>
-              <div class="campo"><label for="precio">Precio</label><input id="precio" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+              <div class="campo"><label for="precio">Precio</label><input id="precio" inputmode="decimal" autocomplete="off" placeholder="0.00"><p class="suave chico">Con 0 es un regalo gratis: su link se activa sin pedir pago.</p></div>
               <div class="campo"><label for="descripcion">Descripción</label><textarea id="descripcion" maxlength="300"></textarea></div>
             </div>
           </section>

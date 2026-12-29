@@ -5,6 +5,7 @@ import { paraCliente, validarDatos, valoresDeEjemplo } from "./campos";
 import { borrarArchivos, guardarArchivos, recibirDatos } from "./datos";
 import { noEncontrado } from "./errores";
 import { contarEnvio } from "./limite";
+import { confirmarPago } from "./pagos";
 import { aSlug, azar, leerJson, sha256, validar } from "./util";
 import { leerVersion, mostrarVersion, type Version } from "./versiones";
 
@@ -97,10 +98,15 @@ tienda.post("/productos/:slug/pedidos", async (c) => {
     await borrarArchivos(c.env, paginaId, nuevas.map((n) => n.nombre)).catch(() => {});
     throw e;
   }
-  avisarVenta(c.env, { titulo: `Nuevo pedido: ${soles(p.precio)}`, texto: `${p.nombre}, código ${pedido}. Falta el pago.`, ruta: `/admin/pedidos/${pedidoId}` });
+  // Un regalo gratis no espera ningún pago: su link se activa de una vez.
+  const gratis = p.precio === 0 && (await confirmarPago(c.env, pedidoId));
+  avisarVenta(c.env, {
+    titulo: gratis ? "Nuevo regalo gratis" : `Nuevo pedido: ${soles(p.precio)}`,
+    texto: `${p.nombre}, código ${pedido}. ${gratis ? "Su link ya está activo." : "Falta el pago."}`, ruta: `/admin/pedidos/${pedidoId}`,
+  });
   const { origin } = new URL(c.req.url);
   return c.json({
-    pedido, producto: p.nombre, precio: p.precio, estado: "pendiente", codigo, clave,
+    pedido, producto: p.nombre, precio: p.precio, estado: gratis ? "pagado" : "pendiente", codigo, clave,
     link_editar: `${origin}/editar/${codigo}#${clave}`,
   }, 201);
 });

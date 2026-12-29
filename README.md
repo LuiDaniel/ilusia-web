@@ -1,12 +1,12 @@
-# Iluzes
+# Diluzes
 
 Tienda de detalles digitales: páginas web personalizables (invitaciones, cartas, sorpresas) que el cliente compra y comparte con un link propio.
 
-**Estado:** publicada en https://ilusia.daetrym.workers.dev desde el 26/12/2026. Para subir cambios: `npm run publicar`.
+**Estado:** publicada desde el 26/12/2026. Su dirección es https://diluzes.com; la anterior, https://ilusia.daetrym.workers.dev, sigue encendida por los links ya enviados. Para subir cambios: `npm run publicar`.
 
 ## Idea central
 
-Iluzes es una sola aplicación, no una web por cliente.
+Diluzes es una sola aplicación, no una web por cliente.
 
 - **Producto:** una página HTML con espacios para personalizar. La sube el administrador desde el panel.
 - **Página vendida:** un producto más los datos de un cliente, con su propio link. Es un registro en la base de datos.

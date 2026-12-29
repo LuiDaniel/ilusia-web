@@ -14,7 +14,7 @@ let formulario;
 let cambiado = false;
 
 function guardarLink(r, recordado) {
-  const texto = `Mi pedido ${r.pedido} en Iluzes (${r.producto}). Con este link lo veo y lo edito, es solo para mí: ${location.href}`;
+  const texto = `Mi pedido ${r.pedido} en Diluzes (${r.producto}). Con este link lo veo y lo edito, es solo para mí: ${location.href}`;
   return `<section class="bloque"><h2>No pierdas tu pedido</h2>
   <p>${recordado ? 'Si te sales, lo encuentras en <a href="/mis-pedidos">Mis pedidos</a>, en este mismo dispositivo. ' : ""}Para abrirlo desde cualquier otro, guarda este link. Es secreto: no se lo envíes a quien recibirá el regalo.</p>
   <div><a class="boton claro" target="_blank" rel="noopener" href="${escapar(whatsapp(texto, r.contacto))}">Guardar en mi WhatsApp</a></div>
@@ -28,8 +28,21 @@ const conTarjeta = `<form class="medio" id="tarjeta" novalidate><h3>Con tarjeta<
   <div><button class="boton claro"><svg class="ico" aria-hidden="true"><use href="#i-pago"/></svg>Pagar con tarjeta</button></div>
   <p class="suave">Tu link se activa apenas se aprueba el pago.</p></form>`;
 
-/** Yape y Plin se coordinan por WhatsApp: ahí se le dice al cliente a dónde pagar. */
+/** Con el QR (se sube en el panel) el cliente paga de una vez. No se muestra ningún número de teléfono. */
+function conQr(r) {
+  const escribir = (texto) => escapar(whatsapp(`Hola, ${texto} mi pedido ${r.pedido} (${r.producto}). Total: ${precio(r.precio)}.`, NEGOCIO.whatsapp));
+  const externo = 'target="_blank" rel="noopener"';
+  return `<div class="medio">${r.tarjeta ? "<h3>Con Yape o Plin</h3>" : ""}
+    <div class="con-qr"><img src="${escapar(r.yape)}" alt="Código QR de Yape para pagar tu pedido">
+      <ol><li><b>Escanea el QR</b> con Yape o Plin.</li><li><b>Paga ${precio(r.precio)}.</b></li><li><b>Envíanos la captura</b> por WhatsApp para activar tu link.</li></ol></div>
+    <div class="botones">${NEGOCIO.whatsapp ? `<a class="boton" ${externo} href="${escribir("ya pagué con Yape o Plin")}">${icono("mensaje")}Ya pagué, enviar captura</a>` : ""}
+      <a class="boton claro" id="guardar-qr" download="qr-yape-diluzes.${r.yape.split(".").pop()}" href="${escapar(r.yape)}">${icono("bajar")}Guardar QR</a></div>
+    <p class="suave">¿Estás en el mismo celular? Guarda el QR y ábrelo desde tu app de pago. ${NEGOCIO.whatsapp ? `Si no te deja, <a ${externo} href="${escribir("necesito ayuda para pagar con Yape o Plin")}">escríbenos</a> y te ayudamos.` : ""}</p></div>`;
+}
+
+/** Sin QR, Yape y Plin se coordinan por WhatsApp: ahí se le dice al cliente a dónde pagar. */
 function conYape(r) {
+  if (r.yape) return conQr(r);
   if (!NEGOCIO.whatsapp) return "<p>Te escribiremos por WhatsApp para coordinar el pago.</p>";
   const mensaje = `Hola, quiero pagar con Yape o Plin mi pedido ${r.pedido} (${r.producto}). Total: ${precio(r.precio)}.`;
   return `<div class="medio">${r.tarjeta ? "<h3>Con Yape o Plin</h3>" : ""}<p>Escríbenos por WhatsApp y te decimos a dónde pagar. El mensaje ya lleva tu código.</p>
@@ -84,6 +97,18 @@ $("resumen").addEventListener("submit", (e) => {
     const { url } = await api("POST", `${ruta}/tarjeta`, { clave, json: { correo: $("correo").value } });
     location.assign(url);
   });
+});
+/** En iPhone, "descargar" lo manda a Archivos; compartirlo sí ofrece guardarlo en Fotos, donde lo buscan las apps de pago. */
+$("resumen").addEventListener("click", async (e) => {
+  const enlace = e.target.closest("#guardar-qr");
+  if (!enlace || !/iPhone|iPad/.test(navigator.userAgent) || !navigator.canShare) return;
+  e.preventDefault();
+  try {
+    const imagen = await (await fetch(enlace.href)).blob();
+    await navigator.share({ files: [new File([imagen], `qr-yape-diluzes.${imagen.type.split("/")[1]}`, { type: imagen.type })] });
+  } catch (error) {
+    if (error.name !== "AbortError") window.open(enlace.href, "_blank", "noopener"); // ahí se guarda manteniéndolo presionado
+  }
 });
 $("formulario").addEventListener("submit", (e) => {
   e.preventDefault();

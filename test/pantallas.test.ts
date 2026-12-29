@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { expect, it } from "vitest";
 import { CATEGORIAS } from "../public/js/categorias.js";
 import { MOMENTOS, conMomento, delReino, enMomento } from "../public/js/momentos.js";
+import { OFICIAL } from "../src/compartir";
 import { ORIGEN, pedir } from "./ayuda";
 
 const abrir = async (ruta: string) => {
@@ -19,7 +20,13 @@ it("cada dirección abre su pantalla", async () => {
     expect(r.estado).toBe(200);
     expect(r.texto).toContain(`/js/${script}.js"`);
   }
-  expect((await abrir("/admin")).destino).toBe("/admin/productos");
+  expect((await abrir("/admin")).destino).toBe("/admin/resumen");
+  // Estas se sirven directo. Todas las del panel llevan la misma barra.
+  for (const [ruta, script] of [["resumen", "admin-resumen"], ["yape", "admin-yape"], ["productos", "admin-productos"], ["pedidos", "admin-pedidos"], ["reclamos", "admin-reclamos"], ["avisos", "admin-avisos"], ["producto", "admin-producto"], ["pedido", "admin-pedido"], ["reclamo", "admin-reclamo"]]) {
+    const texto = await (await env.ASSETS.fetch(`${ORIGEN}/admin/${ruta}`)).text();
+    expect(texto, ruta).toContain(`/js/${script}.js"`);
+    for (const destino of ["resumen", "productos", "pedidos"]) expect(texto, ruta).toMatch(new RegExp(`<a href="/admin/${destino}"( aria-current="\\w+")?><svg`));
+  }
 });
 
 it("el inicio y el catálogo llevan imagen para compartir y el icono existe", async () => {
@@ -27,25 +34,25 @@ it("el inicio y el catálogo llevan imagen para compartir y el icono existe", as
     const r = await abrir(ruta!);
     expect(r.estado).toBe(200);
     expect(r.texto).toContain(`/js/${script}.js"`);
-    expect(r.texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-iluzes.jpg">`);
+    expect(r.texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-diluzes.jpg">`);
     expect(r.texto).toContain('<meta property="og:image:width" content="1200">');
-    expect(r.texto).toContain(`<link rel="canonical" href="${ORIGEN}${ruta}">`);
+    expect(r.texto).toContain(`<link rel="canonical" href="${OFICIAL}${ruta}">`);
     expect(r.texto.match(/<meta name="description"/g)).toHaveLength(1);
   }
-  for (const archivo of ["icono.svg", "icono-180.png", "compartir-iluzes.jpg"]) {
-    expect((await env.ASSETS.fetch(`${ORIGEN}/img/${archivo}`)).headers.get("Content-Type")).toMatch(/^image/);
+  for (const archivo of ["img/icono.svg", "img/icono-180.png", "img/icono-192.png", "img/compartir-diluzes.jpg", "favicon.ico"]) {
+    expect((await env.ASSETS.fetch(`${ORIGEN}/${archivo}`)).headers.get("Content-Type")).toMatch(/^image/);
   }
 });
 
 it("una categoría del catálogo cuenta como la misma página para Google", async () => {
-  expect((await abrir("/regalos?categoria=Amor")).texto).toContain(`<link rel="canonical" href="${ORIGEN}/regalos">`);
+  expect((await abrir("/regalos?categoria=Amor")).texto).toContain(`<link rel="canonical" href="${OFICIAL}/regalos">`);
 });
 
 it("robots.txt deja entrar a los buscadores y señala el mapa del sitio", async () => {
   const { estado, texto } = await abrir("/robots.txt");
   expect(estado).toBe(200);
   expect(texto).not.toContain("Disallow");
-  expect(texto).toContain(`Sitemap: ${ORIGEN}/sitemap.xml`);
+  expect(texto).toContain(`Sitemap: ${OFICIAL}/sitemap.xml`);
 });
 
 it("todas las páginas de la tienda llevan el link al Libro de Reclamaciones", async () => {
@@ -67,7 +74,7 @@ it("todas las páginas de la tienda llevan el link al Libro de Reclamaciones", a
 
 it("la tarjeta del servicio VIP está en el inicio y en el catálogo", async () => {
   for (const ruta of ["/", "/regalos"]) expect((await abrir(ruta)).texto, ruta).toContain('href="/vip"');
-  expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${ORIGEN}/vip</loc>`);
+  expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${OFICIAL}/vip</loc>`);
   expect(await (await env.ASSETS.fetch(`${ORIGEN}/condiciones`)).text()).toContain('id="vip"');
 });
 
@@ -91,8 +98,8 @@ it("El Reino abre su página, con su imagen al compartir y una escena por moment
   expect(estado).toBe(200);
   expect(texto).toContain('/js/mundo.js"');
   expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-reino.jpg">`);
-  expect(texto).toContain(`<link rel="canonical" href="${ORIGEN}/reino">`);
-  expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${ORIGEN}/reino</loc>`);
+  expect(texto).toContain(`<link rel="canonical" href="${OFICIAL}/reino">`);
+  expect((await abrir("/sitemap.xml")).texto).toContain(`<loc>${OFICIAL}/reino</loc>`);
   expect((await abrir("/")).texto.match(/href="\/reino"/g)).toHaveLength(2);
   for (const m of MOMENTOS) {
     for (const c of m.categorias) expect(CATEGORIAS, m.nombre).toContain(c);

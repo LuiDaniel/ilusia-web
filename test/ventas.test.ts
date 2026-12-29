@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { beforeAll, expect, it } from "vitest";
 import { almacen } from "../src/almacen";
+import { OFICIAL } from "../src/compartir";
 import { limpiar } from "../src/limpieza";
 import { entrar, formulario, ORIGEN, pagina, pedir, PNG } from "./ayuda";
 
@@ -55,10 +56,10 @@ it("un celular de Perú sin código de país se guarda con +51", async () => {
 
 it("el link de un producto lleva su nombre y portada para compartirlo", async () => {
   const { texto } = await ver("/p/regalo");
-  expect(texto).toContain("<title>Regalo · Iluzes</title>");
+  expect(texto).toContain("<title>Regalo · Diluzes</title>");
   expect(texto).toMatch(/<meta property="og:image" content="https:\/\/ilusia\.test\/portadas\/[^"]+">/);
   const datos = JSON.parse(/<script type="application\/ld\+json">(.+?)<\/script>/.exec(texto)![1]!);
-  expect(datos).toMatchObject({ "@type": "Product", name: "Regalo", offers: { price: "25.00", priceCurrency: "PEN", url: `${ORIGEN}/p/regalo` } });
+  expect(datos).toMatchObject({ "@type": "Product", name: "Regalo", offers: { price: "25.00", priceCurrency: "PEN", url: `${OFICIAL}/p/regalo` } });
   const falta = await ver("/p/secreto");
   expect(falta.texto).not.toContain("og:title");
   expect(falta.cabeceras.get("X-Robots-Tag")).toBe("noindex");
@@ -78,8 +79,8 @@ it("el mapa del sitio lista solo lo que está a la venta", async () => {
   const oculto = (await api("POST", "", { nombre: "Borrador secreto", precio: 100 })).datos;
   const { texto, cabeceras } = await ver("/sitemap.xml");
   expect(cabeceras.get("Content-Type")).toContain("xml");
-  expect(texto).toContain(`<loc>${ORIGEN}/p/regalo</loc>`);
-  expect(texto).toContain(`<loc>${ORIGEN}/regalos</loc>`);
+  expect(texto).toContain(`<loc>${OFICIAL}/p/regalo</loc>`);
+  expect(texto).toContain(`<loc>${OFICIAL}/regalos</loc>`);
   expect(texto).not.toContain(oculto.slug);
 });
 
@@ -105,7 +106,7 @@ it("el link de un regalo lleva imagen al compartirlo y no sale en Google", async
   await api("POST", `pedidos/${id}/confirmar`);
   const { estado, texto, cabeceras } = await ver(`/r/${codigo}`);
   expect(estado).toBe(200);
-  expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-iluzes.jpg">`);
+  expect(texto).toContain(`<meta property="og:image" content="${ORIGEN}/img/compartir-diluzes.jpg">`);
   expect(cabeceras.get("X-Robots-Tag")).toBe("noindex");
   expect(cabeceras.get("Content-Security-Policy")).toContain("sandbox");
 });

@@ -57,7 +57,7 @@ function constancia(r) {
     + (r.copia ? " También te enviaremos ahí una copia." : "");
   $("hoja").innerHTML = pintarHoja(r);
   $("copiar").dataset.copiar = hojaEnTexto(r);
-  document.title = `Hoja de Reclamación ${r.numero} · Iluzes`; // es el nombre del PDF al guardarlo
+  document.title = `Hoja de Reclamación ${r.numero} · Diluzes`; // es el nombre del PDF al guardarlo
   scrollTo({ top: 0, behavior: "instant" });
   $("listo-titulo").focus();
 }

@@ -7,7 +7,7 @@ const TIPOS = {
 const slug = encodeURIComponent(parteDeRuta(1));
 try {
   const p = await api("GET", `/tienda/productos/${slug}`);
-  document.title = `${p.nombre} · Iluzes`;
+  document.title = `${p.nombre} · Diluzes`;
   $("nombre").textContent = $("nombre-barra").textContent = p.nombre;
   $("precio").textContent = $("precio-barra").textContent = precio(p.precio);
   $("descripcion").textContent = p.descripcion;

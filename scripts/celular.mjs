@@ -30,7 +30,7 @@ createServer((pedido, respuesta) => {
     r.on("error", () => respuesta.destroy());
     r.pipe(respuesta);
   });
-  destino.on("error", () => fallar(502, "Iluzes está apagada. Enciéndela con: npm run dev"));
+  destino.on("error", () => fallar(502, "Diluzes está apagada. Enciéndela con: npm run dev"));
   respuesta.on("close", () => destino.destroy());
   pedido.pipe(destino);
 }).listen(PUERTO, "0.0.0.0", async () => {

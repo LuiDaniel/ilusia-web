@@ -5,8 +5,9 @@
 1. El cliente elige un producto publicado, lo personaliza y ve la vista previa con marca de agua.
 2. Envía el pedido con su nombre y WhatsApp. Recibe un **código de pedido** (por ejemplo `K7M2QX`) y un **link secreto para editar**.
 3. Paga de una de estas formas:
-   - **Yape o Plin:** te escribe por WhatsApp con ese código y tú le dices a dónde pagar. Cuando llega el dinero, lo confirmas en el panel.
+   - **Yape o Plin:** escanea el QR que subiste en `/admin/yape` y te envía la captura por WhatsApp con ese código. Cuando llega el dinero, lo confirmas en el panel. Si no hay QR, te escribe para saber a dónde pagar.
    - **Tarjeta:** paga en la página de Mercado Pago y se confirma solo.
+   - **Gratis** (precio 0): no paga nada. El pedido nace pagado y su link ya está activo.
 4. Al confirmarse, el link para compartir se activa y empieza a contar su duración.
 
 ```
@@ -63,7 +64,7 @@ Lleva la cabecera `Authorization: Bearer <clave>`.
 
 | Petición | Qué hace |
 |---|---|
-| `GET` | Estado, contacto, campos, datos y `link` si ya está activa |
+| `GET` | Estado, contacto, campos, datos, `yape` (la imagen del QR, o `null`) y `link` si ya está activa |
 | `GET /vista` | HTML de la página, con marca de agua si no está pagada |
 | `POST /tarjeta` `{ "correo": "" }` | Abre el pago en Mercado Pago y devuelve su dirección en `url` |
 | `PUT` | Guarda. Igual que el pedido, sin contacto. Se conservan las fotos y canciones no enviadas; `quitar=<campo>` elimina una |
@@ -101,7 +102,7 @@ Las credenciales de **prueba** van solo en `.dev.vars`, en tu computadora (`node
 
 - **El link se activa solo si lo confirma la API de Mercado Pago**, en soles y por el total. El aviso solo trae el número de orden; si no llega, se pregunta cuando el cliente vuelve a su pedido.
 - **Lo que no cuadra** (pagó dos veces, pagó de menos, se devolvió el dinero) queda en la nota del pedido, en el panel. Ningún aviso bloquea un link por su cuenta.
-- **No ofrece** Yape ni PagoEfectivo: Yape se cobra por WhatsApp, sin comisión.
+- **No ofrece** Yape ni PagoEfectivo: Yape se cobra con el QR, sin comisión.
 - **`SIN_TARJETA`**, en `wrangler.jsonc`, lista los productos que no se cobran con tarjeta. Está la invitación de Avengers, porque las pasarelas suelen prohibir vender marcas ajenas.
 
 ## Avisos de ventas

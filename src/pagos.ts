@@ -109,7 +109,7 @@ export async function abrirCobro(env: Env, pedidoId: string, correo: string, vol
       payer: { email: correo },
       items: [{ title: p.producto_nombre.slice(0, 256), quantity: 1, unit_price: total }],
       config: {
-        statement_descriptor: "ILUZES",
+        statement_descriptor: "DILUZES",
         online: { success_url: volver, failure_url: volver, pending_url: volver, auto_return: "approved" },
         // Solo tarjetas: Yape se cobra por WhatsApp, sin comisión. Va por nombre porque Mercado Pago lo cuenta como tarjeta de débito.
         payment_method: { not_allowed_types: ["atm", "ticket", "bank_transfer"], not_allowed_ids: ["yape", "pagoefectivo_atm", "paycash"] },

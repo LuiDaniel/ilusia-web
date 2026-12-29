@@ -343,7 +343,7 @@ else {
 }
 
 if (NEGOCIO.whatsapp) {
-  $("escribenos").href = whatsapp("Hola, tengo una consulta sobre los regalos de Iluzes.", NEGOCIO.whatsapp);
+  $("escribenos").href = whatsapp("Hola, tengo una consulta sobre los regalos de Diluzes.", NEGOCIO.whatsapp);
   $("contacto").hidden = false;
 }
 

@@ -50,7 +50,7 @@ window.CONFIG = {
   // Si no existe, se usa el último cuadro del video.
   imagenDoom: 'assets/img/doom.jpg',
 
-  // El nombre, la fecha, el cine y lo demás del boleto los llena el cliente en Iluzes (ver js/datos.js).
+  // El nombre, la fecha, el cine y lo demás del boleto los llena el cliente en Diluzes (ver js/datos.js).
   pelicula: 'AVENGERS: DOOMSDAY',
 
   // Mensaje de WhatsApp al confirmar. {t} = lo que escribió el cliente en "Titulo en el boleto".

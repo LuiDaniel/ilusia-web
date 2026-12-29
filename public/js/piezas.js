@@ -77,6 +77,9 @@ const ICONOS = {
   candado: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   linterna: '<path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12zM6 6h12M12 12h.01"/>',
   sigue: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  grafico: '<path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/>',
+  bajar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  qr: '<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/>',
 };
 /* El logo: una caja que se abre y un corazón que sale. Toma el color del texto; el del corazón es --corazon (tienda.css). */
 const LOGO = `<symbol id="i-logo" viewBox="2 10 177 177"><g fill="currentColor"><path d="M44 108H77C82.1 123.2 99.1 135.3 110 144.4C120.9 135.3 137.9 123.2 143 108H156a6 6 0 0 1 6 6V160a26 26 0 0 1-26 26H64a26 26 0 0 1-26-26V114a6 6 0 0 1 6-6Z"/><rect x="30" y="66" width="140" height="28" rx="9" transform="rotate(-25 34 94)"/></g><path style="fill: var(--corazon)" d="M77 108C76 105.1 75.4 102.1 75.4 99C75.4 77.4 101.4 73.1 110 94.7C118.6 73.1 144.6 77.4 144.6 99C144.6 102.1 144 105.1 143 108Z"/></symbol>`;
@@ -239,4 +242,11 @@ function crearGesto({ recorrido, pintar, alCambiar }) {
     el.addEventListener("click", () => { if (!movido) irA(meta === 1 ? 0 : 1); movido = false; });
   }
   return { irA, poner, arrastrable, get meta() { return meta; } };
+}
+
+/* Cuenta la visita (src/visitas.ts): solo totales por día, sin cookies ni nada que identifique a alguien. Recargar o volver atrás no suma. */
+if (!location.pathname.startsWith("/admin") && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
+  let de = "";
+  try { de = new URL(document.referrer).host; } catch { /* entró directo */ }
+  navigator.sendBeacon?.("/api/visita", JSON.stringify({ ruta: location.pathname, de, campana: new URLSearchParams(location.search).get("utm_source") ?? "" }));
 }

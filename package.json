@@ -6,7 +6,7 @@
     "preparar": "node scripts/preparar.mjs && wrangler d1 migrations apply ilusia --local",
     "dev": "wrangler dev",
     "celular": "node scripts/celular.mjs",
-    "publicar": "vitest run && wrangler d1 migrations apply ilusia --remote && wrangler deploy",
+    "publicar": "vitest run && wrangler d1 migrations apply ilusia --remote && wrangler deploy --domain diluzes.com --domain www.diluzes.com",
     "test": "vitest run",
     "revisar": "tsc --noEmit",
     "tipos": "wrangler types"
